@@ -11,7 +11,7 @@
 }
 
 /* The /besci-skills logo, at the same height as on the library site. */
-.site-title img { height: 22px; width: auto; }
+.site-title img { height: 23.76px; width: auto; }
 
 /* About page: the four persona cards. */
 .personas { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 1rem; margin: 1.25rem 0; }
