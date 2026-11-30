@@ -39,7 +39,7 @@ Starlight also has ready-made pieces such as numbered steps, tabs, cards, and ca
 
 ## Preview
 
-Needs Node 22.23.4 or later.
+Needs Node 24 (`nvm use 24`).
 
 ```sh
 cd docs-site

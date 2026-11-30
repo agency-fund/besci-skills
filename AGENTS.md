@@ -20,7 +20,7 @@ uv run scripts/build_site.py             # site/dist/ (gitignored)
 uv run scripts/package_skills.py         # dist/*.skill (gitignored)
 uv run python scripts/test_submit.py     # upload-endpoint tests, no network
 uv run python scripts/test_feedback.py   # sign-in and expert-review tests, no network
-cd docs-site && npm ci && npm run build  # docs site (Node 22.23.4 or later); npm run dev to preview
+cd docs-site && npm ci && npm run build  # docs site (Node 24); npm run dev to preview
 ```
 
 CI runs the validator, the sync check, the site build, packaging, test_feedback, and the docs build on every pull request. Run them all before you finish.
