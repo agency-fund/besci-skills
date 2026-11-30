@@ -1,0 +1,140 @@
+---
+title: About
+description: Why the Behavioral Science Skills Library exists, who it is for, what a skill is, and the principles behind it.
+---
+
+import { CardGrid, LinkCard } from '@astrojs/starlight/components';
+import { Image } from 'astro:assets';
+import learner from '../../assets/personas/learner.svg';
+import practitioner from '../../assets/personas/practitioner.svg';
+import researcher from '../../assets/personas/researcher.svg';
+import expert from '../../assets/personas/expert.svg';
+
+The Behavioral Science Skills Library is a free, open-source set of AI skills for people who want to practice behavioral science with the help of AI in their daily work. The initial skills and workflows were co-developed by [The Agency Fund](https://agency.fund) and [Irrational Labs](https://irrationallabs.com). We aim to build this library toward a broader community-driven resource with inputs and contributions from both scholars and practitioners.
+
+## Why we built this
+
+Imagine a researcher or a practitioner at an NGO running a large program in a low- or middle-income country. The next phase starts in six weeks. They want to draw on behavioral science in their intervention design, but don't have months to read across disciplines, chase down papers behind paywalls, or consult an expert every time a new question comes up. So they do what most practitioners do: define the problem, look for something useful, try it, and adjust as they go.
+
+The process might look "quick and dirty" from an eye of an academic scholar, but that's just the reality of working in the real world: you have to tinker through rapid trials and errors. Given the circumstances, our big question is: how do we help these people, knowing what we know and what the field knows about behavioral science as a discipline?
+
+Part of the problem is that the knowledge is scattered. Similar ideas appear under different names across psychology, economics, education, public health, and other fields, each with its own preferred theories and frameworks. Walter Mischel wrote about this ["toothbrush problem"](https://www.psychologicalscience.org/observer/the-toothbrush-problem) many years ago: scholars (and psychologists especially) tend to treat other people's theories like toothbrushes, something they'd rather not use. The result is a lot of parallel work and reinventing the wheel. You remember reading about a useful method somewhere, but can't quite recall where or how it worked. Or you develop your own approach without realizing that someone else has already solved a similar problem.
+
+We don't think everyone needs to agree on one grand theory of human behavior. But at the level of practical tasks, there is a lot we can share: defining a target behavior, identifying barriers, choosing an intervention technique, designing a measure, or planning a test.
+
+Today's AI is incredibly useful for applying these methods. But as you probably notice in your own work, AI can very easily go astray without proper guidance. Hence, we're turning these common methods into small, structured, and reusable skills that an AI assistant can work through with its users. Each skill is documented with its sources, reviewed by someone familiar with the method, and designed to be applied to a real problem.
+
+We're also taking an open-source approach because we don't think this library should belong to any one team or organization. We hope researchers, practitioners, and others in the behavioral science community will contribute methods, review one another's work, and improve the skills over time. If we can agree on and share even some of the basic ways we work, we can spend less time reinventing methods and more time learning from and building on each other's work.
+
+## Who it is for
+
+In the social sector, having a behavioral scientist or an academic scholar in the room is a luxury. Most organizations have never had one. Even in the tech sector, many teams do not have a designated user experience researcher (UXR) playing the role of a behavioral scientist. We built the library for the people who carry that line of work in their teams. With an AI assistant and skills written down by experts and other practitioners, they can do more of it themselves, get more capable at it, and know when to bring in a specialist for tasks beyond the scope of the AI skills.
+
+The skills won't cover every problem, and we wish to be open about this. Each one handles a narrow task with a fairly clear answer, while real projects are full of judgment calls that no skill or AI model can make for you. Hence, every skill ends with a section called "When to bring in a specialist", which names the situations that need one, the kind of expert to bring in, and what to hand them. When you reach that point, we at The Agency Fund and Irrational Labs, or other organizations like [Find My BeSci](https://findmybesci.com) can also help match your organizations with behavioral scientists.
+
+The library is built for four kinds of people, and all of them can benefit from using it.
+
+<div class="personas not-content">
+  <div><Image src={learner} alt="" width={72} height={72} /><h3>Learners</h3><p>People in the public who want to learn about behavioral science.</p></div>
+  <div><Image src={practitioner} alt="" width={72} height={72} /><h3>Practitioners</h3><p>Program designers, product managers, designers, and others who practice behavioral science in their work without formal training in it.</p></div>
+  <div><Image src={researcher} alt="" width={72} height={72} /><h3>Industry researchers</h3><p>UX researchers, M&amp;E researchers, and others who use behavioral science in their research without having formally studied it.</p></div>
+  <div><Image src={expert} alt="" width={72} height={72} /><h3>Experts</h3><p>Behavioral scientists and academic scholars whose job is to study and practice behavioral science.</p></div>
+</div>
+
+## What's in a skill
+
+A skill is a folder of instructions, scripts, and resources that an AI assistant loads when a task calls for it. That's Anthropic's definition. They introduced the format for Claude (see [What are skills?](https://support.claude.com/en/articles/12512176-what-are-skills) and [Equipping agents for the real world with Agent Skills](https://www.anthropic.com/engineering/equipping-agents-for-the-real-world-with-agent-skills)), and it is now an [open standard](https://agentskills.io) that many other AI tools read. Until your request matches a skill, the assistant sees only its name and a short description. When it matches, the assistant loads the full instructions and follows them.
+
+Our bar for a useful skill is higher than a good prompt. It covers one method, narrow enough to state in a sentence without "and". It asks about your situation before it produces anything. It names the framework or evidence it is built on, and how far that evidence has been tested outside ["Western, Educated, Industrialized, Rich, and Democratic (WEIRD)"](https://pubmed.ncbi.nlm.nih.gov/20550733/) samples. It says when not to use it, how it tends to go wrong, and when to bring in a specialist. Its output follows a fixed template, so you know what you'll get. And it carries a version number and a changelog, so a project can cite exactly what it used.
+
+Take the saying-is-believing technique, where students write advice to future students and come to believe the message themselves. How to run it well is published, but spread across several papers. [`draft-belonging-story`](https://besci-skills.vercel.app/skills/draft-belonging-story/) puts that procedure in one place, so the assistant helps you adapt it to your students instead of improvising from its own memory of the internet. A manual or a checklist does the same job. The difference is that a skill runs, inside the assistant you already use, on your own context.
+
+```text
+skills/decompose-comb-barriers/
+├── SKILL.md          trigger rule, stage, version, where tested,
+│                     then eight fixed sections, from "What it
+│                     does" to "When to bring in a specialist"
+├── evals/evals.json  realistic prompts + expected output shape
+├── CHANGELOG.md      one entry per version
+└── references/       optional detail, loaded on demand
+```
+
+The full contract is in [the skill spec](https://github.com/agency-fund/besci-skills/blob/main/docs/skill-spec.md). A validator enforces it in CI, on upload, and inside the creator skill.
+
+### The rule for scope
+
+One thing a behavioral scientist does, narrow enough to say in one sentence without "and". If your sentence needs an "and", you have two skills, and the second usually takes the first one's output.
+
+| Atomic | Too broad |
+|---|---|
+| Decompose a defined behavior into COM-B barrier hypotheses | Design a behavior change program |
+| Draft a saying-is-believing exercise for a target population | Apply behavioral science to a chatbot |
+| Design a measure of user agency using Social Cognitive Theory | Analyze this program and tell me what's wrong |
+
+## Meta-skills for using the library
+
+If you don't know which skill you need, start with the navigator. If you want to examine how good a particular skill is, use the evaluator. If you want to create a new skill, use the skill creator.
+
+<CardGrid>
+  <LinkCard title="Behavioral science navigator" href="https://besci-skills.vercel.app/skills/besci-navigator/" description="Grills a person about a behavior-change problem and recommends the library skills that fit." />
+  <LinkCard title="Behavioral science skill evaluator" href="https://besci-skills.vercel.app/skills/besci-eval/" description="Diagnoses one library skill: whether its structure is sound, whether it fires on the right requests, and whether it makes the AI do the job better than the AI does alone." />
+  <LinkCard title="Behavioral science skill creator" href="https://besci-skills.vercel.app/skills/besci-skill-creator/" description="Grills an author about a behavioral-science method, then drafts a skill folder that meets the library's standard." />
+</CardGrid>
+
+## Principles
+
+We expect a fair question from users who have concerns about AI as a medium for knowledge dissemination: *are you extracting expert judgment into a machine so that organizations can stop paying for experts?* We wish to make sure that we address this concern and implement suitable guidelines when building the first version of the library.
+
+{/* Word for word from the TAF and IL memorandum of understanding, section 2. Edit the memorandum first if the wording needs to change. */}
+
+<details>
+<summary>Contributors can set their own terms.</summary>
+
+We provide a general guideline to help skill authors contribute to the library. However, contributors have full control over what they'd like to put in the skills, whether it involves publicly available information or knowledge that is traditionally more gated. Contributions are also version-controlled, so that a contributor can revise or deprecate their own skill.
+
+**In the library:** authors are credited in the skill's metadata and changelog, including when a maintainer submits it for them. Deprecated skills stay in the history, so projects that cited them can still find them.
+
+</details>
+
+<details>
+<summary>Use of the library should follow open science guidelines.</summary>
+
+Because each skill is a fixed, versioned artifact, teams can document which skills and which workflows (i.e., combinations of skills) they used in a project, much like registering analysis code on OSF. This also aligns with Busara's [SIFA](https://busara.global/our-works/the-sifa-tool-for-a-statement-of-intellectual-fellowship-and-accountability/) framework for documenting how humans and AI contribute to the production of knowledge. We encourage both skill authors and users to follow these principles when creating, adapting, or applying skills in their work.
+
+**In the library:** see [how to cite a skill](https://github.com/agency-fund/besci-skills/blob/main/docs/citing.md), and use [`draft-sifa-declaration`](https://besci-skills.vercel.app/skills/draft-sifa-declaration/) to write the SIFA statement for your project.
+
+</details>
+
+<details>
+<summary>Skills do not replace experts.</summary>
+
+Most behavioral scientists work at universities, tech companies, international organizations, or some NGOs. Most of the organizations running programs at scale in low- and middle-income countries have never had access to one. Along with broader support on hiring behavioral scientists for NGOs, we also want to build interim support for NGO practitioners who currently play a role adjacent to a behavioral scientist. A skill library is especially an amplifier for this group: it gives a practitioner a good starting point and helps them learn by doing. We also intend to build a skill module that informs users when the question has outgrown the tool, and they should bring in a specialist. For the experts themselves, skills are a distribution channel for their methods and a way to make their frameworks applied repeatedly. For both groups, we want to be explicit that the library is meant to provide practical value where that value is useful, not to replace human behavioral scientists. The skills are deliberately designed around atomic problems with relatively clear and technical solutions, while real-world research projects involve complex judgments that cannot be fully captured by any AI skills or AI models.
+
+**In the library:** every skill ends with "When to bring in a specialist", and the [`besci-navigator`](https://besci-skills.vercel.app/skills/besci-navigator/) checks those points before it recommends anything.
+
+</details>
+
+<details>
+<summary>Users and contributors need to be informed about what may be shared with AI providers.</summary>
+
+Although the skills themselves are open-source artifacts, using them inside a commercial AI product may require users to provide a third-party model provider with data that it otherwise could not access from users. Therefore, we should clearly disclose this distinction to both users and contributors, encourage users not to provide sensitive personal or proprietary information without understanding the terms of the AI product they are using, and make clear to contributors that their published skill content may be processed by third-party AI systems when others use it. For users who are uncomfortable transferring their work or expertise into an AI system through skills, the library should also be usable as an educational resource where users can use the skills to learn and practice a method, then apply the underlying procedure in their own non-AI workflows.
+
+**In the library:** the [disclosure](https://github.com/agency-fund/besci-skills/blob/main/DISCLOSURE.md) spells this out, and every skill can be read on the [skill library site](https://besci-skills.vercel.app/skills/) without installing anything.
+
+</details>
+
+## How it's run
+
+The Agency Fund and Irrational Labs co-own the library, and neither can relicense, rename, or shut it down without the other. The code is MIT-licensed and the skill content is CC BY 4.0, so you can use, adapt, and share a skill as long as you credit its authors. A maintainer reviews every skill before it is published, and the maintainers re-check published skills every quarter. Once a skill is live, anyone can rate it from its page, and staff at both organizations can file an expert review.
+
+The library opens up in stages, from the two founding teams to anyone who wants to contribute.
+
+| When | Stage | What happens |
+|---|---|---|
+| Fall 2026 | Build and test in-house | The Agency Fund and Irrational Labs write the first skills and try the review process on their own work. |
+| December 2026 | Launch the first version | The first library of skills goes public, with tutorials and webinars to help people start. |
+| 2027 | Co-build with experts | Invited experts and applied organizations add their own skills and workflows, and rate the ones already here. |
+| Later | Open to everyone | Anyone can propose a skill, and a wider coalition of behavioral science groups helps curate the library. |
+
+Roles and rules are in [GOVERNANCE.md](https://github.com/agency-fund/besci-skills/blob/main/GOVERNANCE.md) and [MAINTAINERS.md](https://github.com/agency-fund/besci-skills/blob/main/MAINTAINERS.md). To help, see [Contribute](/contribute/).
+

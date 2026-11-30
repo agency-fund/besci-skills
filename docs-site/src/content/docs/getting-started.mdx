@@ -1,0 +1,48 @@
+---
+title: Getting started
+description: What the Behavioral Science Skills Library is, and how to install it and run your first skill.
+---
+
+The Behavioral Science Skills Library is a free, open-source set of AI skills for behavioral science. Each skill covers one method, such as finding out why people aren't doing a behavior, or writing survey questions people can answer. You add the library to an AI assistant like Claude or Codex once. After that, the assistant uses the right skill when your request calls for it.
+
+The skills themselves are on the [skill library site](https://besci-skills.vercel.app). You can browse the [catalog](https://besci-skills.vercel.app/skills/), see how skills feed into each other on the [skill map](https://besci-skills.vercel.app/map/), or follow a [workflow](https://besci-skills.vercel.app/workflows/). Every skill can be read there without installing anything.
+
+## Install the skills
+
+Pick the tool you use. Each guide takes a couple of minutes and installs every skill at once.
+
+| Tool | Guide |
+|---|---|
+| Claude Code (recommended) | [Two commands](/install/claude-code/) |
+| Claude app (Cowork and Code) or claude.ai | [Menus, no terminal](/install/claude-desktop/) |
+| Codex in the ChatGPT app | [Menus, no terminal](/install/codex-app/) |
+| Codex CLI | [Two commands](/install/codex-cli/) |
+| Cursor, GitHub Copilot, Gemini CLI, and others | [One command](/install/other-tools/) |
+
+Claude Code is the recommended route because it's the only one that tells you when a skill has been updated. See [Keep skills up to date](/update/).
+
+## Run your first skill
+
+Describe your problem in plain words. For example:
+
+```text
+We send SMS reminders for childhood vaccinations,
+but half of parents miss the second dose.
+Where do I start?
+```
+
+If you don't know which skill you need, the navigator (`besci-navigator`) takes over. It asks about your problem one question at a time, suggests an answer to each question, and then recommends the skills that fit, in order. In Claude Code you can also call it directly with `/besci-navigator`.
+
+If you already know the method, name it ("help me write survey questions for our baseline") and that skill runs on its own. Either way, a skill asks about your situation before it writes anything. Answer its questions; that's what makes the output fit your program.
+
+[How skills work](/use/how-skills-work/) explains what to expect from a skill and how to find one.
+
+## Next steps
+
+- Learn [why we built the library](/about/) and who it's for.
+- Follow a [workflow](/use/workflows/) for a bigger job, such as going from a goal to a tested intervention.
+- Help improve the library: [review or rate a skill](/contribute/), or propose a new one.
+
+:::caution[Before you paste anything]
+When you use a skill in an AI product, what you type goes to that product's company. Don't paste sensitive personal or private data unless you know their terms. See [Your data and privacy](/use/privacy/).
+:::

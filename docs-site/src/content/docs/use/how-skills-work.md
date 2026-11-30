@@ -1,0 +1,59 @@
+---
+title: How skills work
+description: What happens when a skill runs, how to find the right one, and how to read a skill's page.
+sidebar:
+  order: 1
+---
+
+A skill is a set of instructions your AI assistant loads when a request calls for it. Until then, the assistant only knows each skill's name and a one-line description. When your request matches, it reads the full instructions and follows them. [About](/about/#whats-in-a-skill) explains the idea in more depth.
+
+## Calling a skill
+
+You don't have to name a skill. Describe your problem, and the assistant picks the skill whose description fits.
+
+If you're not sure where to start, ask for the navigator, or type `/besci-navigator` in Claude Code. It asks about your problem one question at a time and recommends skills in the order to use them.
+
+If you know what you want, say it. "Help me find out why parents miss the second dose" runs the barrier analysis skill, and "use `draft-survey-items` for our baseline survey" runs that skill by name.
+
+## What a skill does in the conversation
+
+A skill starts by asking about your program, the people it serves, and what you already know. Short answers are fine. Then it works through its method, which comes from published sources that the skill names.
+
+What you get back follows the skill's output template, so you know what to expect and can compare one run with another. At the end, the skill tells you which situations need a specialist, what kind, and what to hand them.
+
+Skills that do calculations, such as [estimate-sample-size](https://besci-skills.vercel.app/skills/estimate-sample-size/), run a small script for the numbers instead of having the AI work them out.
+
+## Finding a skill
+
+Skills are grouped by the stage of a project where you'd use them. Each stage links to its skills in the catalog.
+
+| Stage | Use it to |
+|---|---|
+| [Define](https://besci-skills.vercel.app/skills/?stage=define) | Turn a goal, population, or outcome into something specific enough to work on. |
+| [Diagnose](https://besci-skills.vercel.app/skills/?stage=diagnose) | Explain why people behave the way they do now: barriers, drivers, context. |
+| [Design](https://besci-skills.vercel.app/skills/?stage=design) | Write intervention content, messages, incentives, or strategy. |
+| [Measure](https://besci-skills.vercel.app/skills/?stage=measure) | Choose, adapt, or build survey questions and other measures. |
+| [Test](https://besci-skills.vercel.app/skills/?stage=test) | Plan a pilot, experiment, or evaluation. |
+| [Analyze](https://besci-skills.vercel.app/skills/?stage=analyze) | Analyze the data from a test and interpret the result. |
+| [Implement](https://besci-skills.vercel.app/skills/?stage=implement) | Roll out, adapt, or scale what worked, and report what you did. |
+
+Many skills produce something another skill takes in. A barrier diagnosis, for example, is what lever selection starts from. The [skill map](https://besci-skills.vercel.app/map/) draws these links for every skill, and [workflows](/use/workflows/) put them in order for common jobs.
+
+## Reading a skill's page
+
+Every skill has a page on the [library site](https://besci-skills.vercel.app/skills/), and you can read it without installing anything. The tabs are:
+
+| Tab | What's in it |
+|---|---|
+| Skill | The instructions the AI follows, plus how to install and cite the skill. |
+| Test cases | Realistic requests the skill was checked against, and what a good answer looks like. |
+| References | Longer material the skill opens only when a step needs it, such as a worked example and the evidence behind it. |
+| Scripts | Code the skill runs for calculations. Only some skills have these. |
+| Version history | What changed in each version. |
+| Reviews | Expert reviews and ratings from other users. |
+
+The badges at the top show the skill's stage, version, and status. A **draft** skill works but hasn't been reviewed by a maintainer yet.
+
+## Using a skill without AI
+
+Each skill is written so a person can follow it. If you can't put your data into an AI product, read the skill as a methods guide and apply the steps yourself, or practice with the AI on a made-up example first.

@@ -1,7 +1,6 @@
 {
   "name": "besci-skills",
   "displayName": "Behavioral Science Skills",
-  "version": "0.1.0",
   "description": "Atomic, evidence-cited AI skills for behavioral science in the social sector. Start with besci-navigator to find the right skill.",
   "author": {
     "name": "The Agency Fund and Irrational Labs",

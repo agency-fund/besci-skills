@@ -1,0 +1,59 @@
+---
+title: Claude app and claude.ai
+description: Install the skills in the Claude desktop app (Cowork and Code) or on claude.ai, using menus.
+sidebar:
+  order: 2
+---
+
+import { Steps } from '@astrojs/starlight/components';
+import Screenshot from '../../../components/Screenshot.astro';
+import customize from '../../../assets/install/claude-1-customize.webp';
+import addMenu from '../../../assets/install/claude-2-add-menu.webp';
+import marketplace from '../../../assets/install/claude-3-marketplace.webp';
+import plugin from '../../../assets/install/claude-4-plugin.webp';
+import confirm from '../../../assets/install/claude-5-confirm.webp';
+import installed from '../../../assets/install/claude-6-installed.webp';
+
+These steps work in the Claude desktop app (Cowork and Code) and on claude.ai. The screens are the same in both.
+
+:::note
+Use the menus. Typing `/plugin marketplace add` in the app only opens the Plugins window, and nothing gets installed.
+:::
+
+<Steps>
+
+1. Open **Customize**, then the **Plugins** tab. In the app, Customize is under **Settings**. On claude.ai, go to [claude.ai/customize/plugins](https://claude.ai/customize/plugins).
+
+   <Screenshot src={customize} alt="Claude settings with Customize selected in the sidebar and the Plugins tab open." caption="In the Claude app: Settings → Customize → Plugins." marks={[[3.3, 46.5, 16.5, 4.6], [37.2, 6.6, 7.8, 4.3]]} />
+
+2. Click **+ Add**, then **Add marketplace**.
+
+   <Screenshot src={addMenu} alt="The Add menu open on the Plugins tab, listing Add marketplace, Upload plugin, Create a plugin, and Create with Claude." caption="The Add menu." marks={[[18.8, 21.3, 7.0, 7.7], [89.0, 21.3, 8.1, 7.7], [79.4, 31.7, 17.5, 7.7]]} />
+
+3. Type `agency-fund/besci-skills` and pick **Use "agency-fund/besci-skills"**. Keep **Sync automatically** on and click **Sync**.
+
+   ```text
+   agency-fund/besci-skills
+   ```
+
+   <Screenshot src={marketplace} alt="The Add marketplace dialog with agency-fund/besci-skills entered, Sync automatically switched on, and the Sync button." caption="The filled-in dialog." marks={[[2.9, 43.6, 93.9, 8.2], [87.3, 87.5, 9.6, 8.6]]} narrow />
+
+   If a note asks you to grant the Claude GitHub App access, you can close it. The library's maintainers handle that.
+
+4. Click **Add** next to **Behavioral Science Skills**.
+
+   <Screenshot src={plugin} alt="The Plugins tab showing Behavioral Science Skills by besci-skills, with Try in Cowork and Add buttons." caption="The library, ready to add." marks={[[92.5, 43.9, 4.8, 8.2]]} />
+
+5. Claude warns that the plugin can run code. A few skills include small scripts, such as the calculator in [estimate-sample-size](https://besci-skills.vercel.app/skills/estimate-sample-size/), and you can read each one on its skill page. Click **Continue**.
+
+   <Screenshot src={confirm} alt="A dialog warning that the Behavioral Science Skills plugin includes components that run code, with Cancel and Continue buttons." caption="The code warning." marks={[[81.6, 81.3, 15.4, 12.8]]} narrow />
+
+6. That's it. Start a new chat and describe what you're working on, or type `/besci-navigator`.
+
+   <Screenshot src={installed} alt="The Behavioral Science Skills plugin page with its switch on, showing the skill count and when it last updated." caption="Installed. The switch is on." marks={[[94.5, 21.9, 4.1, 10.5]]} />
+
+</Steps>
+
+If you already installed the skills in Claude Code on this computer, the app's Code tab has them too.
+
+Next: [how updates work in the Claude app](/update/#claude-app-and-claudeai).
