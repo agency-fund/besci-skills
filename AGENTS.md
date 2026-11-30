@@ -53,11 +53,11 @@ CI runs the validator, the sync check, the site build, packaging, test_feedback,
 | `taxonomy.yaml` | stages, types, statuses, where-tested values, verbs, io types, suggested tags |
 | `scripts/` | validator, sync check, site builder, snapshot, packager, zip safety, inbox unpacker, submit tests |
 | `site/src/` | site assets; the builder generates pages from skills |
-| `docs-site/` | the docs site (Starlight): install, update, contribute, and about pages in Markdown under `src/content/docs/`; its own Vercel project |
+| `docs-site/` | the docs site (Starlight with the Nova theme): getting started, install, use, contribute, about, and maintainer pages in Markdown under `src/content/docs/`; its own Vercel project |
 | `api/` | the site's server functions on Vercel: upload (`submit.py`), Google sign-in (`auth.py`), expert reviews (`review.py`, `reviews.py`), ratings (`ratings.py`), database check (`health.py`); `_common.py` and `_review_issue.py` are shared code; `schema.sql` is the Supabase schema |
 | `.claude-plugin/` | marketplace and plugin manifests; one plugin, all skills |
 | `.github/` | CI, inbox unpack, snapshot commit, release zips, PR and issue templates |
-| `docs/` | the skill spec, canonical sources, taxonomy, citing, and expert reviews |
+| `docs/` | the skill spec, canonical sources, taxonomy, and expert reviews (`citing.md` points to the docs site) |
 
 ## Adding a skill as an agent
 

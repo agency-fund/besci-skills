@@ -1,19 +1,29 @@
-// The docs site: install, update, contribute, and about pages, written in Markdown.
-// Pages live in src/content/docs/. The sidebar below lists the groups; inside a group,
-// pages appear in the order set by `sidebar.order` in each page's frontmatter.
+// The docs site, built with Starlight and the Nova theme. Pages are Markdown files in
+// src/content/docs/; the sidebar below sets their groups and order.
 import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
-
-const MAIN_SITE = 'https://besci-skills.vercel.app';
+import starlightThemeNova from 'starlight-theme-nova';
 
 export default defineConfig({
   site: 'https://besci-skills-docs.vercel.app',
   trailingSlash: 'always',
+  // The docs open on Getting started. The old install overview now lives there too.
+  redirects: {
+    '/': '/getting-started/',
+    '/install/': '/getting-started/#install-the-skills',
+  },
   integrations: [
     starlight({
       title: 'Behavioral Science Skills Docs',
-      description: 'How to install, update, and contribute to the Behavioral Science Skills Library.',
+      description: 'How to install, use, and contribute to the Behavioral Science Skills Library.',
       favicon: '/favicon.svg',
+      logo: {
+        light: './src/assets/logo-light.svg',
+        dark: './src/assets/logo-dark.svg',
+        alt: 'besci-skills',
+        replacesTitle: true,
+      },
+      plugins: [starlightThemeNova()],
       customCss: ['./src/styles/custom.css'],
       social: [
         { icon: 'github', label: 'GitHub', href: 'https://github.com/agency-fund/besci-skills' },
@@ -23,11 +33,47 @@ export default defineConfig({
       },
       lastUpdated: true,
       sidebar: [
-        { label: 'Skill library', link: MAIN_SITE, attrs: { target: '_self' } },
-        { label: 'Install the skills', items: [{ autogenerate: { directory: 'install' } }] },
-        { label: 'Update the skills', items: [{ autogenerate: { directory: 'update' } }] },
-        { label: 'Contribute', items: [{ autogenerate: { directory: 'contribute' } }] },
-        { label: 'About', slug: 'about' },
+        {
+          label: 'Start here',
+          items: ['getting-started', 'about'],
+        },
+        {
+          label: 'Install',
+          items: [
+            'install/claude-code',
+            'install/claude-desktop',
+            'install/codex-app',
+            'install/codex-cli',
+            'install/other-tools',
+            'update',
+          ],
+        },
+        {
+          label: 'Use the skills',
+          items: ['use/how-skills-work', 'use/workflows', 'use/cite', 'use/privacy'],
+        },
+        {
+          label: 'Contribute',
+          items: [
+            'contribute',
+            'contribute/review',
+            'contribute/rate',
+            'contribute/propose',
+            'contribute/write-a-skill',
+            'contribute/add-a-workflow',
+          ],
+        },
+        {
+          label: 'For maintainers',
+          collapsed: true,
+          items: [
+            'maintain/repository',
+            'maintain/sites',
+            'maintain/plugin',
+            'maintain/expert-reviews',
+            'maintain/governance',
+          ],
+        },
       ],
     }),
   ],

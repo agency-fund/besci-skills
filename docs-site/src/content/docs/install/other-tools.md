@@ -22,4 +22,4 @@ Leave off `-g` to install into the current project only.
 Don't use `--all`. It installs into every tool the `skills` tool knows about, not only yours.
 :::
 
-Next: [how to update](/update/other-tools/).
+Next: [how to update](/update/#other-ai-tools).

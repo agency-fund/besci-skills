@@ -1,20 +1,25 @@
 ---
 title: Propose a skill
-description: Send an idea for a new skill, or write one yourself.
+description: Suggest a method the library should cover.
 sidebar:
   order: 3
 ---
 
-A skill covers one method, small enough to describe in one sentence without the word "and". Check the [Skills page](https://besci-skills.vercel.app/skills/) first to make sure it isn't there already.
+If you know a method the library should cover, propose it, even if you don't plan to write the skill yourself.
 
-## Send an idea
+## Check that it fits
 
-If you only have an idea, send it through the [propose form](https://besci-skills.vercel.app/propose/). It opens a pre-filled GitHub issue, and a maintainer will tell you whether the idea fits.
+A skill covers one method, small enough to describe in one sentence without the word "and". If your sentence needs an "and", you probably have two skills, and the second takes the first one's output.
 
-## Write the skill yourself
+| One skill | Too broad |
+|---|---|
+| Decompose a defined behavior into COM-B barrier hypotheses | Design a behavior change program |
+| Draft a saying-is-believing exercise for a target population | Apply behavioral science to a chatbot |
 
-1. Install [`besci-skill-creator`](https://besci-skills.vercel.app/skills/besci-skill-creator/). It comes with the library, so if you [installed the skills](/install/), you have it.
-2. Say "I want to create a skill for ...". It asks about your method, writes the skill in the library's format, and checks it.
-3. Open a pull request on [GitHub](https://github.com/agency-fund/besci-skills). A maintainer reviews it before it goes live.
+Also search the [Skills page](https://besci-skills.vercel.app/skills/) to make sure it isn't there already.
 
-The [skill spec](https://github.com/agency-fund/besci-skills/blob/main/docs/skill-spec.md) and [CONTRIBUTING.md](https://github.com/agency-fund/besci-skills/blob/main/CONTRIBUTING.md) have the details.
+## Send it
+
+Fill in the [propose form](https://besci-skills.vercel.app/propose/) on the library site. It asks for a title, what the skill does, its project stage, why it's one method, and the evidence it draws on. Submitting opens a pre-filled GitHub issue, so you'll need a GitHub account.
+
+A maintainer replies on the issue to say whether the idea fits. If it does and you want to write it, go on to [Write a skill](/contribute/write-a-skill/).

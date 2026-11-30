@@ -15,7 +15,7 @@
   <a href="https://besci-skills.vercel.app/skills/"><b>Browse skills</b></a>&emsp;
   <a href="https://besci-skills.vercel.app/map/"><b>Skill map</b></a>&emsp;
   <a href="https://besci-skills.vercel.app/workflows/"><b>Workflows</b></a>&emsp;
-  <a href="https://besci-skills-docs.vercel.app/install/"><b>Install</b></a>&emsp;
+  <a href="https://besci-skills-docs.vercel.app/getting-started/"><b>Docs</b></a>&emsp;
   <a href="https://besci-skills-docs.vercel.app/contribute/"><b>Contribute</b></a>&emsp;
   <a href="https://besci-skills-docs.vercel.app/about/"><b>About</b></a>
 </p>
@@ -94,7 +94,7 @@ You describe your problem. The navigator asks about it one question at a time, w
 
 ## Install
 
-Every route takes two steps: add this repository as a marketplace (once), then install the `besci-skills` plugin, which brings in every skill. The [install docs](https://besci-skills-docs.vercel.app/install/) have screenshots for each tool, and the [update docs](https://besci-skills-docs.vercel.app/update/) explain how each one gets new versions.
+Every route takes two steps: add this repository as a marketplace (once), then install the `besci-skills` plugin, which brings in every skill. The [install guides](https://besci-skills-docs.vercel.app/getting-started/#install-the-skills) have screenshots for each tool, and the [update docs](https://besci-skills-docs.vercel.app/update/) explain how each one gets new versions.
 
 **Claude Code** (recommended). Run both, in order, inside Claude Code:
 
@@ -215,7 +215,7 @@ We expect a fair question from people with concerns about AI as a medium for kno
 | Principle | In the library |
 |---|---|
 | **Contributors can set their own terms.** | Authors are credited in the skill's metadata and changelog, including when a maintainer submits it for them. Deprecated skills stay in the history, so projects that cited them can still find them. |
-| **Use of the library should follow open science guidelines.** | See [how to cite a skill](docs/citing.md), and use [`draft-sifa-declaration`](https://besci-skills.vercel.app/skills/draft-sifa-declaration/) to write the [SIFA](https://busara.global/our-works/the-sifa-tool-for-a-statement-of-intellectual-fellowship-and-accountability/) statement for your project. |
+| **Use of the library should follow open science guidelines.** | See [how to cite a skill](https://besci-skills-docs.vercel.app/use/cite/), and use [`draft-sifa-declaration`](https://besci-skills.vercel.app/skills/draft-sifa-declaration/) to write the [SIFA](https://busara.global/our-works/the-sifa-tool-for-a-statement-of-intellectual-fellowship-and-accountability/) statement for your project. |
 | **Skills do not replace experts.** | Every skill ends with "When to bring in a specialist", and the navigator checks those points before it recommends anything. |
 | **Users and contributors need to be informed about what may be shared with AI providers.** | The [disclosure](DISCLOSURE.md) spells this out, and every skill can be read on the site without installing anything. |
 
@@ -254,7 +254,7 @@ A skill stays marked as a draft on the site until a maintainer has reviewed it. 
 
 ## Cite
 
-Each skill is a fixed, versioned artifact. Every skill page on the site has a ready-made "Cite this skill" block, and [docs/citing.md](docs/citing.md) covers workflows, open-science records, and SIFA statements. To cite the library as a whole, use GitHub's "Cite this repository" button, which reads [CITATION.cff](CITATION.cff).
+Each skill is a fixed, versioned artifact. Every skill page on the site has a ready-made "Cite this skill" block, and [the docs](https://besci-skills-docs.vercel.app/use/cite/) cover workflows, open-science records, and SIFA statements. To cite the library as a whole, use GitHub's "Cite this repository" button, which reads [CITATION.cff](CITATION.cff).
 
 ## License
 

@@ -148,10 +148,13 @@ dl { margin: 0; }
 /* ---------- header ---------- */
 .site-header { position: sticky; top: 0; z-index: 50; background: color-mix(in srgb, var(--bg) 80%, transparent); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); }
 .header-row { display: flex; align-items: center; gap: 0.2rem; height: var(--header-h); position: relative; }
-.home-tab, .site-nav a { position: relative; color: var(--fg-2); text-decoration: none; font-size: 0.9375rem; font-weight: 500; padding: 0.45rem 0.8rem; border-radius: 999px; white-space: nowrap; transition: color var(--t-fast), background var(--t-fast); }
-.home-tab { color: var(--fg); font-weight: 600; }
-.home-tab:hover, .site-nav a:hover { color: var(--fg); background: var(--surface-3); }
-.home-tab[aria-current="page"], .site-nav a[aria-current="page"] { color: var(--fg); background: var(--surface-3); }
+.site-nav a { position: relative; color: var(--fg-2); text-decoration: none; font-size: 0.9375rem; font-weight: 500; padding: 0.45rem 0.8rem; border-radius: 999px; white-space: nowrap; transition: color var(--t-fast), background var(--t-fast); }
+/* The logo: the sail tile and the besci-skills wordmark (site/src/assets/logo.svg), the home link. */
+.brand { display: inline-flex; align-items: center; margin-right: 0.9rem; color: var(--fg); border-radius: var(--r-row); }
+.brand svg { display: block; height: 28px; width: auto; }
+:root[data-theme="dark"] .brand .lm-bg { fill: #161616; stroke: #ffffff; stroke-opacity: 0.16; }
+.site-nav a:hover { color: var(--fg); background: var(--surface-3); }
+.site-nav a[aria-current="page"] { color: var(--fg); background: var(--surface-3); }
 .site-nav { display: flex; gap: 0.15rem; }
 .nav-count { display: inline-grid; place-items: center; min-width: 1.25rem; height: 1.25rem; margin-left: 0.4rem; padding: 0 0.35rem; border-radius: 999px; background: var(--accent); color: var(--accent-fg); font-size: 0.75rem; font-weight: 600; line-height: 1; vertical-align: 0.08em; }
 .nav-count[hidden] { display: none; }

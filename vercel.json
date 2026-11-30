@@ -51,7 +51,7 @@
   "redirects": [
     {
       "source": "/install/:path*",
-      "destination": "https://besci-skills-docs.vercel.app/install/",
+      "destination": "https://besci-skills-docs.vercel.app/getting-started/#install-the-skills",
       "permanent": false
     },
     {

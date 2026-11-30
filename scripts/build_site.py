@@ -495,7 +495,7 @@ NAV = [
     ("Skills", "/skills/"),
     ("Map", "/map/"),
     ("Workflows", "/workflows/"),
-    ("Docs", f"{DOCS_URL}/"),
+    ("Docs", f"{DOCS_URL}/getting-started/"),
 ]
 
 
@@ -558,7 +558,7 @@ def layout(title: str, description: str, body: str, path: str, extra_head: str =
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
   <div class="wrap header-row">
-    <a class="home-tab" href="/"{home_current}>Home</a>
+    <a class="brand" href="/"{home_current} aria-label="besci-skills, home">{inline_svg("logo.svg")}</a>
     <nav class="site-nav" id="site-nav" aria-label="Main">{nav}</nav>
     <div class="header-actions">
       <a class="icon-btn" href="{GITHUB}" rel="noopener" target="_blank" aria-label="Source on GitHub" title="GitHub">{ICONS['github']}</a>
@@ -582,7 +582,7 @@ def layout(title: str, description: str, body: str, path: str, extra_head: str =
         <a href="/feed.xml">RSS feed</a>
         <a href="/propose/">Propose a skill</a>
         <a href="/upload/">Upload a skill</a>
-        <a href="{GITHUB}/blob/main/docs/citing.md" rel="noopener">How to cite</a>
+        <a href="{DOCS_URL}/use/cite/">How to cite</a>
         <a href="{GITHUB}/blob/main/DISCLOSURE.md" rel="noopener">Disclosure</a>
         <a href="{GITHUB}/blob/main/GOVERNANCE.md" rel="noopener">Governance</a>
         <a href="{GITHUB}" rel="noopener">GitHub</a>
@@ -1042,7 +1042,7 @@ def build_index(skills: List[dict], taxonomy: dict, workflows: List[dict]) -> No
       <div class="hero-logos reveal" style="--i:0">{logos_html()}</div>
       <h1 class="reveal" style="--i:1">Behavioral science skills for your AI assistant</h1>
       <p class="lede reveal" style="--i:2">{E(TAGLINE)}</p>
-      <p class="hero-actions reveal" style="--i:3"><a class="btn" href="{DOCS_URL}/install/">Install {ICONS['arrow']}</a> <a class="btn-secondary" href="/skills/">Browse skills</a></p>
+      <p class="hero-actions reveal" style="--i:3"><a class="btn" href="{DOCS_URL}/getting-started/#install-the-skills">Install {ICONS['arrow']}</a> <a class="btn-secondary" href="/skills/">Browse skills</a></p>
     </div>
     {hero_demo(by_name)}
   </div>
@@ -1079,7 +1079,7 @@ def build_index(skills: List[dict], taxonomy: dict, workflows: List[dict]) -> No
   <div>
     <h2 id="install-h">Install in Claude Code</h2>
     <p>Run both, in order: the first adds the library, the second installs every skill. Then turn on auto-update to stay current.</p>
-    <p><a href="{DOCS_URL}/install/">Using Claude Desktop, Codex, or Cursor? Steps for every tool, with screenshots.</a></p>
+    <p><a href="{DOCS_URL}/getting-started/#install-the-skills">Using Claude Desktop, Codex, or Cursor? Steps for every tool, with screenshots.</a></p>
   </div>
   <div>
     {copy_block(f"/plugin marketplace add {REPO}", "1. Add the library (once)")}
@@ -1494,7 +1494,7 @@ def build_skill_pages(skills: List[dict], taxonomy: dict) -> None:
 
   <section class="skill-section cite" id="cite"><h2>Cite this skill</h2>
     {copy_block(cite)}
-    <p class="muted">Skills are fixed, versioned artifacts. Record the skill name and version in your project documentation the way you would register analysis code. See <a href="{GITHUB}/blob/main/docs/citing.md" rel="noopener">how to cite skills and workflows</a>, which follows Busara's <a href="https://busara.global/our-works/the-sifa-tool-for-a-statement-of-intellectual-fellowship-and-accountability/" rel="noopener">SIFA framework</a> for stating how humans and AI contributed.</p>
+    <p class="muted">Skills are fixed, versioned artifacts. Record the skill name and version in your project documentation the way you would register analysis code. See <a href="{DOCS_URL}/use/cite/">how to cite skills and workflows</a>, which follows Busara's <a href="https://busara.global/our-works/the-sifa-tool-for-a-statement-of-intellectual-fellowship-and-accountability/" rel="noopener">SIFA framework</a> for stating how humans and AI contributed.</p>
   </section>
 
   <p class="disclosure-line">Using this skill inside a commercial AI product sends what you type to that product's provider. Do not paste sensitive personal or proprietary data without understanding the product's terms. <a href="{GITHUB}/blob/main/DISCLOSURE.md" rel="noopener">Read the disclosure</a>.</p>"""

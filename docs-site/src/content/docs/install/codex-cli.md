@@ -15,6 +15,6 @@ codex plugin marketplace add agency-fund/besci-skills
 codex plugin add besci-skills@besci-skills
 ```
 
-The ChatGPT app's Codex gets the skills too. Start a new session to use them.
+The ChatGPT app's Codex gets the skills too, because both read the same settings in `~/.codex`. Start a new session to use them.
 
-Next: [how updates work in Codex](/update/codex/).
+Next: [how updates work in Codex](/update/#codex).
