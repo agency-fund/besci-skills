@@ -558,7 +558,8 @@ def layout(title: str, description: str, body: str, path: str, extra_head: str =
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
   <div class="wrap header-row">
-    <a class="brand" href="/"{home_current} aria-label="besci-skills, home">{inline_svg("logo.svg")}</a>
+    <a class="brand" href="/" aria-label="besci-skills, home">{inline_svg("logo.svg")}</a>
+    <a class="home-tab" href="/"{home_current}>Home</a>
     <nav class="site-nav" id="site-nav" aria-label="Main">{nav}</nav>
     <div class="header-actions">
       <a class="icon-btn" href="{GITHUB}" rel="noopener" target="_blank" aria-label="Source on GitHub" title="GitHub">{ICONS['github']}</a>
