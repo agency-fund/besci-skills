@@ -192,6 +192,20 @@
     }
   });
 
+  /* ---------- collapsed sections (install page): a #hash naming one, or something
+     inside one, opens it, on load and when an in-page link changes the hash ---------- */
+  function openFoldForHash() {
+    if (!location.hash) return;
+    var el = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    var fold = el && el.closest("details.fold");
+    if (!fold) return;
+    fold.open = true;
+  }
+  if ($$("details.fold").length) {
+    openFoldForHash();
+    window.addEventListener("hashchange", openFoldForHash);
+  }
+
   /* ---------- old links: /?stage=... moved to /skills/, and the map moved to /map/ ---------- */
   if (document.body.classList.contains("page-index") && /[?&](q|stage|type|org|status|tag|view)=/.test(location.search)) {
     location.replace("/skills/" + location.search + location.hash);

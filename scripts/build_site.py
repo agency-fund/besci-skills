@@ -1642,185 +1642,167 @@ def shot(src: str, alt: str, caption: str, width: int, height: int, marks: Tuple
             f'<figcaption>{caption}</figcaption></figure>')
 
 
+def fold(anchor: str, title: str, hint: str, inner: str) -> str:
+    """A collapsed section. Closed by default; app.js opens it when the URL hash points at it."""
+    tag = f' <span class="fold-hint">{hint}</span>' if hint else ""
+    return (f'<details class="fold" id="{anchor}"><summary><h3>{title}</h3>{tag}</summary>'
+            f'<div class="fold-body">{inner}</div></details>')
+
+
 def build_install() -> None:
-    body = f"""
-<div class="page-head">
-  <h1>Install</h1>
-  <p class="lede">Find the tool you use below. Everywhere it takes two steps: <strong>add the library</strong> as a marketplace, so your tool knows where the skills live, then <strong>install the plugin</strong>, which brings in every skill. You add the marketplace once; after that, updates come from it.</p>
-</div>
-
-<nav class="install-jump" aria-label="Install options">
-  <div><span>In an app</span> <a href="#claude-desktop">Claude Desktop and claude.ai</a> <a href="#codex">Codex in the ChatGPT app</a></div>
-  <div><span>In a terminal</span> <a href="#claude-code">Claude Code</a> <a href="#codex-cli">Codex CLI</a> <a href="#agents">Cursor, Copilot, Gemini CLI…</a></div>
-  <div><span>Afterwards</span> <a href="#updates">Getting updates</a></div>
-</nav>
-
-<h2 class="install-group">In a desktop app</h2>
-<div class="steps">
-<section class="step" id="claude-desktop">
-  <h2>Claude Desktop and claude.ai <span class="pill">no terminal</span></h2>
-  <p>For the Cowork and Code tabs of the Claude app, and for claude.ai in a browser; the screens are the same. Add the marketplace through the menu: typing <code>/plugin marketplace add</code> in the app only opens the Plugins window, and nothing gets installed.</p>
+    claude_desktop = f"""
+  <p>These steps work in the Claude app (Cowork and Code) and on claude.ai. Use the menus. Typing <code>/plugin marketplace add</code> in the app only opens the Plugins window, and nothing gets installed.</p>
   <ol class="install-steps">
-    <li>Open <strong>Customize</strong> and choose the <strong>Plugins</strong> tab. In the app, Customize is in <strong>Settings</strong>; on claude.ai it is in the sidebar, or go to <a href="https://claude.ai/customize/plugins" rel="noopener">claude.ai/customize/plugins</a>.
+    <li>Open <strong>Customize</strong>, then the <strong>Plugins</strong> tab. In the app, Customize is under <strong>Settings</strong>. On claude.ai, go to <a href="https://claude.ai/customize/plugins" rel="noopener">claude.ai/customize/plugins</a>.
       {shot("claude-1-customize.webp", "Claude settings with Customize selected in the sidebar and the Plugins tab open.", "In the Claude app: Settings → Customize → Plugins.", 1200, 934, ((3.3, 46.5, 16.5, 4.6), (37.2, 6.6, 7.8, 4.3)))}
     </li>
     <li>Click <strong>+ Add</strong>, then <strong>Add marketplace</strong>.
-      {shot("claude-2-add-menu.webp", "The Add menu open on the Plugins tab, listing Add marketplace, Upload plugin, Create a plugin, and Create with Claude.", "The Add menu, top right.", 1400, 525, ((18.8, 21.3, 7.0, 7.7), (89.0, 21.3, 8.1, 7.7), (79.4, 31.7, 17.5, 7.7)))}
+      {shot("claude-2-add-menu.webp", "The Add menu open on the Plugins tab, listing Add marketplace, Upload plugin, Create a plugin, and Create with Claude.", "The Add menu.", 1400, 525, ((18.8, 21.3, 7.0, 7.7), (89.0, 21.3, 8.1, 7.7), (79.4, 31.7, 17.5, 7.7)))}
     </li>
-    <li>Type <code>{REPO}</code> in the URL box, choose <strong>Use "{REPO}"</strong>, leave <strong>Sync automatically</strong> on, and click <strong>Sync</strong>.
+    <li>Type <code>{REPO}</code>, pick <strong>Use "{REPO}"</strong>, keep <strong>Sync automatically</strong> on, and click <strong>Sync</strong>.
       {copy_block(REPO)}
-      {shot("claude-3-marketplace.webp", "The Add marketplace dialog with agency-fund/besci-skills entered, Sync automatically switched on, and the Sync button.", "The Add marketplace dialog, filled in.", 1039, 713, ((2.9, 43.6, 93.9, 8.2), (87.3, 87.5, 9.6, 8.6)), narrow=True)}
-      Claude may then say that automatic sync needs the Claude GitHub App to have access to the repository. That access is set on the library's side; you can close the note.
+      {shot("claude-3-marketplace.webp", "The Add marketplace dialog with agency-fund/besci-skills entered, Sync automatically switched on, and the Sync button.", "The filled-in dialog.", 1039, 713, ((2.9, 43.6, 93.9, 8.2), (87.3, 87.5, 9.6, 8.6)), narrow=True)}
+      If a note asks you to grant the Claude GitHub App access, you can close it. The library's maintainers handle that.
     </li>
-    <li><strong>Behavioral Science Skills</strong> appears. Click <strong>Add</strong>.
+    <li>Click <strong>Add</strong> next to <strong>Behavioral Science Skills</strong>.
       {shot("claude-4-plugin.webp", "The Plugins tab showing Behavioral Science Skills by besci-skills, with Try in Cowork and Add buttons.", "The library, ready to add.", 1400, 490, ((92.5, 43.9, 4.8, 8.2),))}
     </li>
-    <li>Claude warns that the plugin includes components that run code. A few skills carry small scripts (for example, the sample-size calculator in <a href="/skills/estimate-sample-size/">estimate-sample-size</a>); you can read every one on its skill page. Click <strong>Continue</strong>.
+    <li>Claude warns that the plugin can run code. A few skills include small scripts, such as the calculator in <a href="/skills/estimate-sample-size/">estimate-sample-size</a>, and you can read each one on its skill page. Click <strong>Continue</strong>.
       {shot("claude-5-confirm.webp", "A dialog warning that the Behavioral Science Skills plugin includes components that run code, with Cancel and Continue buttons.", "The code warning.", 1039, 476, ((81.6, 81.3, 15.4, 12.8),), narrow=True)}
     </li>
-    <li>You'll see "Behavioral Science Skills is installed and ready to use." Start a new Cowork or Code session and describe what you're working on, or type <code>/besci-navigator</code>.
-      {shot("claude-6-installed.webp", "The Behavioral Science Skills plugin page with its switch on, showing the skill count and when it last updated.", "Installed: the switch is on. This page also shows when the plugin last updated.", 1400, 377, ((94.5, 21.9, 4.1, 10.5),))}
+    <li>That's it. Start a new chat and describe what you're working on, or type <code>/besci-navigator</code>.
+      {shot("claude-6-installed.webp", "The Behavioral Science Skills plugin page with its switch on, showing the skill count and when it last updated.", "Installed. The switch is on.", 1400, 377, ((94.5, 21.9, 4.1, 10.5),))}
     </li>
   </ol>
-  <p>Already use Claude Code in a terminal on the same computer? A plugin you installed there is already in the app's local Code sessions; you don't need to add it twice.</p>
-</section>
+  <p>If you already installed it in Claude Code on this computer, the app's Code tab has it too.</p>"""
 
-<section class="step" id="codex">
-  <h2>Codex in the ChatGPT app <span class="pill">no terminal</span></h2>
-  <p>In the Codex part of the ChatGPT desktop app. ChatGPT in a browser has no Plugins page for Codex, so use the app.</p>
+    codex_app = f"""
+  <p>Use the ChatGPT desktop app. ChatGPT in a browser doesn't have a Plugins page for Codex.</p>
   <ol class="install-steps">
-    <li>Click the <strong>Customize</strong> icon in the left rail to open <strong>Plugins</strong>, then click <strong>Add → Add a marketplace</strong>.
+    <li>Click the <strong>Customize</strong> icon in the left bar to open <strong>Plugins</strong>. Then click <strong>Add → Add a marketplace</strong>.
       {shot("codex-1-add-menu.webp", "The Codex Plugins page in the ChatGPT app with the Add menu open, listing Create plugin, Add a marketplace, Upload plugin archive, Add custom MCP server, and Record a skill.", "Plugins, with the Add menu open.", 1400, 560, ((0.8, 33.2, 3.4, 8.5), (92.0, 7.2, 6.0, 8.0), (80.3, 24.2, 17.3, 5.8)))}
     </li>
-    <li>Type <code>{REPO}</code> under <strong>Source</strong>. Leave <strong>Git ref</strong> and <strong>Sparse paths</strong> empty. Click <strong>Add marketplace</strong>.
+    <li>Type <code>{REPO}</code> under <strong>Source</strong>. Leave the other boxes empty and click <strong>Add marketplace</strong>.
       {copy_block(REPO)}
-      {shot("codex-2-marketplace.webp", "The Add plugin marketplace dialog with agency-fund/besci-skills entered as the source.", "The Add plugin marketplace dialog, filled in.", 1400, 965, ((3.0, 26.2, 93.8, 8.7), (72.7, 87.4, 24.1, 8.0)), narrow=True)}
+      {shot("codex-2-marketplace.webp", "The Add plugin marketplace dialog with agency-fund/besci-skills entered as the source.", "The filled-in dialog.", 1400, 965, ((3.0, 26.2, 93.8, 8.7), (72.7, 87.4, 24.1, 8.0)), narrow=True)}
     </li>
-    <li>A <strong>Personal</strong> tab appears next to Public. Open it and click <strong>+</strong> next to <strong>besci-skills</strong>.
+    <li>Open the new <strong>Personal</strong> tab and click <strong>+</strong> next to <strong>besci-skills</strong>.
       {shot("codex-3-plugin.webp", "The Personal tab of Codex Plugins listing besci-skills with a plus button.", "The library under Personal.", 1400, 439, ((11.2, 35.9, 9.8, 13.0), (45.0, 78.1, 3.1, 10.0)))}
     </li>
-    <li>You'll see "Besci Skills plugin installed." Start a new chat. Type <code>@</code> to pick a skill, or describe what you're working on.
+    <li>That's it. Start a new chat and describe what you're working on, or type <code>@</code> to pick a skill.
       {shot("codex-4-installed.webp", "A notice reading Besci Skills plugin installed, with a Try now button, above the Plugins page.", "Installed.", 1400, 472)}
     </li>
-  </ol>
-</section>
-</div>
+  </ol>"""
 
-<h2 class="install-group">In a terminal</h2>
-<div class="steps">
-<section class="step" id="claude-code">
-  <h2>Claude Code <span class="pill pill-meta">recommended</span></h2>
-  <p>Run both commands inside Claude Code, in this order. The first tells Claude Code where the library lives; the second installs it. If you added the marketplace before, run only the second.</p>
+    claude_code = f"""
+  <p>Run both commands in Claude Code, in this order. The first tells Claude Code where the skills are. The second installs them.</p>
   {copy_block(f"/plugin marketplace add {REPO}", "1. Add the library (once)")}
   {copy_block(f"/plugin install {PLUGIN}@{PLUGIN}", "2. Install it")}
-  <p>The second command opens a panel; pick where to install (for you, the default, or for a project) and confirm. From an ordinary shell instead, run <code>claude plugin marketplace add {REPO}</code> and then <code>claude plugin install {PLUGIN}@{PLUGIN}</code>.</p>
-  <p>Then describe what you're working on. The navigator answers behavioral-science questions, and a skill runs when you name its method. Type <code>/besci-navigator</code> to call the navigator directly. Turn on auto-update next; see <a href="#updates">Getting updates</a>.</p>
-</section>
+  <p>Already added the library before? Run only the second command. In a regular terminal, use <code>claude plugin marketplace add {REPO}</code> and then <code>claude plugin install {PLUGIN}@{PLUGIN}</code>.</p>
+  <p>Then describe what you're working on, or type <code>/besci-navigator</code>. Next, <a href="#update-claude-code">turn on updates</a>.</p>"""
 
-<section class="step" id="codex-cli">
-  <h2>Codex CLI</h2>
-  <p>Codex reads this repository's plugin manifest, so the same two steps work. Run them in a shell:</p>
+    codex_cli = f"""
+  <p>Run these in a terminal:</p>
   {copy_block(f"codex plugin marketplace add {REPO}", "1. Add the library (once)")}
   {copy_block(f"codex plugin add {PLUGIN}@{PLUGIN}", "2. Install it")}
-  <p>The plugin shows up in the ChatGPT app's Codex too, because both read <code>~/.codex</code>. Start a new session to load the skills.</p>
-</section>
+  <p>The ChatGPT app's Codex gets the skills too. Start a new session to use them.</p>"""
 
-<section class="step" id="agents">
-  <h2>Cursor, GitHub Copilot, Gemini CLI, OpenCode and more</h2>
-  <p>The <code>skills</code> CLI copies the skills into the agents you choose. It asks which agents; <code>-g</code> installs for your user account so every project sees the skills. Leave <code>-g</code> off to install into the current project only.</p>
+    agents = f"""
+  <p>The <code>skills</code> tool asks which of your AI tools to install into. <code>-g</code> makes the skills available in every project.</p>
   {copy_block(f"npx skills add {REPO} --skill '*' -g", "Every skill")}
   {copy_block(f"npx skills add {REPO} --skill besci-navigator --skill besci-eval -g", "Just the navigator and the evaluator")}
-  <p>Avoid <code>--all</code>: it installs into every agent the CLI knows, not only the ones you use.</p>
-</section>
+  <p>Don't use <code>--all</code>. It installs into every tool the CLI knows about, not only yours.</p>"""
+
+    up_claude_code = f"""
+  <p>Updates are off until you turn them on. Run <code>/plugin</code>, open the <strong>Marketplaces</strong> tab, pick <strong>besci-skills</strong>, and turn on auto-update.</p>
+  <p>Claude Code then checks for updates in each session and tells you when it installs one: <code>Plugin updated: besci-skills · Run /reload-plugins to apply</code>.</p>
+  <p>To update right now:</p>
+  {copy_block(f"/plugin marketplace update {PLUGIN}")}"""
+
+    up_claude_desktop = """
+  <p>If you kept <strong>Sync automatically</strong> on when you added the library, the skills update on their own. The app doesn't tell you when. The plugin's page under <strong>Customize → Plugins</strong> shows when it last updated.</p>"""
+
+    up_codex = f"""
+  <p>Codex checks for updates each time it starts. New chats get the new skills. It doesn't tell you when this happens.</p>
+  <p>To update right now, click <strong>Refresh</strong> (↻) on the Plugins page, or run:</p>
+  {copy_block(f"codex plugin marketplace upgrade {PLUGIN}")}"""
+
+    up_agents = """
+  <p>The <code>skills</code> tool never updates on its own. To see what changed, run:</p>
+  """ + copy_block("npx skills check") + """
+  <p>To update:</p>
+  """ + copy_block("npx skills update")
+
+    body = f"""
+<div class="page-head">
+  <h1>Install</h1>
+  <p class="lede">Pick the tool you use. Installing takes two steps: add the library, then install it. You get every skill at once.</p>
 </div>
 
-<section class="section install-updates" id="updates" aria-labelledby="updates-h">
-  <h2 id="updates-h">Getting updates</h2>
-  <p>Skills change when reviewers and authors improve them. Each tool picks up changes differently, and only Claude Code tells you when it has.</p>
-  <table class="install-table">
-    <thead><tr><th scope="col">Tool</th><th scope="col">How it updates</th><th scope="col">How you find out</th><th scope="col">Update now</th></tr></thead>
-    <tbody>
-      <tr><th scope="row">Claude Code</th>
-        <td>Auto-update is off for marketplaces outside Anthropic's. Turn it on once: run <code>/plugin</code>, open the <strong>Marketplaces</strong> tab, select <strong>besci-skills</strong>, and turn auto-update on. It then checks within ten minutes of your first message in each session.</td>
-        <td>The terminal shows <code>Plugin updated: besci-skills · Run /reload-plugins to apply</code>.</td>
-        <td><code>/plugin marketplace update {PLUGIN}</code></td></tr>
-      <tr><th scope="row">Claude Desktop and claude.ai</th>
-        <td><strong>Sync automatically</strong>, on by default when you add the marketplace, updates the plugin when the repository changes.</td>
-        <td>No notice. The plugin's page under <strong>Customize → Plugins</strong> shows when it last updated.</td>
-        <td>No button for this yet</td></tr>
-      <tr><th scope="row">Codex (app and CLI)</th>
-        <td>Refreshes the marketplace each time Codex starts and reinstalls the plugin when it changed. New chats get the new skills.</td>
-        <td>No notice.</td>
-        <td><strong>Refresh</strong> (↻) on the Plugins page, or <code>codex plugin marketplace upgrade {PLUGIN}</code></td></tr>
-      <tr><th scope="row"><code>skills</code> CLI</th>
-        <td>Never on its own.</td>
-        <td><code>npx skills check</code> lists skills with a newer version.</td>
-        <td><code>npx skills update</code></td></tr>
-    </tbody>
-  </table>
-  <p>Whatever you use, <a href="/whats-new/">What's new</a> lists every new and changed skill with its version, and the <a href="/feed.xml">RSS feed</a> carries the same list to a feed reader or a Slack channel. Each skill page shows its current version; ask your AI which version of a skill it has to compare.</p>
+<section class="install-part" aria-labelledby="install-h">
+  <h2 id="install-h">Install the skills</h2>
+  <p class="install-sub">No terminal needed</p>
+  {fold("claude-desktop", "Claude Desktop and claude.ai", "", claude_desktop)}
+  {fold("codex", "Codex in the ChatGPT app", "", codex_app)}
+  <p class="install-sub">In a terminal</p>
+  {fold("claude-code", "Claude Code", '<span class="pill pill-meta">recommended</span>', claude_code)}
+  {fold("codex-cli", "Codex CLI", "", codex_cli)}
+  {fold("agents", "Cursor, GitHub Copilot, Gemini CLI, and others", "", agents)}
 </section>
 
-<p>To install only some skills, pick them on the <a href="/skills/">Skills page</a> and <a href="/workflows/build/">build a workflow</a>; it gives you the install command for just those.</p>
+<section class="install-part" id="updates" aria-labelledby="update-h">
+  <h2 id="update-h">Update the skills</h2>
+  <p>We improve skills over time. <a href="/whats-new/">What's new</a> lists every change, and the <a href="/feed.xml">RSS feed</a> can send it to a feed reader or Slack.</p>
+  {fold("update-claude-code", "Claude Code", "", up_claude_code)}
+  {fold("update-claude-desktop", "Claude Desktop and claude.ai", "", up_claude_desktop)}
+  {fold("update-codex", "Codex (app and CLI)", "", up_codex)}
+  {fold("update-agents", "Cursor, GitHub Copilot, Gemini CLI, and others", "", up_agents)}
+</section>
+
+<p>Want only some skills? Pick them on the <a href="/skills/">Skills page</a> and <a href="/workflows/build/">build a workflow</a>. It gives you the install command for just those.</p>
 
 <div class="note">
-  <strong>Before you use any skill.</strong> Using a skill inside a commercial AI product sends what you type to that product's provider. Do not paste sensitive personal or proprietary data without understanding the product's terms. Skills can also be read as an educational resource: learn the method and apply it in your own non-AI workflow. <a href="{GITHUB}/blob/main/DISCLOSURE.md" rel="noopener">Read the full disclosure</a>.
+  <strong>Before you use any skill.</strong> When you use a skill in an AI product, what you type goes to that product's company. Don't paste sensitive personal or private data unless you know their terms. You can also just read a skill and use the method without AI. <a href="{GITHUB}/blob/main/DISCLOSURE.md" rel="noopener">Read the full disclosure</a>.
 </div>
 """
-    page("/install/", "Install", "How to install and update behavioral-science skills in Claude Desktop, Codex in the ChatGPT app, Claude Code, the Codex CLI, and other coding agents.", body)
+    page("/install/", "Install", "How to install and update behavioral-science skills in Claude Desktop, Codex in the ChatGPT app, Claude Code, the Codex CLI, and other AI tools.", body)
 
 
 def build_contribute() -> None:
     body = f"""
 <div class="page-head">
-  <h1>Turn a method into a skill</h1>
-  <p class="lede">A skill covers one method, narrow enough to describe in a sentence without the word "and". <a href="{GITHUB}/blob/main/docs/skill-spec.md" rel="noopener">The full spec</a> lists everything else a skill has to include.</p>
+  <h1>Contribute to the skill library</h1>
+  <p class="lede">You can review a skill, rate one, or propose a new one.</p>
 </div>
 
 <div class="steps">
-<section class="step">
-  <h2>Claim or propose</h2>
-  <p>Check the <a href="/skills/">catalog</a> for something that already covers it. Then <a href="/propose/">propose the skill</a>, which opens a pre-filled GitHub issue so a maintainer can confirm it is atomic before you write it.</p>
+<section class="step" id="review">
+  <h2>Review a skill</h2>
+  <p>Tell us what a skill gets right and what it should change. Reviews go to the maintainers, and the skill page shows which version answered yours.</p>
+  <p>If you work at The Agency Fund or Irrational Labs, open any skill from the <a href="/skills/">Skills page</a> and click <strong>Review this skill</strong> at the top. Sign in with your work Google account. You don't need a GitHub account for this.</p>
+  <p>You can also <a href="{GITHUB}/issues/new?template=expert-review.yml" rel="noopener">open an expert review issue on GitHub</a> and fill in the form.</p>
 </section>
 
-<section class="step">
-  <h2>Draft it with besci-skill-creator</h2>
-  <p>Install <a href="/skills/besci-skill-creator/"><code>besci-skill-creator</code></a> and say "I want to create a skill for ...". It interviews you about your method, starting with whether it is one thing and whether the library already has it, drafts the whole folder to the spec (<code>SKILL.md</code>, four test cases, a changelog, a worked example, an evidence file), runs the validator, shows you one real output to react to, and packages a <code>.skill</code> file where the environment allows. You can also copy <a href="{GITHUB}/tree/main/template/skill-template" rel="noopener">the template</a> and write by hand.</p>
+<section class="step" id="rate">
+  <h2>Rate a skill</h2>
+  <p>Anyone with a Google account can rate a skill. Open the skill from the <a href="/skills/">Skills page</a> and click <strong>Rate this skill</strong> at the top. Give it one to five stars and add a comment if you like. You can rate under your name or anonymously.</p>
 </section>
 
-<section class="step">
-  <h2>Validate</h2>
-  <p>The same validator runs in the creator skill, in CI, and on upload, so what passes locally passes everywhere:</p>
-  {copy_block("uv run scripts/besci_validate.py skills/<your-skill-name>")}
-  <p>Exit 0 means the structure is right. A maintainer still reviews the content.</p>
+<section class="step" id="propose">
+  <h2>Propose a skill</h2>
+  <p>A skill covers one method, small enough to describe in one sentence without the word "and". Check the <a href="/skills/">Skills page</a> first to make sure it isn't there already.</p>
+  <p>If you only have an idea, send it through the <a href="/propose/">propose form</a>. It opens a pre-filled GitHub issue, and a maintainer will tell you whether the idea fits.</p>
+  <p>If you want to write the skill yourself, install <a href="/skills/besci-skill-creator/"><code>besci-skill-creator</code></a> and say "I want to create a skill for ...". It asks about your method, writes the skill in the library's format, and checks it. Then open a pull request on <a href="{GITHUB}" rel="noopener">GitHub</a>. A maintainer reviews it before it goes live.</p>
+  <p>The <a href="{GITHUB}/blob/main/docs/skill-spec.md" rel="noopener">skill spec</a> and <a href="{GITHUB}/blob/main/CONTRIBUTING.md" rel="noopener">CONTRIBUTING.md</a> have the details.</p>
+  <p><a class="btn-secondary" href="/propose/">Propose a skill {ICONS['arrow']}</a></p>
 </section>
-
-<section class="step">
-  <h2>Submit it</h2>
-  <ol>
-    <li><strong>Hand it to a maintainer.</strong> Share the <code>.skill</code> file on Slack or Drive. The maintainer submits it on your behalf; you stay credited in the <code>authors</code> field and on the commit.</li>
-    <li><strong>Upload it, no git.</strong> Use the <a href="/upload/">upload form</a> (TAF and IL staff have a contributor key), or open <a href="{GITHUB}/tree/main/inbox" rel="noopener"><code>inbox/</code></a> on GitHub, choose <em>Add file → Upload files</em>, drop the <code>.skill</code> file, and pick <em>Create a new branch and start a pull request</em>. An action unpacks it into <code>skills/</code>, runs the validator, and posts a plain-language checklist on the pull request.</li>
-    <li><strong>Clone and open a pull request.</strong> Put the folder under <code>skills/</code>, run the validator, push a branch, open a PR.</li>
-  </ol>
-</section>
-
-<section class="step">
-  <h2>Review</h2>
-  <p>Every pull request needs green CI and one approving review from a maintainer, who checks the content against the spec: is it atomic, does the trigger rule name what it should not handle, is the evidence real and the note on where it has been tested honest, does the output template match what the skill promises, are the failure modes and the escalation point concrete, do the test cases read like real requests. On merge the skill is marked <code>published</code> and appears here. See <a href="{GITHUB}/blob/main/CONTRIBUTING.md" rel="noopener">CONTRIBUTING.md</a> for the reviewer checklist.</p>
-  <p>You can also review and rate skills that are already in the library, right here on the site, and you don't need a GitHub account for it. Open any skill from the <a href="/skills/">catalog</a> and go to its Reviews tab. If you work at TAF or IL, sign in with your work Google account and click <em>Review this skill</em>: pick a verdict, mark the parts of the skill your review concerns, and say what should change. The site files it as a GitHub issue for the maintainers, and the skill page later shows which version answered it. Anyone with a Google account can rate a skill from one to five stars and leave a comment, under their name or anonymously.</p>
-</section>
-</div>
-
-<div class="two-col">
-  <div class="panel"><h3>Propose a skill</h3><p>A short form that opens a pre-filled GitHub issue. A maintainer confirms the idea is atomic before you write it.</p><p><a class="btn-secondary" href="/propose/">Propose {ICONS['arrow']}</a></p></div>
-  <div class="panel"><h3>Upload a skill</h3><p>Already have a <code>.skill</code> file? Upload it with your contributor key and we open the pull request for you.</p><p><a class="btn-secondary" href="/upload/">Upload {ICONS['arrow']}</a></p></div>
 </div>
 
 <div class="note">
-  <strong>Before you contribute.</strong> Your published skill content will be processed by third-party AI systems when others use it. You set your own terms for what goes in; you can revise or deprecate your skill at any time through version control. Skill content is licensed CC BY 4.0, code MIT. <a href="{GITHUB}/blob/main/DISCLOSURE.md" rel="noopener">Read the disclosure</a>.
+  <strong>Before you contribute.</strong> When people use your skill, AI systems from other companies will process it. You decide what goes in, and you can change or retire your skill later. Skill text is licensed CC BY 4.0, and code is MIT. <a href="{GITHUB}/blob/main/DISCLOSURE.md" rel="noopener">Read the disclosure</a>.
 </div>
 """
-    page("/contribute/", "Contribute", "How to propose, draft, validate, and submit a behavioral-science skill.", body)
+    page("/contribute/", "Contribute", "How to review, rate, or propose a behavioral-science skill.", body)
 
 
 def build_propose(taxonomy: dict) -> None:
