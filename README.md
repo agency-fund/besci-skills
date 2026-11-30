@@ -94,46 +94,51 @@ You describe your problem. The navigator asks about it one question at a time, w
 
 ## Install
 
-Every option installs the same skills. Only Claude Code updates them for you.
+Every route takes two steps: add this repository as a marketplace (once), then install the `besci-skills` plugin, which brings in every skill. The [install page](https://besci-skills.vercel.app/install/) has screenshots for each tool and a table of how each one gets updates.
 
-**Claude Code** (recommended). Two commands install every skill and keep them up to date:
+**Claude Code** (recommended). Run both, in order, inside Claude Code:
 
 ```
 /plugin marketplace add agency-fund/besci-skills
 /plugin install besci-skills@besci-skills
 ```
 
-Then describe what you're working on. The navigator answers behavioral-science questions, and a skill runs when you name its method. Type `/besci-navigator` to call the navigator directly.
-
-<details>
-<summary><b>Codex, Cursor, Copilot, Gemini CLI, OpenCode, and more</b></summary>
-<br>
-
-The `skills` CLI reads this repository's plugin manifest and installs into whichever agents it finds.
-
-```
-npx skills add agency-fund/besci-skills --all
-```
-
-Or just the two meta-skills:
-
-```
-npx skills add agency-fund/besci-skills --skill besci-navigator --skill besci-eval
-```
-
-Update with `npx skills update`.
-
-</details>
+Then turn on auto-update: `/plugin` → **Marketplaces** → **besci-skills** → turn auto-update on. Describe what you're working on, or type `/besci-navigator` to call the navigator directly.
 
 <details>
 <summary><b>Claude Desktop and claude.ai</b> (no terminal)</summary>
 <br>
 
-1. Open the skill's page in the [catalog](https://besci-skills.vercel.app/skills/) and click **Download &lt;name&gt;.skill**. Start with [besci-navigator](https://besci-skills.vercel.app/skills/besci-navigator/) and [besci-eval](https://besci-skills.vercel.app/skills/besci-eval/).
-2. In Claude, open **Settings → Capabilities → Skills → Upload skill** and choose the file.
-3. Enable it, then ask Claude to do the thing the skill does.
+1. Open **Customize → Plugins** (in the app, Customize is in Settings).
+2. Click **+ Add → Add marketplace**, enter `agency-fund/besci-skills`, leave **Sync automatically** on, and click **Sync**.
+3. Click **Add** next to **Behavioral Science Skills**, then **Continue**.
 
-Zip installs do not update themselves. Watch [What's new](https://besci-skills.vercel.app/whats-new/) or the [RSS feed](https://besci-skills.vercel.app/feed.xml) for releases, and re-upload to update.
+Typing `/plugin marketplace add` in the app only opens the Plugins window; use the menu.
+
+</details>
+
+<details>
+<summary><b>Codex</b> (ChatGPT app or CLI)</summary>
+<br>
+
+```
+codex plugin marketplace add agency-fund/besci-skills
+codex plugin add besci-skills@besci-skills
+```
+
+Or, in the ChatGPT app: **Customize → Plugins → Add → Add a marketplace**, enter `agency-fund/besci-skills`, then click **+** next to besci-skills under **Personal**. Codex refreshes the marketplace each time it starts.
+
+</details>
+
+<details>
+<summary><b>Cursor, GitHub Copilot, Gemini CLI, OpenCode, and more</b></summary>
+<br>
+
+```
+npx skills add agency-fund/besci-skills --skill '*' -g
+```
+
+It asks which agents to install into. Check for updates with `npx skills check` and apply them with `npx skills update`.
 
 </details>
 

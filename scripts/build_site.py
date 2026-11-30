@@ -23,7 +23,7 @@ import re
 import shutil
 import subprocess
 import sys
-from typing import Dict, List, Optional
+from typing import Dict, List, Optional, Tuple
 from urllib.parse import quote
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -629,46 +629,36 @@ def copy_block(cmd: str, label: str = "") -> str:
     )
 
 
-def install_tabs(key: str, skill: Optional[dict] = None, n_skills: int = 0) -> str:
-    """Three-tab install block. One localStorage key so the user's tool choice follows them.
+def install_tabs(key: str, skill: dict) -> str:
+    """The install block on a skill page. One localStorage key so the user's tool choice follows them.
 
-    With a skill, the agents and Desktop tabs install that one skill; without
-    one, every tab installs the whole library."""
-    if skill:
-        flags = f"--skill {skill['name']}"
-        downloads = f'<p><a class="btn" href="{E(skill["download_url"])}" rel="noopener">{ICONS["download"]} Download {E(skill["name"])}.skill</a></p>'
-        intro_cc = intro_ag = ""
-        intro_dt = "<p>Upload the file under <strong>Settings → Capabilities → Skills</strong>. Zip installs do not update themselves; check <a href=\"/whats-new/\">What's new</a> now and then.</p>"
-    else:
-        flags = "--all"
-        everything = f"all {n_skills} skills" if n_skills else "every skill"
-        downloads = (
-            f'<p><a class="btn-secondary" href="{GITHUB}/releases/latest/download/besci-navigator.skill" rel="noopener">{ICONS["download"]} besci-navigator.skill</a> '
-            f'<a class="btn-ghost" href="{GITHUB}/releases/latest" rel="noopener">Every .skill file {ICONS["arrow"]}</a></p>')
-        intro_cc = f"<p>Installs {everything} as one plugin. Turn on auto-update and it stays current.</p>"
-        intro_ag = f"<p>Codex, Cursor, Copilot, Gemini CLI, OpenCode and others, through the <code>skills</code> CLI. Installs {everything}.</p>"
-        intro_dt = ("<p>Claude Desktop and claude.ai take one skill per upload, so start with the navigator and add skills as it sends you to them. "
-                    "Upload each file under <strong>Settings → Capabilities → Skills</strong>; zip installs do not update themselves.</p>")
-        downloads, intro_dt = intro_dt, downloads
+    Claude Code, Claude Desktop, and Codex install the whole library as one
+    plugin (this skill included); the skills CLI can install just this skill."""
+    whole = "<p>Installs the whole library as one plugin, this skill included.</p>"
+    tabs = [
+        ("claude-code", "Claude Code", f"""{whole}
+    {copy_block(f"/plugin marketplace add {REPO}", "1. Add the library (once)")}
+    {copy_block(f"/plugin install {PLUGIN}@{PLUGIN}", "2. Install it")}"""),
+        ("desktop", "Claude Desktop", f"""{whole}
+    <p>Open <strong>Customize → Plugins</strong>, click <strong>+ Add → Add marketplace</strong>, enter <code>{REPO}</code>, click <strong>Sync</strong>, then <strong>Add</strong> Behavioral Science Skills. Typing <code>/plugin</code> commands in the app only opens that window. <a href="/install/#claude-desktop">Steps with screenshots</a>.</p>"""),
+        ("codex", "Codex", f"""{whole}
+    <p>In the ChatGPT app: <strong>Customize → Plugins → Add → Add a marketplace</strong>, enter <code>{REPO}</code>, then click <strong>+</strong> next to besci-skills under <strong>Personal</strong>. <a href="/install/#codex">Steps with screenshots</a>. In a terminal:</p>
+    {copy_block(f"codex plugin marketplace add {REPO}", "1. Add the library (once)")}
+    {copy_block(f"codex plugin add {PLUGIN}@{PLUGIN}", "2. Install it")}"""),
+        ("agents", "Cursor, Copilot…", f"""<p>Cursor, GitHub Copilot, Gemini CLI, OpenCode and others, through the <code>skills</code> CLI. Installs just this skill.</p>
+    {copy_block(f"npx skills add {REPO} --skill {skill['name']} -g")}"""),
+    ]
+    buttons, panels = [], []
+    for i, (slug, label, panel) in enumerate(tabs, 1):
+        first = i == 1
+        buttons.append(f'<button class="tab" role="tab" type="button" data-tab="{slug}" id="{key}-t{i}" aria-controls="{key}-p{i}" '
+                       f'aria-selected="{"true" if first else "false"}"{"" if first else " tabindex=\"-1\""}>{E(label)}</button>')
+        panels.append(f'<div class="tabpanel" role="tabpanel" id="{key}-p{i}" aria-labelledby="{key}-t{i}"{"" if first else " hidden"}>\n    {panel}\n  </div>')
     return f"""<div class="tabs" data-tabs="install">
   <div class="tablist" role="tablist" aria-label="Install options">
-    <button class="tab" role="tab" type="button" data-tab="claude-code" id="{key}-t1" aria-controls="{key}-p1" aria-selected="true">Claude Code</button>
-    <button class="tab" role="tab" type="button" data-tab="agents" id="{key}-t2" aria-controls="{key}-p2" aria-selected="false" tabindex="-1">Codex, Cursor, Copilot…</button>
-    <button class="tab" role="tab" type="button" data-tab="desktop" id="{key}-t3" aria-controls="{key}-p3" aria-selected="false" tabindex="-1">Claude Desktop</button>
+    {''.join(buttons)}
   </div>
-  <div class="tabpanel" role="tabpanel" id="{key}-p1" aria-labelledby="{key}-t1">
-    {intro_cc}
-    {copy_block(f"/plugin marketplace add {REPO}")}
-    {copy_block(f"/plugin install {PLUGIN}@{PLUGIN}")}
-  </div>
-  <div class="tabpanel" role="tabpanel" id="{key}-p2" aria-labelledby="{key}-t2" hidden>
-    {intro_ag}
-    {copy_block(f"npx skills add {REPO} {flags}")}
-  </div>
-  <div class="tabpanel" role="tabpanel" id="{key}-p3" aria-labelledby="{key}-t3" hidden>
-    {downloads}
-    {intro_dt}
-  </div>
+  {''.join(panels)}
 </div>"""
 
 
@@ -1084,12 +1074,12 @@ def build_index(skills: List[dict], taxonomy: dict, workflows: List[dict]) -> No
 <section class="section install-band" aria-labelledby="install-h">
   <div>
     <h2 id="install-h">Install in Claude Code</h2>
-    <p>Two commands install every skill and keep them up to date.</p>
-    <p><a href="/install/">Using Codex, Cursor, or Claude Desktop? See every install option.</a></p>
+    <p>Run both, in order: the first adds the library, the second installs every skill. Then turn on auto-update to stay current.</p>
+    <p><a href="/install/">Using Claude Desktop, Codex, or Cursor? Steps for every tool, with screenshots.</a></p>
   </div>
   <div>
-    {copy_block(f"/plugin marketplace add {REPO}")}
-    {copy_block(f"/plugin install {PLUGIN}@{PLUGIN}")}
+    {copy_block(f"/plugin marketplace add {REPO}", "1. Add the library (once)")}
+    {copy_block(f"/plugin install {PLUGIN}@{PLUGIN}", "2. Install it")}
   </div>
 </section>
 """
@@ -1641,49 +1631,143 @@ def build_workflow_builder() -> None:
 
 
 
+def shot(src: str, alt: str, caption: str, width: int, height: int, marks: Tuple[Tuple[float, float, float, float], ...] = (), narrow: bool = False) -> str:
+    """A screenshot on the install page. Each mark is a highlight ring placed over the
+    image as (left, top, width, height) in percent, so it scales with the image.
+    Narrow shots (dialogs) display at a smaller width so their text matches the others."""
+    rings = "".join(f'<span class="shot-mark" style="left:{l}%;top:{t}%;width:{w}%;height:{h}%"></span>' for l, t, w, h in marks)
+    cls = "shot shot-narrow" if narrow else "shot"
+    return (f'<figure class="{cls}"><div class="shot-frame"><img src="/assets/install/{E(src)}" alt="{E(alt)}" '
+            f'width="{width}" height="{height}" loading="lazy" decoding="async">{rings}</div>'
+            f'<figcaption>{caption}</figcaption></figure>')
+
+
 def build_install() -> None:
     body = f"""
 <div class="page-head">
   <h1>Install</h1>
-  <p class="lede">Every option installs the same skills. Only Claude Code updates them for you. With the others, you re-run the command or re-upload the file when a skill changes.</p>
+  <p class="lede">Find the tool you use below. Everywhere it takes two steps: <strong>add the library</strong> as a marketplace, so your tool knows where the skills live, then <strong>install the plugin</strong>, which brings in every skill. You add the marketplace once; after that, updates come from it.</p>
 </div>
 
+<nav class="install-jump" aria-label="Install options">
+  <div><span>In an app</span> <a href="#claude-desktop">Claude Desktop and claude.ai</a> <a href="#codex">Codex in the ChatGPT app</a></div>
+  <div><span>In a terminal</span> <a href="#claude-code">Claude Code</a> <a href="#codex-cli">Codex CLI</a> <a href="#agents">Cursor, Copilot, Gemini CLI…</a></div>
+  <div><span>Afterwards</span> <a href="#updates">Getting updates</a></div>
+</nav>
+
+<h2 class="install-group">In a desktop app</h2>
+<div class="steps">
+<section class="step" id="claude-desktop">
+  <h2>Claude Desktop and claude.ai <span class="pill">no terminal</span></h2>
+  <p>For the Cowork and Code tabs of the Claude app, and for claude.ai in a browser; the screens are the same. Add the marketplace through the menu: typing <code>/plugin marketplace add</code> in the app only opens the Plugins window, and nothing gets installed.</p>
+  <ol class="install-steps">
+    <li>Open <strong>Customize</strong> and choose the <strong>Plugins</strong> tab. In the app, Customize is in <strong>Settings</strong>; on claude.ai it is in the sidebar, or go to <a href="https://claude.ai/customize/plugins" rel="noopener">claude.ai/customize/plugins</a>.
+      {shot("claude-1-customize.webp", "Claude settings with Customize selected in the sidebar and the Plugins tab open.", "In the Claude app: Settings → Customize → Plugins.", 1200, 934, ((3.3, 46.5, 16.5, 4.6), (37.2, 6.6, 7.8, 4.3)))}
+    </li>
+    <li>Click <strong>+ Add</strong>, then <strong>Add marketplace</strong>.
+      {shot("claude-2-add-menu.webp", "The Add menu open on the Plugins tab, listing Add marketplace, Upload plugin, Create a plugin, and Create with Claude.", "The Add menu, top right.", 1400, 525, ((18.8, 21.3, 7.0, 7.7), (89.0, 21.3, 8.1, 7.7), (79.4, 31.7, 17.5, 7.7)))}
+    </li>
+    <li>Type <code>{REPO}</code> in the URL box, choose <strong>Use "{REPO}"</strong>, leave <strong>Sync automatically</strong> on, and click <strong>Sync</strong>.
+      {copy_block(REPO)}
+      {shot("claude-3-marketplace.webp", "The Add marketplace dialog with agency-fund/besci-skills entered, Sync automatically switched on, and the Sync button.", "The Add marketplace dialog, filled in.", 1039, 713, ((2.9, 43.6, 93.9, 8.2), (87.3, 87.5, 9.6, 8.6)), narrow=True)}
+      Claude may then say that automatic sync needs the Claude GitHub App to have access to the repository. That access is set on the library's side; you can close the note.
+    </li>
+    <li><strong>Behavioral Science Skills</strong> appears. Click <strong>Add</strong>.
+      {shot("claude-4-plugin.webp", "The Plugins tab showing Behavioral Science Skills by besci-skills, with Try in Cowork and Add buttons.", "The library, ready to add.", 1400, 490, ((92.5, 43.9, 4.8, 8.2),))}
+    </li>
+    <li>Claude warns that the plugin includes components that run code. A few skills carry small scripts (for example, the sample-size calculator in <a href="/skills/estimate-sample-size/">estimate-sample-size</a>); you can read every one on its skill page. Click <strong>Continue</strong>.
+      {shot("claude-5-confirm.webp", "A dialog warning that the Behavioral Science Skills plugin includes components that run code, with Cancel and Continue buttons.", "The code warning.", 1039, 476, ((81.6, 81.3, 15.4, 12.8),), narrow=True)}
+    </li>
+    <li>You'll see "Behavioral Science Skills is installed and ready to use." Start a new Cowork or Code session and describe what you're working on, or type <code>/besci-navigator</code>.
+      {shot("claude-6-installed.webp", "The Behavioral Science Skills plugin page with its switch on, showing the skill count and when it last updated.", "Installed: the switch is on. This page also shows when the plugin last updated.", 1400, 377, ((94.5, 21.9, 4.1, 10.5),))}
+    </li>
+  </ol>
+  <p>Already use Claude Code in a terminal on the same computer? A plugin you installed there is already in the app's local Code sessions; you don't need to add it twice.</p>
+</section>
+
+<section class="step" id="codex">
+  <h2>Codex in the ChatGPT app <span class="pill">no terminal</span></h2>
+  <p>In the Codex part of the ChatGPT desktop app. ChatGPT in a browser has no Plugins page for Codex, so use the app.</p>
+  <ol class="install-steps">
+    <li>Click the <strong>Customize</strong> icon in the left rail to open <strong>Plugins</strong>, then click <strong>Add → Add a marketplace</strong>.
+      {shot("codex-1-add-menu.webp", "The Codex Plugins page in the ChatGPT app with the Add menu open, listing Create plugin, Add a marketplace, Upload plugin archive, Add custom MCP server, and Record a skill.", "Plugins, with the Add menu open.", 1400, 560, ((0.8, 33.2, 3.4, 8.5), (92.0, 7.2, 6.0, 8.0), (80.3, 24.2, 17.3, 5.8)))}
+    </li>
+    <li>Type <code>{REPO}</code> under <strong>Source</strong>. Leave <strong>Git ref</strong> and <strong>Sparse paths</strong> empty. Click <strong>Add marketplace</strong>.
+      {copy_block(REPO)}
+      {shot("codex-2-marketplace.webp", "The Add plugin marketplace dialog with agency-fund/besci-skills entered as the source.", "The Add plugin marketplace dialog, filled in.", 1400, 965, ((3.0, 26.2, 93.8, 8.7), (72.7, 87.4, 24.1, 8.0)), narrow=True)}
+    </li>
+    <li>A <strong>Personal</strong> tab appears next to Public. Open it and click <strong>+</strong> next to <strong>besci-skills</strong>.
+      {shot("codex-3-plugin.webp", "The Personal tab of Codex Plugins listing besci-skills with a plus button.", "The library under Personal.", 1400, 439, ((11.2, 35.9, 9.8, 13.0), (45.0, 78.1, 3.1, 10.0)))}
+    </li>
+    <li>You'll see "Besci Skills plugin installed." Start a new chat. Type <code>@</code> to pick a skill, or describe what you're working on.
+      {shot("codex-4-installed.webp", "A notice reading Besci Skills plugin installed, with a Try now button, above the Plugins page.", "Installed.", 1400, 472)}
+    </li>
+  </ol>
+</section>
+</div>
+
+<h2 class="install-group">In a terminal</h2>
 <div class="steps">
 <section class="step" id="claude-code">
   <h2>Claude Code <span class="pill pill-meta">recommended</span></h2>
-  <p>Installs the whole library as one plugin. Turn on auto-update for the marketplace and it stays current; otherwise run <code>/plugin update</code> now and then.</p>
-  {copy_block(f"/plugin marketplace add {REPO}")}
-  {copy_block(f"/plugin install {PLUGIN}@{PLUGIN}")}
-  <p>Then describe what you're working on. The navigator answers behavioral-science questions, and a skill runs when you name its method. Type <code>/besci-navigator</code> to call the navigator directly.</p>
+  <p>Run both commands inside Claude Code, in this order. The first tells Claude Code where the library lives; the second installs it. If you added the marketplace before, run only the second.</p>
+  {copy_block(f"/plugin marketplace add {REPO}", "1. Add the library (once)")}
+  {copy_block(f"/plugin install {PLUGIN}@{PLUGIN}", "2. Install it")}
+  <p>The second command opens a panel; pick where to install (for you, the default, or for a project) and confirm. From an ordinary shell instead, run <code>claude plugin marketplace add {REPO}</code> and then <code>claude plugin install {PLUGIN}@{PLUGIN}</code>.</p>
+  <p>Then describe what you're working on. The navigator answers behavioral-science questions, and a skill runs when you name its method. Type <code>/besci-navigator</code> to call the navigator directly. Turn on auto-update next; see <a href="#updates">Getting updates</a>.</p>
+</section>
+
+<section class="step" id="codex-cli">
+  <h2>Codex CLI</h2>
+  <p>Codex reads this repository's plugin manifest, so the same two steps work. Run them in a shell:</p>
+  {copy_block(f"codex plugin marketplace add {REPO}", "1. Add the library (once)")}
+  {copy_block(f"codex plugin add {PLUGIN}@{PLUGIN}", "2. Install it")}
+  <p>The plugin shows up in the ChatGPT app's Codex too, because both read <code>~/.codex</code>. Start a new session to load the skills.</p>
 </section>
 
 <section class="step" id="agents">
-  <h2>Codex, Cursor, Copilot, Gemini CLI, OpenCode and more</h2>
-  <p>The <code>skills</code> CLI reads this repository's plugin manifest and installs into whichever agents it finds.</p>
-  {copy_block(f"npx skills add {REPO} --all", "Everything")}
-  {copy_block(f"npx skills add {REPO} --skill besci-navigator --skill besci-eval", "Just the two meta-skills")}
-  <p>Update with <code>npx skills update</code>. For agents with their own plugin marketplaces, re-run the install command to update until we have verified each one's update path.</p>
-</section>
-
-<section class="step" id="desktop">
-  <h2>Claude Desktop and claude.ai <span class="pill">no terminal</span></h2>
-  <ol>
-    <li>Open the skill's page in the catalog and click <strong>Download &lt;name&gt;.skill</strong>. Start with <a href="/skills/besci-navigator/">besci-navigator</a> and <a href="/skills/besci-eval/">besci-eval</a>.</li>
-    <li>In Claude, open <strong>Settings → Capabilities → Skills → Upload skill</strong> and choose the file.</li>
-    <li>Enable it, then ask Claude to do the thing the skill does.</li>
-  </ol>
-  <p><strong>Zip installs do not update themselves.</strong> Each skill carries its version number; compare it with the catalog page before relying on an old copy, and watch <a href="/whats-new/">What's new</a> or the <a href="/feed.xml">RSS feed</a> for releases. Re-upload to update; Claude replaces the old copy.</p>
-  <p><strong>Org admins on Claude for Work:</strong> an admin can upload skills once for the whole organization and re-upload on release, which is as close to auto-update as Desktop gets.</p>
+  <h2>Cursor, GitHub Copilot, Gemini CLI, OpenCode and more</h2>
+  <p>The <code>skills</code> CLI copies the skills into the agents you choose. It asks which agents; <code>-g</code> installs for your user account so every project sees the skills. Leave <code>-g</code> off to install into the current project only.</p>
+  {copy_block(f"npx skills add {REPO} --skill '*' -g", "Every skill")}
+  {copy_block(f"npx skills add {REPO} --skill besci-navigator --skill besci-eval -g", "Just the navigator and the evaluator")}
+  <p>Avoid <code>--all</code>: it installs into every agent the CLI knows, not only the ones you use.</p>
 </section>
 </div>
 
-<p>To see what changed recently, check <a href="/whats-new/">What's new</a>. To install only some skills, pick them on the <a href="/skills/">Skills page</a> and <a href="/workflows/build/">build a workflow</a>; it gives you the install command for just those.</p>
+<section class="section install-updates" id="updates" aria-labelledby="updates-h">
+  <h2 id="updates-h">Getting updates</h2>
+  <p>Skills change when reviewers and authors improve them. Each tool picks up changes differently, and only Claude Code tells you when it has.</p>
+  <table class="install-table">
+    <thead><tr><th scope="col">Tool</th><th scope="col">How it updates</th><th scope="col">How you find out</th><th scope="col">Update now</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Claude Code</th>
+        <td>Auto-update is off for marketplaces outside Anthropic's. Turn it on once: run <code>/plugin</code>, open the <strong>Marketplaces</strong> tab, select <strong>besci-skills</strong>, and turn auto-update on. It then checks within ten minutes of your first message in each session.</td>
+        <td>The terminal shows <code>Plugin updated: besci-skills · Run /reload-plugins to apply</code>.</td>
+        <td><code>/plugin marketplace update {PLUGIN}</code></td></tr>
+      <tr><th scope="row">Claude Desktop and claude.ai</th>
+        <td><strong>Sync automatically</strong>, on by default when you add the marketplace, updates the plugin when the repository changes.</td>
+        <td>No notice. The plugin's page under <strong>Customize → Plugins</strong> shows when it last updated.</td>
+        <td>No button for this yet</td></tr>
+      <tr><th scope="row">Codex (app and CLI)</th>
+        <td>Refreshes the marketplace each time Codex starts and reinstalls the plugin when it changed. New chats get the new skills.</td>
+        <td>No notice.</td>
+        <td><strong>Refresh</strong> (↻) on the Plugins page, or <code>codex plugin marketplace upgrade {PLUGIN}</code></td></tr>
+      <tr><th scope="row"><code>skills</code> CLI</th>
+        <td>Never on its own.</td>
+        <td><code>npx skills check</code> lists skills with a newer version.</td>
+        <td><code>npx skills update</code></td></tr>
+    </tbody>
+  </table>
+  <p>Whatever you use, <a href="/whats-new/">What's new</a> lists every new and changed skill with its version, and the <a href="/feed.xml">RSS feed</a> carries the same list to a feed reader or a Slack channel. Each skill page shows its current version; ask your AI which version of a skill it has to compare.</p>
+</section>
+
+<p>To install only some skills, pick them on the <a href="/skills/">Skills page</a> and <a href="/workflows/build/">build a workflow</a>; it gives you the install command for just those.</p>
 
 <div class="note">
   <strong>Before you use any skill.</strong> Using a skill inside a commercial AI product sends what you type to that product's provider. Do not paste sensitive personal or proprietary data without understanding the product's terms. Skills can also be read as an educational resource: learn the method and apply it in your own non-AI workflow. <a href="{GITHUB}/blob/main/DISCLOSURE.md" rel="noopener">Read the full disclosure</a>.
 </div>
 """
-    page("/install/", "Install", "How to install behavioral-science skills in Claude Code, other coding agents, Claude Desktop, and claude.ai.", body)
+    page("/install/", "Install", "How to install and update behavioral-science skills in Claude Desktop, Codex in the ChatGPT app, Claude Code, the Codex CLI, and other coding agents.", body)
 
 
 def build_contribute() -> None:
