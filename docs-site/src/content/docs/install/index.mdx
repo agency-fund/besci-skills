@@ -1,0 +1,32 @@
+---
+title: Install the skills
+description: Pick the AI tool you use and follow its steps.
+sidebar:
+  label: Overview
+  order: 0
+---
+
+import { CardGrid, LinkCard } from '@astrojs/starlight/components';
+
+Pick the tool you use. Installing takes two steps: add the library, then install it. You get every skill at once.
+
+## No terminal needed
+
+<CardGrid>
+  <LinkCard title="Claude Desktop and claude.ai" href="/install/claude-desktop/" description="Cowork and Code in the Claude app, or claude.ai in a browser." />
+  <LinkCard title="Codex in the ChatGPT app" href="/install/codex-app/" description="The Codex part of the ChatGPT desktop app." />
+</CardGrid>
+
+## In a terminal
+
+<CardGrid>
+  <LinkCard title="Claude Code" href="/install/claude-code/" description="Recommended. Two commands." />
+  <LinkCard title="Codex CLI" href="/install/codex-cli/" description="Two commands." />
+  <LinkCard title="Cursor, GitHub Copilot, Gemini CLI, and others" href="/install/other-tools/" description="One command with the skills tool." />
+</CardGrid>
+
+Want only some skills? Pick them on the [Skills page](https://besci-skills.vercel.app/skills/) and [build a workflow](https://besci-skills.vercel.app/workflows/build/). It gives you the install command for just those.
+
+:::caution[Before you use any skill]
+When you use a skill in an AI product, what you type goes to that product's company. Don't paste sensitive personal or private data unless you know their terms. You can also just read a skill and use the method without AI. [Read the full disclosure](https://github.com/agency-fund/besci-skills/blob/main/DISCLOSURE.md).
+:::

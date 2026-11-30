@@ -7,9 +7,12 @@ Reads:  skills/*/ (SKILL.md, CHANGELOG.md, evals/, references/, scripts/, assets
 Writes: site/dist/ (gitignored): HTML pages, data/catalog.json, data/skills.json, llms.txt,
         feed.xml, sitemap.xml, and a verbatim copy of site/src/.
 
+The install, update, contribute, and about pages are not built here: they live in
+docs-site/ (Starlight, Markdown) and deploy as their own site at DOCS_URL.
+
 Usage:
   uv run scripts/build_site.py
-  SITE_URL=https://example.org uv run scripts/build_site.py
+  SITE_URL=https://example.org DOCS_URL=https://docs.example.org uv run scripts/build_site.py
 
 No framework. Two dependencies: PyYAML (via besci_validate) and markdown-it-py.
 """
@@ -35,6 +38,9 @@ ROOT = v.find_repo_root(os.path.dirname(os.path.abspath(__file__))) or os.getcwd
 SITE_URL = os.environ.get("SITE_URL", "https://besci-skills.vercel.app").rstrip("/")
 REPO = "agency-fund/besci-skills"
 GITHUB = f"https://github.com/{REPO}"
+# The docs site (docs-site/, built with Starlight and deployed as its own Vercel project)
+# holds the install, update, contribute, and about pages.
+DOCS_URL = os.environ.get("DOCS_URL", "https://besci-skills-docs.vercel.app").rstrip("/")
 PLUGIN = "besci-skills"
 SITE_NAME = "Behavioral Science Skills"
 # The one-sentence description: home lede, footer, meta description, llms.txt.
@@ -489,9 +495,7 @@ NAV = [
     ("Skills", "/skills/"),
     ("Map", "/map/"),
     ("Workflows", "/workflows/"),
-    ("Install", "/install/"),
-    ("Contribute", "/contribute/"),
-    ("About", "/about/"),
+    ("Docs", f"{DOCS_URL}/"),
 ]
 
 
@@ -640,9 +644,9 @@ def install_tabs(key: str, skill: dict) -> str:
     {copy_block(f"/plugin marketplace add {REPO}", "1. Add the library (once)")}
     {copy_block(f"/plugin install {PLUGIN}@{PLUGIN}", "2. Install it")}"""),
         ("desktop", "Claude Desktop", f"""{whole}
-    <p>Open <strong>Customize → Plugins</strong>, click <strong>+ Add → Add marketplace</strong>, enter <code>{REPO}</code>, click <strong>Sync</strong>, then <strong>Add</strong> Behavioral Science Skills. Typing <code>/plugin</code> commands in the app only opens that window. <a href="/install/#claude-desktop">Steps with screenshots</a>.</p>"""),
+    <p>Open <strong>Customize → Plugins</strong>, click <strong>+ Add → Add marketplace</strong>, enter <code>{REPO}</code>, click <strong>Sync</strong>, then <strong>Add</strong> Behavioral Science Skills. Typing <code>/plugin</code> commands in the app only opens that window. <a href="{DOCS_URL}/install/claude-desktop/">Steps with screenshots</a>.</p>"""),
         ("codex", "Codex", f"""{whole}
-    <p>In the ChatGPT app: <strong>Customize → Plugins → Add → Add a marketplace</strong>, enter <code>{REPO}</code>, then click <strong>+</strong> next to besci-skills under <strong>Personal</strong>. <a href="/install/#codex">Steps with screenshots</a>. In a terminal:</p>
+    <p>In the ChatGPT app: <strong>Customize → Plugins → Add → Add a marketplace</strong>, enter <code>{REPO}</code>, then click <strong>+</strong> next to besci-skills under <strong>Personal</strong>. <a href="{DOCS_URL}/install/codex-app/">Steps with screenshots</a>. In a terminal:</p>
     {copy_block(f"codex plugin marketplace add {REPO}", "1. Add the library (once)")}
     {copy_block(f"codex plugin add {PLUGIN}@{PLUGIN}", "2. Install it")}"""),
         ("agents", "Cursor, Copilot…", f"""<p>Cursor, GitHub Copilot, Gemini CLI, OpenCode and others, through the <code>skills</code> CLI. Installs just this skill.</p>
@@ -1038,7 +1042,7 @@ def build_index(skills: List[dict], taxonomy: dict, workflows: List[dict]) -> No
       <div class="hero-logos reveal" style="--i:0">{logos_html()}</div>
       <h1 class="reveal" style="--i:1">Behavioral science skills for your AI assistant</h1>
       <p class="lede reveal" style="--i:2">{E(TAGLINE)}</p>
-      <p class="hero-actions reveal" style="--i:3"><a class="btn" href="/install/">Install {ICONS['arrow']}</a> <a class="btn-secondary" href="/skills/">Browse skills</a></p>
+      <p class="hero-actions reveal" style="--i:3"><a class="btn" href="{DOCS_URL}/install/">Install {ICONS['arrow']}</a> <a class="btn-secondary" href="/skills/">Browse skills</a></p>
     </div>
     {hero_demo(by_name)}
   </div>
@@ -1075,7 +1079,7 @@ def build_index(skills: List[dict], taxonomy: dict, workflows: List[dict]) -> No
   <div>
     <h2 id="install-h">Install in Claude Code</h2>
     <p>Run both, in order: the first adds the library, the second installs every skill. Then turn on auto-update to stay current.</p>
-    <p><a href="/install/">Using Claude Desktop, Codex, or Cursor? Steps for every tool, with screenshots.</a></p>
+    <p><a href="{DOCS_URL}/install/">Using Claude Desktop, Codex, or Cursor? Steps for every tool, with screenshots.</a></p>
   </div>
   <div>
     {copy_block(f"/plugin marketplace add {REPO}", "1. Add the library (once)")}
@@ -1631,180 +1635,6 @@ def build_workflow_builder() -> None:
 
 
 
-def shot(src: str, alt: str, caption: str, width: int, height: int, marks: Tuple[Tuple[float, float, float, float], ...] = (), narrow: bool = False) -> str:
-    """A screenshot on the install page. Each mark is a highlight ring placed over the
-    image as (left, top, width, height) in percent, so it scales with the image.
-    Narrow shots (dialogs) display at a smaller width so their text matches the others."""
-    rings = "".join(f'<span class="shot-mark" style="left:{l}%;top:{t}%;width:{w}%;height:{h}%"></span>' for l, t, w, h in marks)
-    cls = "shot shot-narrow" if narrow else "shot"
-    return (f'<figure class="{cls}"><div class="shot-frame"><img src="/assets/install/{E(src)}" alt="{E(alt)}" '
-            f'width="{width}" height="{height}" loading="lazy" decoding="async">{rings}</div>'
-            f'<figcaption>{caption}</figcaption></figure>')
-
-
-def fold(anchor: str, title: str, hint: str, inner: str) -> str:
-    """A collapsed section. Closed by default; app.js opens it when the URL hash points at it."""
-    tag = f' <span class="fold-hint">{hint}</span>' if hint else ""
-    return (f'<details class="fold" id="{anchor}"><summary><h3>{title}</h3>{tag}</summary>'
-            f'<div class="fold-body">{inner}</div></details>')
-
-
-def build_install() -> None:
-    claude_desktop = f"""
-  <p>These steps work in the Claude app (Cowork and Code) and on claude.ai. Use the menus. Typing <code>/plugin marketplace add</code> in the app only opens the Plugins window, and nothing gets installed.</p>
-  <ol class="install-steps">
-    <li>Open <strong>Customize</strong>, then the <strong>Plugins</strong> tab. In the app, Customize is under <strong>Settings</strong>. On claude.ai, go to <a href="https://claude.ai/customize/plugins" rel="noopener">claude.ai/customize/plugins</a>.
-      {shot("claude-1-customize.webp", "Claude settings with Customize selected in the sidebar and the Plugins tab open.", "In the Claude app: Settings → Customize → Plugins.", 1200, 934, ((3.3, 46.5, 16.5, 4.6), (37.2, 6.6, 7.8, 4.3)))}
-    </li>
-    <li>Click <strong>+ Add</strong>, then <strong>Add marketplace</strong>.
-      {shot("claude-2-add-menu.webp", "The Add menu open on the Plugins tab, listing Add marketplace, Upload plugin, Create a plugin, and Create with Claude.", "The Add menu.", 1400, 525, ((18.8, 21.3, 7.0, 7.7), (89.0, 21.3, 8.1, 7.7), (79.4, 31.7, 17.5, 7.7)))}
-    </li>
-    <li>Type <code>{REPO}</code>, pick <strong>Use "{REPO}"</strong>, keep <strong>Sync automatically</strong> on, and click <strong>Sync</strong>.
-      {copy_block(REPO)}
-      {shot("claude-3-marketplace.webp", "The Add marketplace dialog with agency-fund/besci-skills entered, Sync automatically switched on, and the Sync button.", "The filled-in dialog.", 1039, 713, ((2.9, 43.6, 93.9, 8.2), (87.3, 87.5, 9.6, 8.6)), narrow=True)}
-      If a note asks you to grant the Claude GitHub App access, you can close it. The library's maintainers handle that.
-    </li>
-    <li>Click <strong>Add</strong> next to <strong>Behavioral Science Skills</strong>.
-      {shot("claude-4-plugin.webp", "The Plugins tab showing Behavioral Science Skills by besci-skills, with Try in Cowork and Add buttons.", "The library, ready to add.", 1400, 490, ((92.5, 43.9, 4.8, 8.2),))}
-    </li>
-    <li>Claude warns that the plugin can run code. A few skills include small scripts, such as the calculator in <a href="/skills/estimate-sample-size/">estimate-sample-size</a>, and you can read each one on its skill page. Click <strong>Continue</strong>.
-      {shot("claude-5-confirm.webp", "A dialog warning that the Behavioral Science Skills plugin includes components that run code, with Cancel and Continue buttons.", "The code warning.", 1039, 476, ((81.6, 81.3, 15.4, 12.8),), narrow=True)}
-    </li>
-    <li>That's it. Start a new chat and describe what you're working on, or type <code>/besci-navigator</code>.
-      {shot("claude-6-installed.webp", "The Behavioral Science Skills plugin page with its switch on, showing the skill count and when it last updated.", "Installed. The switch is on.", 1400, 377, ((94.5, 21.9, 4.1, 10.5),))}
-    </li>
-  </ol>
-  <p>If you already installed it in Claude Code on this computer, the app's Code tab has it too.</p>"""
-
-    codex_app = f"""
-  <p>Use the ChatGPT desktop app. ChatGPT in a browser doesn't have a Plugins page for Codex.</p>
-  <ol class="install-steps">
-    <li>Click the <strong>Customize</strong> icon in the left bar to open <strong>Plugins</strong>. Then click <strong>Add → Add a marketplace</strong>.
-      {shot("codex-1-add-menu.webp", "The Codex Plugins page in the ChatGPT app with the Add menu open, listing Create plugin, Add a marketplace, Upload plugin archive, Add custom MCP server, and Record a skill.", "Plugins, with the Add menu open.", 1400, 560, ((0.8, 33.2, 3.4, 8.5), (92.0, 7.2, 6.0, 8.0), (80.3, 24.2, 17.3, 5.8)))}
-    </li>
-    <li>Type <code>{REPO}</code> under <strong>Source</strong>. Leave the other boxes empty and click <strong>Add marketplace</strong>.
-      {copy_block(REPO)}
-      {shot("codex-2-marketplace.webp", "The Add plugin marketplace dialog with agency-fund/besci-skills entered as the source.", "The filled-in dialog.", 1400, 965, ((3.0, 26.2, 93.8, 8.7), (72.7, 87.4, 24.1, 8.0)), narrow=True)}
-    </li>
-    <li>Open the new <strong>Personal</strong> tab and click <strong>+</strong> next to <strong>besci-skills</strong>.
-      {shot("codex-3-plugin.webp", "The Personal tab of Codex Plugins listing besci-skills with a plus button.", "The library under Personal.", 1400, 439, ((11.2, 35.9, 9.8, 13.0), (45.0, 78.1, 3.1, 10.0)))}
-    </li>
-    <li>That's it. Start a new chat and describe what you're working on, or type <code>@</code> to pick a skill.
-      {shot("codex-4-installed.webp", "A notice reading Besci Skills plugin installed, with a Try now button, above the Plugins page.", "Installed.", 1400, 472)}
-    </li>
-  </ol>"""
-
-    claude_code = f"""
-  <p>Run both commands in Claude Code, in this order. The first tells Claude Code where the skills are. The second installs them.</p>
-  {copy_block(f"/plugin marketplace add {REPO}", "1. Add the library (once)")}
-  {copy_block(f"/plugin install {PLUGIN}@{PLUGIN}", "2. Install it")}
-  <p>Already added the library before? Run only the second command. In a regular terminal, use <code>claude plugin marketplace add {REPO}</code> and then <code>claude plugin install {PLUGIN}@{PLUGIN}</code>.</p>
-  <p>Then describe what you're working on, or type <code>/besci-navigator</code>. Next, <a href="#update-claude-code">turn on updates</a>.</p>"""
-
-    codex_cli = f"""
-  <p>Run these in a terminal:</p>
-  {copy_block(f"codex plugin marketplace add {REPO}", "1. Add the library (once)")}
-  {copy_block(f"codex plugin add {PLUGIN}@{PLUGIN}", "2. Install it")}
-  <p>The ChatGPT app's Codex gets the skills too. Start a new session to use them.</p>"""
-
-    agents = f"""
-  <p>The <code>skills</code> tool asks which of your AI tools to install into. <code>-g</code> makes the skills available in every project.</p>
-  {copy_block(f"npx skills add {REPO} --skill '*' -g", "Every skill")}
-  {copy_block(f"npx skills add {REPO} --skill besci-navigator --skill besci-eval -g", "Just the navigator and the evaluator")}
-  <p>Don't use <code>--all</code>. It installs into every tool the CLI knows about, not only yours.</p>"""
-
-    up_claude_code = f"""
-  <p>Updates are off until you turn them on. Run <code>/plugin</code>, open the <strong>Marketplaces</strong> tab, pick <strong>besci-skills</strong>, and turn on auto-update.</p>
-  <p>Claude Code then checks for updates in each session and tells you when it installs one: <code>Plugin updated: besci-skills · Run /reload-plugins to apply</code>.</p>
-  <p>To update right now:</p>
-  {copy_block(f"/plugin marketplace update {PLUGIN}")}"""
-
-    up_claude_desktop = """
-  <p>If you kept <strong>Sync automatically</strong> on when you added the library, the skills update on their own. The app doesn't tell you when. The plugin's page under <strong>Customize → Plugins</strong> shows when it last updated.</p>"""
-
-    up_codex = f"""
-  <p>Codex checks for updates each time it starts. New chats get the new skills. It doesn't tell you when this happens.</p>
-  <p>To update right now, click <strong>Refresh</strong> (↻) on the Plugins page, or run:</p>
-  {copy_block(f"codex plugin marketplace upgrade {PLUGIN}")}"""
-
-    up_agents = """
-  <p>The <code>skills</code> tool never updates on its own. To see what changed, run:</p>
-  """ + copy_block("npx skills check") + """
-  <p>To update:</p>
-  """ + copy_block("npx skills update")
-
-    body = f"""
-<div class="page-head">
-  <h1>Install</h1>
-  <p class="lede">Pick the tool you use. Installing takes two steps: add the library, then install it. You get every skill at once.</p>
-</div>
-
-<section class="install-part" aria-labelledby="install-h">
-  <h2 id="install-h">Install the skills</h2>
-  <p class="install-sub">No terminal needed</p>
-  {fold("claude-desktop", "Claude Desktop and claude.ai", "", claude_desktop)}
-  {fold("codex", "Codex in the ChatGPT app", "", codex_app)}
-  <p class="install-sub">In a terminal</p>
-  {fold("claude-code", "Claude Code", '<span class="pill pill-meta">recommended</span>', claude_code)}
-  {fold("codex-cli", "Codex CLI", "", codex_cli)}
-  {fold("agents", "Cursor, GitHub Copilot, Gemini CLI, and others", "", agents)}
-</section>
-
-<section class="install-part" id="updates" aria-labelledby="update-h">
-  <h2 id="update-h">Update the skills</h2>
-  <p>We improve skills over time. <a href="/whats-new/">What's new</a> lists every change, and the <a href="/feed.xml">RSS feed</a> can send it to a feed reader or Slack.</p>
-  {fold("update-claude-code", "Claude Code", "", up_claude_code)}
-  {fold("update-claude-desktop", "Claude Desktop and claude.ai", "", up_claude_desktop)}
-  {fold("update-codex", "Codex (app and CLI)", "", up_codex)}
-  {fold("update-agents", "Cursor, GitHub Copilot, Gemini CLI, and others", "", up_agents)}
-</section>
-
-<p>Want only some skills? Pick them on the <a href="/skills/">Skills page</a> and <a href="/workflows/build/">build a workflow</a>. It gives you the install command for just those.</p>
-
-<div class="note">
-  <strong>Before you use any skill.</strong> When you use a skill in an AI product, what you type goes to that product's company. Don't paste sensitive personal or private data unless you know their terms. You can also just read a skill and use the method without AI. <a href="{GITHUB}/blob/main/DISCLOSURE.md" rel="noopener">Read the full disclosure</a>.
-</div>
-"""
-    page("/install/", "Install", "How to install and update behavioral-science skills in Claude Desktop, Codex in the ChatGPT app, Claude Code, the Codex CLI, and other AI tools.", body)
-
-
-def build_contribute() -> None:
-    body = f"""
-<div class="page-head">
-  <h1>Contribute to the skill library</h1>
-  <p class="lede">You can review a skill, rate one, or propose a new one.</p>
-</div>
-
-<div class="steps">
-<section class="step" id="review">
-  <h2>Review a skill</h2>
-  <p>Tell us what a skill gets right and what it should change. Reviews go to the maintainers, and the skill page shows which version answered yours.</p>
-  <p>If you work at The Agency Fund or Irrational Labs, open any skill from the <a href="/skills/">Skills page</a> and click <strong>Review this skill</strong> at the top. Sign in with your work Google account. You don't need a GitHub account for this.</p>
-  <p>You can also <a href="{GITHUB}/issues/new?template=expert-review.yml" rel="noopener">open an expert review issue on GitHub</a> and fill in the form.</p>
-</section>
-
-<section class="step" id="rate">
-  <h2>Rate a skill</h2>
-  <p>Anyone with a Google account can rate a skill. Open the skill from the <a href="/skills/">Skills page</a> and click <strong>Rate this skill</strong> at the top. Give it one to five stars and add a comment if you like. You can rate under your name or anonymously.</p>
-</section>
-
-<section class="step" id="propose">
-  <h2>Propose a skill</h2>
-  <p>A skill covers one method, small enough to describe in one sentence without the word "and". Check the <a href="/skills/">Skills page</a> first to make sure it isn't there already.</p>
-  <p>If you only have an idea, send it through the <a href="/propose/">propose form</a>. It opens a pre-filled GitHub issue, and a maintainer will tell you whether the idea fits.</p>
-  <p>If you want to write the skill yourself, install <a href="/skills/besci-skill-creator/"><code>besci-skill-creator</code></a> and say "I want to create a skill for ...". It asks about your method, writes the skill in the library's format, and checks it. Then open a pull request on <a href="{GITHUB}" rel="noopener">GitHub</a>. A maintainer reviews it before it goes live.</p>
-  <p>The <a href="{GITHUB}/blob/main/docs/skill-spec.md" rel="noopener">skill spec</a> and <a href="{GITHUB}/blob/main/CONTRIBUTING.md" rel="noopener">CONTRIBUTING.md</a> have the details.</p>
-  <p><a class="btn-secondary" href="/propose/">Propose a skill {ICONS['arrow']}</a></p>
-</section>
-</div>
-
-<div class="note">
-  <strong>Before you contribute.</strong> When people use your skill, AI systems from other companies will process it. You decide what goes in, and you can change or retire your skill later. Skill text is licensed CC BY 4.0, and code is MIT. <a href="{GITHUB}/blob/main/DISCLOSURE.md" rel="noopener">Read the disclosure</a>.
-</div>
-"""
-    page("/contribute/", "Contribute", "How to review, rate, or propose a behavioral-science skill.", body)
-
-
 def build_propose(taxonomy: dict) -> None:
     stage_opts = "".join(
         f'<option value="{E(str(x.get("id")))}">{E(str(x.get("label")))}: {E(str(x.get("description", "")))}</option>'
@@ -1882,175 +1712,6 @@ def build_whats_new(skills: List[dict]) -> None:
     page("/whats-new/", "What's new", "Latest changes to skills in the Behavioral Science Skills Library.", body)
 
 
-def build_about(skills: List[dict]) -> None:
-    by_name = {s["name"]: s for s in skills}
-
-    def meta_panel(n: str, fallback: str) -> str:
-        s = by_name.get(n)
-        if s:
-            return f'<div class="panel"><h3><a href="{E(s["url"])}">{E(s["title"])}</a></h3><p><code>{E(n)}</code></p><p>{E(s["what_it_does"])}</p></div>'
-        return f'<div class="panel"><h3>{E(n)}</h3><p>{E(fallback)}</p></div>'
-
-    def sl(n: str) -> str:
-        """A skill name in code, linked to its page when the skill exists."""
-        return f'<a href="{E(by_name[n]["url"])}"><code>{E(n)}</code></a>' if n in by_name else f"<code>{E(n)}</code>"
-
-    def principle(title: str, body: str, practice: str) -> str:
-        """One principle card, closed by default: the memorandum's heading, opening to its paragraph as written and where the library carries it out."""
-        return (f'<details class="panel principle"><summary><h3>{title}</h3>'
-                f'<span class="principle-more" aria-hidden="true"><span class="more">Read more</span><span class="less">Show less</span></span></summary>'
-                f'<div class="principle-body"><p>{body}</p><p class="principle-practice"><b>In the library:</b> {practice}</p></div></details>')
-
-    # Word for word from the TAF and IL memorandum of understanding, section 2. Edit the
-    # memorandum first if the wording needs to change.
-    principles = "\n    ".join([
-        principle(
-            "Contributors can set their own terms.",
-            "We provide a general guideline to help skill authors contribute to the library. However, contributors have full control over what they’d like to put in the skills, whether it involves publicly available information or knowledge that is traditionally more gated. Contributions are also version-controlled, so that a contributor can revise or deprecate their own skill.",
-            "authors are credited in the skill's metadata and changelog, including when a maintainer submits it for them. Deprecated skills stay in the history, so projects that cited them can still find them."),
-        principle(
-            "Use of the library should follow open science guidelines.",
-            "Because each skill is a fixed, versioned artifact, teams can document which skills and which workflows (i.e., combinations of skills) they used in a project, much like registering analysis code on OSF. This also aligns with Busara’s <a href=\"https://busara.global/our-works/the-sifa-tool-for-a-statement-of-intellectual-fellowship-and-accountability/\" rel=\"noopener\">SIFA</a> framework for documenting how humans and AI contribute to the production of knowledge. We encourage both skill authors and users to follow these principles when creating, adapting, or applying skills in their work.",
-            f"see <a href=\"{GITHUB}/blob/main/docs/citing.md\" rel=\"noopener\">how to cite a skill</a>, and use {sl('draft-sifa-declaration')} to write the SIFA statement for your project."),
-        principle(
-            "Skills do not replace experts.",
-            "Most behavioral scientists work at universities, tech companies, international organizations, or some NGOs. Most of the organizations running programs at scale in low- and middle-income countries have never had access to one. Along with broader support on hiring behavioral scientists for NGOs, we also want to build interim support for NGO practitioners who currently play a role adjacent to a behavioral scientist. A skill library is especially an amplifier for this group: it gives a practitioner a good starting point and helps them learn by doing. We also intend to build a skill module that informs users when the question has outgrown the tool, and they should bring in a specialist. For the experts themselves, skills are a distribution channel for their methods and a way to make their frameworks applied repeatedly. For both groups, we want to be explicit that the library is meant to provide practical value where that value is useful, not to replace human behavioral scientists. The skills are deliberately designed around atomic problems with relatively clear and technical solutions, while real-world research projects involve complex judgments that cannot be fully captured by any AI skills or AI models.",
-            f"every skill ends with “When to bring in a specialist”, and the {sl('besci-navigator')} checks those points before it recommends anything."),
-        principle(
-            "Users and contributors need to be informed about what may be shared with AI providers.",
-            "Although the skills themselves are open-source artifacts, using them inside a commercial AI product may require users to provide a third-party model provider with data that it otherwise could not access from users. Therefore, we should clearly disclose this distinction to both users and contributors, encourage users not to provide sensitive personal or proprietary information without understanding the terms of the AI product they are using, and make clear to contributors that their published skill content may be processed by third-party AI systems when others use it. For users who are uncomfortable transferring their work or expertise into an AI system through skills, the library should also be usable as an educational resource where users can use the skills to learn and practice a method, then apply the underlying procedure in their own non-AI workflows.",
-            f"the <a href=\"{GITHUB}/blob/main/DISCLOSURE.md\" rel=\"noopener\">disclosure</a> spells this out, and every skill can be read on this site without installing anything."),
-    ])
-
-    # Who it is for: the four personas, each with an avatar (site/src/assets/personas/).
-    # app.js brings the avatars in once and replays each one's gesture on hover or tap.
-    personas = [
-        ("learner", "Learners", "People in the public who want to learn about behavioral science."),
-        ("practitioner", "Practitioners", "Program designers, product managers, designers, and others who practice behavioral science in their work without formal training in it."),
-        ("researcher", "Industry researchers", "UX researchers, M&amp;E researchers, and others who use behavioral science in their research without having formally studied it."),
-        ("expert", "Experts", "Behavioral scientists and academic scholars whose job is to study and practice behavioral science."),
-    ]
-    persona_cards = "\n    ".join(
-        f'<div class="persona persona-{key}" style="--i:{i}">{inline_svg(f"personas/{key}.svg")}<h3>{name}</h3><p>{who}</p></div>'
-        for i, (key, name, who) in enumerate(personas))
-
-    # How it's run: the broad stages from the memorandum's roadmap. The current stage is
-    # the last one whose start date has passed when the site is built.
-    stages = [
-        (dt.date(2026, 9, 1), "Fall 2026", "Build and test in-house", "The Agency Fund and Irrational Labs write the first skills and try the review process on their own work."),
-        (dt.date(2026, 12, 1), "December 2026", "Launch the first version", "The first library of skills goes public, with tutorials and webinars to help people start."),
-        (dt.date(2027, 1, 1), "2027", "Co-build with experts", "Invited experts and applied organizations add their own skills and workflows, and rate the ones already here."),
-        (None, "Later", "Open to everyone", "Anyone can propose a skill, and a wider coalition of behavioral science groups helps curate the library."),
-    ]
-    today = dt.date.today()
-    now = max((i for i, s in enumerate(stages) if s[0] and s[0] <= today), default=0)
-    rm_items = []
-    for i, (_, when, title, text) in enumerate(stages):
-        state = "is-done" if i < now else "is-now" if i == now else "is-next"
-        current = ' aria-current="step"' if i == now else ""
-        here = ' <span class="rm-here">Now</span>' if i == now else ""
-        rm_items.append(f'<li class="rm-step {state}" style="--i:{i}"{current}><span class="rm-track" aria-hidden="true"><span class="rm-seg"></span><span class="rm-dot"></span></span>'
-                        f'<p class="rm-when">{when}{here}</p><h3>{title}</h3><p>{text}</p></li>')
-    roadmap = "\n    ".join(rm_items)
-
-    body = f"""
-<div class="page-head">
-  <h1>About</h1>
-  <p class="lede">The Behavioral Science Skills Library is a free, open-source set of AI skills for people who want to practice behavioral science with the help of AI in their daily work. The initial skills and workflows were co-developed by <a href="https://agency.fund" rel="noopener">The Agency Fund</a> and <a href="https://irrationallabs.com" rel="noopener">Irrational Labs</a>. We aim to build this library toward a broader community-driven resource with inputs and contributions from both scholars and practictioners. </p>
-</div>
-
-<section class="section about-first">
-  <h2>Why we built this</h2>
-  <div class="prose">
-    <p>Imagine a researcher or a practitioner at an NGO running a large program in a low- or middle-income country. The next phase starts in six weeks. They want to draw on behavioral science in their intervention design, but don't have months to read across disciplines, chase down papers behind paywalls, or consult an expert every time a new question comes up. So they do what most practitioners do: define the problem, look for something useful, try it, and adjust as they go. </p>
-    
-    <p>The process might look "quick and dirty" from an eye of an academic scholar, but that's just the reality of working in the real world: you have to tinker through rapid trials and errors. Given the circumstances, our big question is: how do we help these people, knowing what we know and what the field knows about behavioral science as a discipline?</p>
-
-    <p>Part of the problem is that the knowledge is scattered. Similar ideas appear under different names across psychology, economics, education, public health, and other fields, each with its own preferred theories and frameworks. Walter Mischel wrote about this <a href="https://www.psychologicalscience.org/observer/the-toothbrush-problem" target="_blank" rel="noopener noreferrer">"toothbrush problem"</a> many years ago: scholars (and psychologists especially) tend to treat other people's theories like toothbrushes, something they'd rather not use. The result is a lot of parallel work and reinventing the wheel. You remember reading about a useful method somewhere, but can't quite recall where or how it worked. Or you develop your own approach without realizing that someone else has already solved a similar problem.</p>
-
-    <p>We don't think everyone needs to agree on one grand theory of human behavior. But at the level of practical tasks, there is a lot we can share: defining a target behavior, identifying barriers, choosing an intervention technique, designing a measure, or planning a test.</p>
-    
-    <p>Today's AI is incredibly useful for applying these methods. But as you probably notice in your own work, AI can very easily go astray without proper guidance. Hence, we're turning these common methods into small, structured, and reusable skills that an AI assistant can work through with its users. Each skill is documented with its sources, reviewed by someone familiar with the method, and designed to be applied to a real problem.</p>
-
-    <p>We're also taking an open-source approach because we don't think this library should belong to any one team or organization. We hope researchers, practitioners, and others in the behavioral science community will contribute methods, review one another's work, and improve the skills over time. If we can agree on and share even some of the basic ways we work, we can spend less time reinventing methods and more time learning from and building on each other's work.</p>
-  </div>
-</section>
-
-<section class="section">
-  <h2>Who it is for</h2>
-  <div class="prose">
-    <p>In the social sector, having a behavioral scientist or an academic scholar in the room is a luxury. Most organizations have never had one. Even in the tech sector, many teams do not have a designated user experience researcher (UXR) playing the role of a behavioral scientist. We built the library for the people who carry that line of work in their teams. With an AI assistant and skills written down by experts and other practitioners, they can do more of it themselves, get more capable at it, and know when to bring in a specialist for tasks beyond the scope of the AI skills.</p>
-    <p>The skills won't cover every problem, and we wish to be open about this. Each one handles a narrow task with a fairly clear answer, while real projects are full of judgment calls that no skill or AI model can make for you. Hence, every skill ends with a section called “When to bring in a specialist”, which names the situations that need one, the kind of expert to bring in, and what to hand them. When you reach that point, we at The Agency Fund and Irrational Labs, or other organizations like <a href="https://findmybesci.com" rel="noopener">Find My BeSci</a> can also help match your organizations with behavioral scientists.</p>
-  </div>
-  <p class="prose">The library is built for four kinds of people, and all of them can benefit from using it.</p>
-  <div class="personas">
-    {persona_cards}
-  </div>
-</section>
-
-<section class="section">
-  <h2>What's in a skill</h2>
-  <div class="prose">
-    <p>A skill is a folder of instructions, scripts, and resources that an AI assistant loads when a task calls for it. That's Anthropic's definition. They introduced the format for Claude (see <a href="https://support.claude.com/en/articles/12512176-what-are-skills" rel="noopener">What are skills?</a> and <a href="https://www.anthropic.com/engineering/equipping-agents-for-the-real-world-with-agent-skills" rel="noopener">Equipping agents for the real world with Agent Skills</a>), and it is now an <a href="https://agentskills.io" rel="noopener">open standard</a> that many other AI tools read. Until your request matches a skill, the assistant sees only its name and a short description. When it matches, the assistant loads the full instructions and follows them.</p>
-    <p>Our bar for a useful skill is higher than a good prompt. It covers one method, narrow enough to state in a sentence without “and”. It asks about your situation before it produces anything. It names the framework or evidence it is built on, and how far that evidence has been tested outside <a href="https://pubmed.ncbi.nlm.nih.gov/20550733/" target="_blank" rel="noopener noreferrer">"Western, Educated, Industrialized, Rich, and Democratic (WEIRD)"</a> samples. It says when not to use it, how it tends to go wrong, and when to bring in a specialist. Its output follows a fixed template, so you know what you'll get. And it carries a version number and a changelog, so a project can cite exactly what it used.</p>
-    <p>Take the saying-is-believing technique, where students write advice to future students and come to believe the message themselves. How to run it well is published, but spread across several papers. {sl("draft-belonging-story")} puts that procedure in one place, so the assistant helps you adapt it to your students instead of improvising from its own memory of the internet. A manual or a checklist does the same job. The difference is that a skill runs, inside the assistant you already use, on your own context.</p>
-  </div>
-  <div class="two-col">
-    <div class="panel">
-      <pre class="tree">skills/decompose-comb-barriers/
-├── <b>SKILL.md</b>          <span class="c">trigger rule, stage, version, where tested,</span>
-│                     <span class="c">then eight fixed sections, from "What it</span>
-│                     <span class="c">does" to "When to bring in a specialist"</span>
-├── <b>evals/evals.json</b>  <span class="c">realistic prompts + expected output shape</span>
-├── <b>CHANGELOG.md</b>      <span class="c">one entry per version</span>
-└── <b>references/</b>       <span class="c">optional detail, loaded on demand</span></pre>
-      <p>The full contract is in <a href="{GITHUB}/blob/main/docs/skill-spec.md" rel="noopener">the skill spec</a>. A validator enforces it in CI, on upload, and inside the creator skill.</p>
-    </div>
-    <div class="panel">
-      <h3>The rule for scope</h3>
-      <p>One thing a behavioral scientist does, narrow enough to say in one sentence without “and”. If your sentence needs an “and”, you have two skills, and the second usually takes the first one's output.</p>
-      <div class="compare">
-        <div class="yes"><h3>Atomic</h3><ul><li>Decompose a defined behavior into COM-B barrier hypotheses</li><li>Draft a saying-is-believing exercise for a target population</li><li>Design a measure of user agency using Social Cognitive Theory</li></ul></div>
-        <div class="no"><h3>Too broad</h3><ul><li>Design a behavior change program</li><li>Apply behavioral science to a chatbot</li><li>Analyze this program and tell me what's wrong</li></ul></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="section">
-  <h2>Meta-skills for using the library</h2>
-  <p class="prose">If you don't know which skill you need, start with the navigator. If you want to examine how good a particular skill is, use the evaluator. IF you want to create a new skill, use the skill creator.</p>
-  <div class="two-col">
-    {meta_panel("besci-navigator", "Recommends which skills to run, in what order.")}
-    {meta_panel("besci-eval", "Checks a skill's structure, its triggering, and what it adds over the AI alone.")}
-    {meta_panel("besci-skill-creator", "Interviews an author and drafts the whole skill folder.")}
-  </div>
-</section>
-
-<section class="section">
-  <h2>Principles</h2>
-  <p class="prose">We expect a fair question from users who have concerns about AI as a medium for knowledge dissemination: <em>are you extracting expert judgment into a machine so that organizations can stop paying for experts?</em> We wish to make sure that we address this concern and implement suitable guidelines when building the first version of the library.</p>
-  <div class="principles">
-    {principles}
-  </div>
-</section>
-
-<section class="section">
-  <h2>How it's run</h2>
-  <div class="prose">
-    <p>The Agency Fund and Irrational Labs co-own the library, and neither can relicense, rename, or shut it down without the other. The code is MIT-licensed and the skill content is CC BY 4.0, so you can use, adapt, and share a skill as long as you credit its authors. A maintainer reviews every skill before it is published, and the maintainers re-check published skills every quarter. Once a skill is live, anyone can rate it from its page, and staff at both organizations can file an expert review.</p>
-    <p>The library opens up in stages, from the two founding teams to anyone who wants to contribute.</p>
-  </div>
-  <ol class="roadmap">
-    {roadmap}
-  </ol>
-  <p class="prose">Roles and rules are in <a href="{GITHUB}/blob/main/GOVERNANCE.md" rel="noopener">GOVERNANCE.md</a> and <a href="{GITHUB}/blob/main/MAINTAINERS.md" rel="noopener">MAINTAINERS.md</a>.</p>
-  <p class="hero-actions"><a class="btn-secondary" href="{GITHUB}" rel="noopener">{ICONS['github']} Source on GitHub</a> <a class="btn-secondary" href="/contribute/">Contribute a skill</a></p>
-</section>
-"""
-    page("/about/", "About", "Why the Behavioral Science Skills Library exists, who it is for, what a skill is, and the principles behind it.", body, page_class="page-about")
-
-
 def build_404() -> None:
     body = """
 <div class="page-head">
@@ -2107,6 +1768,7 @@ def build_data(skills: List[dict], workflows: List[dict], taxonomy: dict) -> Non
         f"{TAGLINE} By The Agency Fund and Irrational Labs.",
         f"Repository: {GITHUB}",
         f"Catalog JSON: {SITE_URL}/data/catalog.json",
+        f"Install and contribute docs: {DOCS_URL}/",
         "",
         "## Skills",
         "",
@@ -2143,7 +1805,7 @@ def build_data(skills: List[dict], workflows: List[dict], taxonomy: dict) -> Non
     )
     write("feed.xml", feed)
 
-    urls = ["/", "/skills/", "/map/", "/workflows/", "/workflows/build/", "/install/", "/contribute/", "/propose/", "/upload/", "/whats-new/", "/about/"]
+    urls = ["/", "/skills/", "/map/", "/workflows/", "/workflows/build/", "/propose/", "/upload/", "/whats-new/"]
     urls += [s["url"] for s in skills] + [w["url"] for w in workflows]
     sitemap = (
         '<?xml version="1.0" encoding="UTF-8"?>\n'
@@ -2178,12 +1840,9 @@ def main() -> int:
     build_skill_pages(skills, taxonomy)
     build_workflows(workflows, skills, taxonomy)
     build_workflow_builder()
-    build_install()
-    build_contribute()
     build_propose(taxonomy)
     build_upload()
     build_whats_new(skills)
-    build_about(skills)
     build_404()
     build_data(skills, workflows, taxonomy)
 

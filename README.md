@@ -15,9 +15,9 @@
   <a href="https://besci-skills.vercel.app/skills/"><b>Browse skills</b></a>&emsp;
   <a href="https://besci-skills.vercel.app/map/"><b>Skill map</b></a>&emsp;
   <a href="https://besci-skills.vercel.app/workflows/"><b>Workflows</b></a>&emsp;
-  <a href="https://besci-skills.vercel.app/install/"><b>Install</b></a>&emsp;
-  <a href="https://besci-skills.vercel.app/contribute/"><b>Contribute</b></a>&emsp;
-  <a href="https://besci-skills.vercel.app/about/"><b>About</b></a>
+  <a href="https://besci-skills-docs.vercel.app/install/"><b>Install</b></a>&emsp;
+  <a href="https://besci-skills-docs.vercel.app/contribute/"><b>Contribute</b></a>&emsp;
+  <a href="https://besci-skills-docs.vercel.app/about/"><b>About</b></a>
 </p>
 
 <p align="center">
@@ -37,7 +37,7 @@ Imagine a researcher or a practitioner at an NGO running a large program in a lo
 
 Part of the problem is that the knowledge is scattered. Similar ideas appear under different names across psychology, economics, education, public health, and other fields. We don't think everyone needs to agree on one grand theory of human behavior. But at the level of practical tasks, there is a lot we can share: defining a target behavior, identifying barriers, choosing an intervention technique, designing a measure, or planning a test.
 
-Today's AI is useful for applying these methods, and it goes astray easily without proper guidance. So we're turning common methods into small, structured, reusable skills that an AI assistant can work through with you. We're taking an open-source approach because we don't think this library should belong to any one team or organization. [Read the full story on the About page.](https://besci-skills.vercel.app/about/)
+Today's AI is useful for applying these methods, and it goes astray easily without proper guidance. So we're turning common methods into small, structured, reusable skills that an AI assistant can work through with you. We're taking an open-source approach because we don't think this library should belong to any one team or organization. [Read the full story on the About page.](https://besci-skills-docs.vercel.app/about/)
 
 ## Who it is for
 
@@ -94,7 +94,7 @@ You describe your problem. The navigator asks about it one question at a time, w
 
 ## Install
 
-Every route takes two steps: add this repository as a marketplace (once), then install the `besci-skills` plugin, which brings in every skill. The [install page](https://besci-skills.vercel.app/install/) has screenshots for each tool and a table of how each one gets updates.
+Every route takes two steps: add this repository as a marketplace (once), then install the `besci-skills` plugin, which brings in every skill. The [install docs](https://besci-skills-docs.vercel.app/install/) have screenshots for each tool, and the [update docs](https://besci-skills-docs.vercel.app/update/) explain how each one gets new versions.
 
 **Claude Code** (recommended). Run both, in order, inside Claude Code:
 
@@ -210,7 +210,7 @@ If you don't know which skill you need, start with the navigator. To examine how
 
 ## Principles
 
-We expect a fair question from people with concerns about AI as a medium for knowledge: *are you extracting expert judgment into a machine so that organizations can stop paying for experts?* These principles come from the memorandum of understanding between The Agency Fund and Irrational Labs. The [About page](https://besci-skills.vercel.app/about/) has each one in full.
+We expect a fair question from people with concerns about AI as a medium for knowledge: *are you extracting expert judgment into a machine so that organizations can stop paying for experts?* These principles come from the memorandum of understanding between The Agency Fund and Irrational Labs. The [About page](https://besci-skills-docs.vercel.app/about/) has each one in full.
 
 | Principle | In the library |
 |---|---|

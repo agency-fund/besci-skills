@@ -47,5 +47,22 @@
         }
       ]
     }
+  ],
+  "redirects": [
+    {
+      "source": "/install/:path*",
+      "destination": "https://besci-skills-docs.vercel.app/install/",
+      "permanent": false
+    },
+    {
+      "source": "/contribute/:path*",
+      "destination": "https://besci-skills-docs.vercel.app/contribute/",
+      "permanent": false
+    },
+    {
+      "source": "/about/:path*",
+      "destination": "https://besci-skills-docs.vercel.app/about/",
+      "permanent": false
+    }
   ]
 }

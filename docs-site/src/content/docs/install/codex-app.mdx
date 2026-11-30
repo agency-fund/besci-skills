@@ -1,0 +1,41 @@
+---
+title: Codex in the ChatGPT app
+description: Install the skills in the Codex part of the ChatGPT desktop app, no terminal needed.
+sidebar:
+  order: 2
+---
+
+import { Steps } from '@astrojs/starlight/components';
+import Screenshot from '../../../components/Screenshot.astro';
+import addMenu from '../../../assets/install/codex-1-add-menu.webp';
+import marketplace from '../../../assets/install/codex-2-marketplace.webp';
+import plugin from '../../../assets/install/codex-3-plugin.webp';
+import installed from '../../../assets/install/codex-4-installed.webp';
+
+Use the ChatGPT desktop app. ChatGPT in a browser doesn't have a Plugins page for Codex.
+
+<Steps>
+
+1. Click the **Customize** icon in the left bar to open **Plugins**. Then click **Add → Add a marketplace**.
+
+   <Screenshot src={addMenu} alt="The Codex Plugins page in the ChatGPT app with the Add menu open, listing Create plugin, Add a marketplace, Upload plugin archive, Add custom MCP server, and Record a skill." caption="Plugins, with the Add menu open." marks={[[0.8, 33.2, 3.4, 8.5], [92.0, 7.2, 6.0, 8.0], [80.3, 24.2, 17.3, 5.8]]} />
+
+2. Type `agency-fund/besci-skills` under **Source**. Leave the other boxes empty and click **Add marketplace**.
+
+   ```text
+   agency-fund/besci-skills
+   ```
+
+   <Screenshot src={marketplace} alt="The Add plugin marketplace dialog with agency-fund/besci-skills entered as the source." caption="The filled-in dialog." marks={[[3.0, 26.2, 93.8, 8.7], [72.7, 87.4, 24.1, 8.0]]} narrow />
+
+3. Open the new **Personal** tab and click **+** next to **besci-skills**.
+
+   <Screenshot src={plugin} alt="The Personal tab of Codex Plugins listing besci-skills with a plus button." caption="The library under Personal." marks={[[11.2, 35.9, 9.8, 13.0], [45.0, 78.1, 3.1, 10.0]]} />
+
+4. That's it. Start a new chat and describe what you're working on, or type `@` to pick a skill.
+
+   <Screenshot src={installed} alt="A notice reading Besci Skills plugin installed, with a Try now button, above the Plugins page." caption="Installed." />
+
+</Steps>
+
+Next: [how updates work in Codex](/update/codex/).
