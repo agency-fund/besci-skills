@@ -148,13 +148,18 @@ dl { margin: 0; }
 /* ---------- header ---------- */
 .site-header { position: sticky; top: 0; z-index: 50; background: color-mix(in srgb, var(--bg) 80%, transparent); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); }
 .header-row { display: flex; align-items: center; gap: 0.2rem; height: var(--header-h); position: relative; }
-.site-nav a { position: relative; color: var(--fg-2); text-decoration: none; font-size: 0.9375rem; font-weight: 500; padding: 0.45rem 0.8rem; border-radius: 999px; white-space: nowrap; transition: color var(--t-fast), background var(--t-fast); }
-/* The logo: the sail tile and the besci-skills wordmark (site/src/assets/logo.svg), the home link. */
+.home-tab, .site-nav a { position: relative; color: var(--fg-2); text-decoration: none; font-size: 0.9375rem; font-weight: 500; padding: 0.45rem 0.8rem; border-radius: 999px; white-space: nowrap; transition: color var(--t-fast), background var(--t-fast); }
+/* The logo: "/besci-skills" in Geist Mono with a yellow slash and block cursor (site/src/assets/logo.svg).
+   It links home; the Home tab stays beside it. On the home page the cursor blinks three times, then holds. */
 .brand { display: inline-flex; align-items: center; margin-right: 0.9rem; color: var(--fg); border-radius: var(--r-row); }
-.brand svg { display: block; height: 28px; width: auto; }
-:root[data-theme="dark"] .brand .lm-bg { fill: #161616; stroke: #ffffff; stroke-opacity: 0.16; }
-.site-nav a:hover { color: var(--fg); background: var(--surface-3); }
+/* 23.76px draws the letters at 18px; the SVG is centered on the text's line box, so plain centering lines it up with the tabs. */
+.brand svg { display: block; height: 23.76px; width: auto; }
+.page-index .brand .lm-cursor { animation: lm-blink 1.1s steps(1, end) 0.4s 3; }
+@keyframes lm-blink { 50% { opacity: 0; } }
+.home-tab:hover, .site-nav a:hover { color: var(--fg); background: var(--surface-3); }
 .site-nav a[aria-current="page"] { color: var(--fg); background: var(--surface-3); }
+/* The logo already marks the home page, so the Home tab gets no highlight there. */
+.home-tab[aria-current="page"] { color: var(--fg); }
 .site-nav { display: flex; gap: 0.15rem; }
 .nav-count { display: inline-grid; place-items: center; min-width: 1.25rem; height: 1.25rem; margin-left: 0.4rem; padding: 0 0.35rem; border-radius: 999px; background: var(--accent); color: var(--accent-fg); font-size: 0.75rem; font-weight: 600; line-height: 1; vertical-align: 0.08em; }
 .nav-count[hidden] { display: none; }
@@ -180,6 +185,8 @@ dl { margin: 0; }
 }
 @media (max-width: 480px) {
   .header-actions a.icon-btn { display: none; }
+  .brand { margin-right: 0.4rem; }
+  .brand svg { height: 21.12px; }
 }
 
 /* ---------- footer ---------- */
@@ -1019,7 +1026,7 @@ html:not(.js) .skill-actions, html:not(.js) .skill-actions-note { display: none;
 @keyframes rise { from { opacity: 0; transform: translateY(10px); } }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
-  .reveal { animation: none; }
+  .reveal, .page-index .brand .lm-cursor { animation: none; }
 }
 @media (max-width: 640px) {
   body { font-size: 16px; }
