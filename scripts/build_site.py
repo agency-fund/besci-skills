@@ -95,8 +95,7 @@ ICONS = {
     "map": icon("graph"),
     "arrow": icon("arrow-right"),
     "download": icon("download-simple"),
-    "clip": icon("paperclip"),
-    "replay": icon("arrow-counter-clockwise"),
+    "play": icon("play-fill"),
     "plus": icon("plus"),
     "pencil": icon("pencil-simple"),
     "star": icon("star"),
@@ -724,144 +723,29 @@ def skill_link(name: str, by_name: Dict[str, dict]) -> str:
     return f'<span class="t-skill">{E(name)}</span>'
 
 
-def tool_line(name: str, sub: str, by_name: Dict[str, dict], wf: Optional[int] = None) -> str:
-    """One 'Skill(name)' line in the hero demo, the way Claude Code shows a skill loading."""
-    wf_attr = f' data-wf="{wf}"' if wf is not None else ""
-    return (f'<div class="t-tool" data-step="tool"{wf_attr}><span class="t-b" aria-hidden="true"></span>'
-            f'Skill(<b>{skill_link(name, by_name)}</b>)<span class="t-sub">⎿&nbsp; {E(sub)}</span></div>')
+INTRO_VIDEO = "/assets/video/besci-skills-intro"  # .mp4, .vtt captions, -poster.jpg
+INTRO_LENGTH = ("2:38", "2 minutes 38 seconds")
 
 
-def hero_demo(by_name: Dict[str, dict]) -> str:
-    """Three scripted, illustrative conversations: a meta-skill, an atomic skill, and a workflow.
+def hero_video() -> str:
+    """The intro video, full width under the hero copy so it reads without going fullscreen.
 
-    The full transcript is in the HTML; app.js only reveals it step by step,
-    so readers without JavaScript or with reduced motion see all of it."""
-    sk = lambda n: skill_link(n, by_name)  # noqa: E731
-    clip = ICONS["clip"]
-    meta_panel = f"""
-  <div class="demo-screen" role="tabpanel" id="demo-p-meta" aria-labelledby="demo-t-meta" data-demo-panel="meta">
-    <div class="demo-body" tabindex="0" aria-label="Illustrative conversation using besci-navigator">
-      <div class="t-user" data-step="type"><span class="t-text">We run a voice advisory line for smallholder farmers in Ethiopia. We want it to build their agency, not only their yields. Where do I start?</span></div>
-      {tool_line("besci-navigator", "Loaded skill", by_name)}
-      {tool_line("besci-navigator", f"Read the catalog: {len(by_name)} skills", by_name)}
-      <div class="t-ai" data-step="say"><p class="t-ask">❓ Q1 · The behavior: What would a farmer with more agency do differently next season?<small>➡️ One decision they make on their own, such as when to plant, because one decision is something you can observe.</small></p>
-        <p class="t-ask">❓ Q2 · The data: Is the data you have on these farmers the call logs from the advisory line?<small>➡️ Yes, call logs to start; a survey can come later.</small></p></div>
-      <div class="t-user" data-step="type"><span class="t-text">Q1 yes, planting decisions made with confidence. Q2: call logs, plus a household survey at baseline in March.</span></div>
-      <div class="t-ai" data-step="say"><p class="t-ask">❓ Q3 · The definition: Should the team write down what agency means for these farmers before choosing any measures?<small>➡️ Yes. Measures chosen before a definition measure agency in name only. {sk("define-agency-construct")} does this.</small></p>
-        <p class="t-ask">❓ Q4 · The survey: Should the March survey carry the agency questions, with the call logs as a second source?<small>➡️ Yes. {sk("plan-agency-measurement")} decides which measures go in the calls and which in the survey.</small></p></div>
-      <div class="t-user" data-step="type"><span class="t-text">Yes to both. That covers it.</span></div>
-      <div class="t-ai" data-step="say"><p>This matches the workflow <a href="/workflows/define-and-measure-agency/">Define and measure agency</a>. In the order to use them:</p></div>
-      <div class="t-block" data-step="rows">
-        <div class="t-cap" data-row>Skills that fit</div>
-        <div class="t-hyp" data-row><span class="t-tag">1 · Define</span><span>{sk("define-agency-construct")}: measures chosen before a definition measure “agency” in name only.<small>You'll want: a paragraph on the advisory line and two or three things a confident farmer does differently.</small></span></div>
-        <div class="t-hyp" data-row><span class="t-tag">2 · Measure</span><span>{sk("plan-agency-measurement")}: turns the definition into measures in the calls and outside them. Your call logs already count as data.<small>You'll want: the definition from step 1, and how much room the March survey has.</small></span></div>
-        <div class="t-hyp" data-row><span class="t-tag">3 · Measure</span><span>{sk("draft-survey-items")}: writes the baseline questions so farmers with little schooling can answer them when an enumerator reads them aloud.<small>Optional. You'll want: the measurement plan from step 2.</small></span></div>
-      </div>
-      <div class="t-ai" data-step="say"><p>I'd start with {sk("define-agency-construct")}, since the survey questions depend on it.</p></div>
-    </div>
-  </div>"""
-
-    skill_panel = f"""
-  <div class="demo-screen" role="tabpanel" id="demo-p-skill" aria-labelledby="demo-t-skill" data-demo-panel="skill" hidden>
-    <div class="demo-body" tabindex="0" aria-label="Illustrative conversation using plan-agency-measurement">
-      <div class="t-user" data-step="type"><span class="t-text">I'm working on a WhatsApp AI mentor that coaches secondary-school students on business skills. How should I measure student agency? We define it as students forming, testing, and revising their own business ideas, and knowing when the mentor's help is worth taking. More in the attached file.</span><span class="t-file">{clip}agency-definition.md</span></div>
-      {tool_line("plan-agency-measurement", "Loaded skill", by_name)}
-      <div class="t-ai" data-step="say"><p>Your definition focuses on three constructs: <b>entrepreneurial self-efficacy</b>, <b>revising after feedback</b>, and <b>calibrated reliance on the mentor</b>. One question before I plan anything:</p>
-        <p class="t-ask">What decision will this plan support?<small>Suggested: choosing between the mentor's direct mode and a questions-first mode.</small></p></div>
-      <div class="t-user" data-step="type"><span class="t-text">The mode decision. Students consented to chat analysis, and we can run a 20-minute survey in weeks 1 and 12.</span></div>
-      <div class="t-ai" data-step="say"><p>Here is the plan on the 2x2 agency framework. <i>(have)</i> marks data you already collect.</p></div>
-      <div class="t-block" data-step="rows">
-        <div class="t-cap" data-row>Measures on the 2x2 agency framework</div>
-        <table class="t-grid">
-          <thead><tr data-row><th></th><th>End goal<small>a viable business idea</small></th><th>Digital tool<small>the AI mentor</small></th></tr></thead>
-          <tbody>
-            <tr data-row><th>Thoughts and feelings</th><td><span class="t-m"><span class="t-on">on</span>one-item confidence check after each revision <i>#1</i></span><span class="t-m"><span class="t-off">off</span>self-efficacy scale in the week 1 and 12 survey <i>#2</i></span></td><td class="t-dim">not in focus</td></tr>
-            <tr data-row><th>Choices and actions</th><td><span class="t-m"><span class="t-on">on</span>LLM-coded idea revisions, experimental <i>#3</i></span><span class="t-m"><span class="t-off">off</span>panel pitch rubric (have) <i>#4</i></span></td><td><span class="t-m"><span class="t-on">on</span>delegation versus pushback in chats <i>#5</i></span><span class="t-m"><span class="t-off">off</span>teacher observation checklist <i>#6</i></span></td></tr>
-          </tbody>
-        </table>
-      </div>
-      <div class="t-ai" data-step="say"><p><b>Item #1</b>, drafted example, not from the literature: “How sure are you that you can make your idea work? Not sure / A little sure / Very sure.” Benchmark it against #2 before trusting it.</p></div>
-      <div class="t-block" data-step="rows">
-        <div class="t-cap" data-row>Next steps</div>
-        <ol class="t-list">
-          <li data-row><b>Research:</b> a validated entrepreneurial self-efficacy scale for secondary-school students, with a paste-ready search query</li>
-          <li data-row><b>Adapt</b> #2 with {sk("translate-survey-instrument")}; build #1, #3, #5 and #6 from the drafted examples</li>
-          <li data-row><b>Test:</b> cognitive interviews with 8 students ({sk("draft-cognitive-interview-script")}); check model-coded chat segments against two human coders</li>
-          <li data-row><b>Interpret:</b> drop #1 as a proxy if it does not track #2</li>
-          <li data-row><b>Later:</b> {sk("choose-trial-design")} for the direct versus questions-first comparison</li>
-        </ol>
-      </div>
-      <div class="t-ai" data-step="say"><p class="t-ask">Want me to search for published entrepreneurial self-efficacy scales for #2 now? I will quote only items I can open.<small>Suggested: yes, limited to scales tested with secondary-school students.</small></p></div>
-    </div>
-  </div>"""
-
-    rail_steps = [
-        ("define-key-behavior", "Behavior"),
-        ("decompose-comb-barriers", "COM-B"),
-        ("draft-tdf-interview-guide", "Interviews"),
-        ("synthesize-interview-findings", "Synthesis"),
-        ("select-intervention-levers", "Lever"),
-    ]
-    rail = "".join(
-        f'<li data-stage="{E(by_name.get(n, {}).get("stage", ""))}" title="{E(n)}"><span class="wf-dot">{i + 1}</span><span class="wf-lab">{E(lab)}</span></li>'
-        for i, (n, lab) in enumerate(rail_steps))
-    wf_panel = f"""
-  <div class="demo-screen" role="tabpanel" id="demo-p-workflow" aria-labelledby="demo-t-workflow" data-demo-panel="workflow" hidden>
-    <ol class="wf-rail" aria-label="Workflow steps">{rail}</ol>
-    <div class="demo-body" tabindex="0" aria-label="Illustrative conversation running the from-a-goal-to-a-tested-intervention workflow">
-      <div class="t-user" data-step="type"><span class="t-text">Rural women in India learn about kangaroo mother care in a hospital health education session, but few report practicing it at home. Why? I want to study this qualitatively with a small sample, then design the most promising intervention. Which workflow fits?</span></div>
-      {tool_line("besci-navigator", "Matched workflow: from-a-goal-to-a-tested-intervention", by_name)}
-      <div class="t-ai" data-step="say"><p>This fits <a href="/workflows/from-a-goal-to-a-tested-intervention/">From a goal to a tested intervention</a>. I will run its first five skills, from the behavior to a chosen lever, and stop wherever you need to decide.</p></div>
-      {tool_line("define-key-behavior", "Step 1 of 5", by_name, 0)}
-      <div class="t-ai" data-step="say"><p><b>Target behavior:</b> after discharge, mothers of low-birthweight babies hold the baby skin-to-skin at home every day, for the hours the nurses advised, through the first four weeks. Observable on the ASHA's home visits and a daily tick-sheet.</p></div>
-      {tool_line("decompose-comb-barriers", "Step 2 of 5", by_name, 1)}
-      <div class="t-block" data-step="rows">
-        <div class="t-cap" data-row>Barrier hypotheses, by COM-B</div>
-        <div class="t-hyp" data-row><span class="t-tag">O, social</span><span>The mother-in-law thinks a bare baby will catch cold<small>Ask: “What did your mother-in-law say the first time you held the baby this way?”</small></span></div>
-        <div class="t-hyp" data-row><span class="t-tag">O, physical</span><span>Housework leaves no long stretch to sit with the baby<small>Ask: “Walk me through yesterday. When could you have held the baby?”</small></span></div>
-        <div class="t-hyp" data-row><span class="t-tag">M, reflective</span><span>KMC feels like a hospital treatment that ended at discharge<small>Ask: “Why do you think the nurses asked you to do this?”</small></span></div>
-      </div>
-      <p class="t-note t-decide" data-step="note">You decide: which hypotheses go to a field round?</p>
-      <div class="t-user" data-step="type"><span class="t-text">All three. We can interview about 12 mothers and a few mothers-in-law.</span></div>
-      {tool_line("draft-tdf-interview-guide", "Step 3 of 5", by_name, 2)}
-      <div class="t-ai" data-step="say"><p>Interview guide ready: questions mapped to the TDF domains behind each hypothesis, a short module for mothers-in-law, and probes to read aloud in Hindi. Interview each mother on her own; what she says about the family changes when her mother-in-law is in the room.</p></div>
-      <p class="t-gap" data-step="note">Four weeks of interviews later</p>
-      <div class="t-user" data-step="type"><span class="t-text">Notes from 12 mothers and 5 mothers-in-law in six villages.</span><span class="t-file">{clip}interview-notes.docx</span></div>
-      {tool_line("synthesize-interview-findings", "Step 4 of 5", by_name, 3)}
-      <div class="t-block" data-step="rows">
-        <div class="t-cap" data-row>Barrier diagnosis</div>
-        <div class="t-res is-yes" data-row><span>Mother-in-law's worry about cold</span><b>supported</b><small>9 of 12</small></div>
-        <div class="t-res is-yes" data-row><span>No long stretch of time</span><b>supported</b><small>7 of 12</small></div>
-        <div class="t-res is-no" data-row><span>“Only for the hospital”</span><b>not supported</b><small>2 of 12</small></div>
-      </div>
-      {tool_line("select-intervention-levers", "Step 5 of 5", by_name, 4)}
-      <div class="t-ai" data-step="say"><p><b>Barrier:</b> the mother-in-law's worry about cold, which also keeps her from taking a turn. <b>Function:</b> Enablement, the strongest on APEASE. <b>Technique:</b> practical social support: on the first home visit, the ASHA shows the mother-in-law how to hold the baby skin-to-skin too, so the hours are shared. Kept for the next pilot: Modelling, a short video of local grandmothers doing it.</p>
-        <p>Next, {sk("draft-lever-content")} writes the ASHA's home-visit script and {sk("design-pilot-feasibility-study")} plans a pilot in ten villages.</p></div>
-    </div>
-  </div>"""
-
-    tabs = [("meta", "Use a meta-skill", "Meta-skill"), ("skill", "Use an atomic skill", "Atomic skill"), ("workflow", "Run a workflow", "Workflow")]
-    # Short labels replace the long ones on narrow screens, where three long tabs overflow.
-    tab_html = "\n      ".join(
-        f'<button class="demo-tab" type="button" role="tab" id="demo-t-{k}" aria-controls="demo-p-{k}" '
-        + ('aria-selected="true"' if i == 0 else 'aria-selected="false" tabindex="-1"')
-        + f' data-demo-tab="{k}"><span class="demo-tab-long">{E(long)}</span><span class="demo-tab-short">{E(short)}</span></button>'
-        for i, (k, long, short) in enumerate(tabs))
-    return f"""<div class="demo reveal" style="--i:2" data-demo>
-  <div class="demo-bar">
-    <div class="demo-tabs" role="tablist" aria-label="Example">
-      {tab_html}
-    </div>
-  </div>{meta_panel}{skill_panel}{wf_panel}
-  <div class="demo-foot">
-    <span>Example Use Cases</span>
-    <span class="demo-foot-actions">
-      <a href="/skills/besci-navigator/" data-demo-for="meta">Open this skill {ICONS['arrow']}</a>
-      <a href="/skills/plan-agency-measurement/" data-demo-for="skill" hidden>Open this skill {ICONS['arrow']}</a>
-      <a href="/workflows/from-a-goal-to-a-tested-intervention/" data-demo-for="workflow" hidden>Open this workflow {ICONS['arrow']}</a>
-      <button class="demo-replay" type="button" hidden>{ICONS['replay']} Replay</button>
-    </span>
-  </div>
+    The video opens on a blank card, so the poster is the /besci-skills title at 0:02, and a
+    button under the title names the video and starts it. app.js shows that button and hides
+    the browser's controls until the video plays; without JavaScript the browser's own controls
+    play it."""
+    v = INTRO_VIDEO
+    short, spoken = INTRO_LENGTH
+    return f"""<div class="intro reveal" style="--i:4" data-intro>
+  <video class="intro-video" controls preload="none" playsinline width="1920" height="1080" poster="{v}-poster.jpg"
+    aria-label="Introduction to the Behavioral Science Skills Library, {spoken}">
+    <source src="{v}.mp4" type="video/mp4">
+    <track kind="captions" src="{v}.vtt" srclang="en" label="English">
+    <a href="{v}.mp4">Download the intro video (MP4)</a>
+  </video>
+  <button class="intro-play" type="button" hidden aria-label="Play the intro video, {spoken}">
+    <span class="intro-pill"><span class="intro-icon">{ICONS['play']}</span><b>Watch the intro</b><span class="intro-len">{short}</span></span>
+  </button>
 </div>"""
 
 
@@ -1038,15 +922,13 @@ def build_index(skills: List[dict], taxonomy: dict, workflows: List[dict]) -> No
     body = f"""
 <section class="hero">
   <div class="hero-bg" aria-hidden="true"></div>
-  <div class="hero-grid">
-    <div class="hero-copy">
-      <div class="hero-logos reveal" style="--i:0">{logos_html()}</div>
-      <h1 class="reveal" style="--i:1">Behavioral science skills for your AI assistant</h1>
-      <p class="lede reveal" style="--i:2">{E(TAGLINE)}</p>
-      <p class="hero-actions reveal" style="--i:3"><a class="btn" href="{DOCS_URL}/getting-started/#install-the-skills">Install {ICONS['arrow']}</a> <a class="btn-secondary" href="/skills/">Browse skills</a></p>
-    </div>
-    {hero_demo(by_name)}
+  <div class="hero-head">
+    <div class="hero-logos reveal" style="--i:0">{logos_html()}</div>
+    <h1 class="reveal" style="--i:1">Behavioral science skills for your AI assistant</h1>
+    <p class="lede reveal" style="--i:2">{E(TAGLINE)}</p>
+    <p class="hero-actions reveal" style="--i:3"><a class="btn" href="{DOCS_URL}/getting-started/#install-the-skills">Install {ICONS['arrow']}</a> <a class="btn-secondary" href="/skills/">Browse skills</a></p>
   </div>
+  {hero_video()}
 </section>
 
 <section class="section" aria-labelledby="stages-h">

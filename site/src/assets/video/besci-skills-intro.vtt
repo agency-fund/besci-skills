@@ -1,0 +1,156 @@
+WEBVTT
+
+00:00:03.760 --> 00:00:06.705
+[Practitioner] Why do people
+sign up, and never come back?
+
+00:00:07.005 --> 00:00:09.382
+[Learner] Why don't we always
+do what we say we'll do?
+
+00:00:09.682 --> 00:00:13.750
+[Researcher] How much of our behavior
+is driven by what others are doing?
+
+00:00:14.050 --> 00:00:16.690
+These are behavioral science questions.
+
+00:00:16.690 --> 00:00:19.472
+They ask what people actually do, and why.
+
+00:00:20.093 --> 00:00:23.593
+Ask a behavioral scientist,
+and they'll point you to a framework.
+
+00:00:23.593 --> 00:00:25.994
+COM-B. EAST. MINDSPACE.
+
+00:00:26.134 --> 00:00:31.074
+But there are dozens, scattered across
+psychology, economics and public health.
+
+00:00:31.074 --> 00:00:32.691
+Many sit behind paywalls.
+
+00:00:32.831 --> 00:00:36.820
+If you run a program on a deadline,
+you don't have months to read them.
+
+00:00:37.360 --> 00:00:40.912
+We believe AI can open this
+knowledge to everyone.
+
+00:00:41.052 --> 00:00:43.912
+But behavioral science is
+a dispersed discipline.
+
+00:00:43.912 --> 00:00:47.440
+No single team holds all of it,
+so we need to learn from each other.
+
+00:00:47.580 --> 00:00:52.140
+That's why The Agency Fund and Irrational
+Labs built a marketplace for behavioral
+
+00:00:52.140 --> 00:00:53.475
+science skills.
+
+00:00:54.560 --> 00:01:00.366
+A skill is a set of instructions your AI
+assistant loads when a task calls for it.
+
+00:01:00.506 --> 00:01:04.646
+An atomic skill covers one method.
+It asks about your situation first,
+
+00:01:04.646 --> 00:01:08.811
+names the evidence it draws on,
+and says when to bring in a specialist.
+
+00:01:08.951 --> 00:01:12.721
+A meta-skill, the navigator,
+helps you find the right ones.
+
+00:01:13.393 --> 00:01:15.633
+Let's see how it works in Claude Code.
+
+00:01:15.853 --> 00:01:19.856
+[Practitioner] Parents sign up for
+our chatbot, then go quiet. Why?
+
+00:01:20.076 --> 00:01:22.396
+The navigator doesn't answer right away.
+
+00:01:22.396 --> 00:01:27.824
+In a Socratic way, it asks one question at
+a time, each with a recommended answer.
+
+00:01:28.044 --> 00:01:30.143
+[Practitioner] My team
+wants to send a reminder.
+
+00:01:30.363 --> 00:01:34.668
+Before settling on a fix, it asks
+what is really stopping parents.
+
+00:01:34.888 --> 00:01:39.108
+Then it sums up a few directions to think
+about, and recommends skills that build
+
+00:01:39.108 --> 00:01:40.825
+on each other, in order.
+
+00:01:42.093 --> 00:01:45.613
+Say you've decided these are the
+steps to learn why parents drop off,
+
+00:01:45.613 --> 00:01:47.703
+and to design a fix.
+
+00:01:47.923 --> 00:01:51.483
+At each step, you and your
+AI make something together,
+
+00:01:51.483 --> 00:01:54.587
+and the way you do it can
+be written down as a skill.
+
+00:01:54.807 --> 00:01:59.047
+We've prepared a few in the library.
+But the bigger idea is for you to build
+
+00:01:59.047 --> 00:02:02.274
+skills that make AI
+useful in your own work.
+
+00:02:02.494 --> 00:02:07.038
+Our skill creator helps you write one,
+and our eval skill gives it a first check.
+
+00:02:08.227 --> 00:02:13.470
+Skills may help you with the methods. Deciding
+what fits your program is still your job.
+
+00:02:13.720 --> 00:02:18.300
+Some work can't be automated at all,
+like collecting data or making sense of
+
+00:02:18.300 --> 00:02:19.468
+what people tell you.
+
+00:02:19.718 --> 00:02:23.558
+So start with skills from the
+library and its growing community,
+
+00:02:23.558 --> 00:02:26.868
+and make a habit of exercising
+your own agency with AI.
+
+00:02:27.118 --> 00:02:30.835
+Then write skills and workflows
+of your own, and give them back.
+
+00:02:31.727 --> 00:02:34.838
+Build behavioral science
+skills into your AI.
+

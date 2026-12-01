@@ -1,7 +1,7 @@
 /* Behavioral Science Skills: client script. No dependencies.
    Theme (follows the system until the reader picks), mobile menu, copy buttons,
    tabs (install options, and the file tabs on skill pages), the home page's
-   hero demo and stage flow chart, workflow graphs (Workflows pages and home
+   intro video and stage flow chart, workflow graphs (Workflows pages and home
    tiles), catalog search and
    filters with URL sync, TOC scroll-spy, the propose form (prefilled GitHub
    issue), and the upload form (/api/submit).
@@ -203,145 +203,33 @@
   }
 
 
-  /* ---------- home: hero demo, a scripted conversation revealed step by step ----------
-     The whole transcript is in the HTML. Steps are marked data-step="type|tool|say|rows|note";
-     tool steps with data-wf advance the workflow rail. */
-  var demoBox = $("[data-demo]");
-  if (demoBox) {
-    var dTabs = $$("[data-demo-tab]", demoBox);
-    var dPanels = $$("[data-demo-panel]", demoBox);
-    var dLinks = $$("[data-demo-for]", demoBox);
-    var replayBtn = $(".demo-replay", demoBox);
-    var players = {}, current = null, demoVisible = true;
-
-    var wrapWords = function (el) {
-      var walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, null), nodes = [], n, out = [];
-      while ((n = walker.nextNode())) if (/\S/.test(n.nodeValue)) nodes.push(n);
-      nodes.forEach(function (t) {
-        var frag = document.createDocumentFragment();
-        t.nodeValue.split(/(\s+)/).forEach(function (part) {
-          if (!part) return;
-          if (!/\S/.test(part)) { frag.appendChild(document.createTextNode(part)); return; }
-          var w = document.createElement("span"); w.className = "w"; w.textContent = part;
-          frag.appendChild(w); out.push(w);
-        });
-        t.parentNode.replaceChild(frag, t);
-      });
-      return out;
-    };
-
-    var makePlayer = function (panel) {
-      var body = $(".demo-body", panel);
-      var steps = $$("[data-step]", body);
-      var rail = $$(".wf-rail li", panel);
-      var acts = [], pos = 0, timer = null, playing = false, paused = false, follow = true;
-      var self = { played: false };
-      var setRail = function (n) {
-        rail.forEach(function (li, j) { li.classList.toggle("is-done", j < n); li.classList.toggle("is-active", j === n); });
+  /* ---------- home: intro video ----------
+     The button over the poster names the video and starts it; once it plays, the browser's
+     controls take over. Without JavaScript the button stays hidden and the controls show. */
+  var intro = $("[data-intro]");
+  if (intro) {
+    var introVideo = $("video", intro), introPlay = $(".intro-play", intro);
+    if (introVideo && introPlay) {
+      var introStarted = function () {
+        if (introPlay.hidden) return;
+        introPlay.hidden = true;
+        introVideo.controls = true;
+        intro.classList.remove("is-idle");  // back to the full 16:9 frame
+        var r = intro.getBoundingClientRect();
+        if (r.top < 0 || r.bottom > window.innerHeight) intro.scrollIntoView({ block: "center", behavior: reduceMotion ? "auto" : "smooth" });
       };
-      var add = function (fn, d) { acts.push({ fn: fn, d: d }); };
-
-      steps.forEach(function (st) {
-        var kind = st.getAttribute("data-step"), wf = st.getAttribute("data-wf");
-        var reveal = function () { st.classList.remove("is-pending"); if (wf !== null) setRail(parseInt(wf, 10)); };
-        if (kind === "type") {
-          var t = $(".t-text", st), full = t.textContent;
-          st._full = full;
-          var per = Math.max(10, Math.min(28, 1500 / full.length));
-          add(reveal, 150);
-          for (var c = 1; c <= full.length; c++) add((function (k) { return function () { t.textContent = full.slice(0, k); }; })(c), per);
-          add(function () { st.classList.add("is-sent"); }, 550);
-        } else if (kind === "tool") {
-          add(reveal, 800);
-          add(function () { st.classList.add("is-done"); }, 350);
-        } else if (kind === "say") {
-          st._words = wrapWords(st);
-          add(reveal, 60);
-          st._words.forEach(function (w) { add(function () { w.classList.add("on"); }, 22); });
-          add(function () {}, 450);
-        } else if (kind === "rows") {
-          add(reveal, 120);
-          $$("[data-row]", st).forEach(function (r) { add(function () { r.classList.add("on"); }, 180); });
-          add(function () {}, 450);
-        } else {
-          add(reveal, 750);
-        }
+      introVideo.controls = false;
+      introPlay.hidden = false;
+      intro.classList.add("is-idle");
+      introPlay.addEventListener("click", function () {
+        introStarted();
+        introVideo.focus({ preventScroll: true });
+        var p = introVideo.play();
+        if (p && p.catch) p.catch(function () { /* the controls are showing; the reader can press play */ });
+        track("intro_video_play");
       });
-      add(function () { setRail(rail.length); }, 0);
-
-      var reset = function () {
-        steps.forEach(function (st) {
-          st.classList.add("is-pending");
-          st.classList.remove("is-sent", "is-done");
-          if (st._full !== undefined) $(".t-text", st).textContent = "";
-          (st._words || []).forEach(function (w) { w.classList.remove("on"); });
-          $$("[data-row]", st).forEach(function (r) { r.classList.remove("on"); });
-        });
-        setRail(-1);
-        body.scrollTop = 0; pos = 0; follow = true;
-      };
-      var tick = function () {
-        if (!playing) return;
-        if (pos >= acts.length) { playing = false; return; }
-        var a = acts[pos++];
-        a.fn();
-        if (follow) body.scrollTop = body.scrollHeight;
-        timer = setTimeout(tick, a.d);
-      };
-      self.play = function () { clearTimeout(timer); reset(); playing = true; paused = false; self.played = true; timer = setTimeout(tick, 500); };
-      self.pause = function () { if (playing) { clearTimeout(timer); playing = false; paused = true; } };
-      self.resume = function () { if (paused) { paused = false; playing = true; tick(); } };
-
-      // Stop following the newest line once the reader scrolls up; follow again at the bottom.
-      var userScroll = function () { setTimeout(function () { follow = body.scrollHeight - body.scrollTop - body.clientHeight < 48; }, 80); };
-      body.addEventListener("wheel", userScroll, { passive: true });
-      body.addEventListener("touchmove", userScroll, { passive: true });
-      body.addEventListener("keydown", userScroll);
-      reset();
-      return self;
-    };
-
-    var selectDemo = function (name, focus) {
-      dTabs.forEach(function (t) {
-        var on = t.getAttribute("data-demo-tab") === name;
-        t.setAttribute("aria-selected", on ? "true" : "false");
-        t.tabIndex = on ? 0 : -1;
-        if (on && focus) t.focus();
-      });
-      dPanels.forEach(function (p) { p.hidden = p.getAttribute("data-demo-panel") !== name; });
-      dLinks.forEach(function (a) { a.hidden = a.getAttribute("data-demo-for") !== name; });
-      if (reduceMotion) return;
-      if (current && current !== players[name]) current.pause();
-      current = players[name];
-      if (!current.played) current.play(); else if (demoVisible && !document.hidden) current.resume();
-    };
-
-    if (!reduceMotion) {
-      demoBox.classList.add("is-anim");
-      dPanels.forEach(function (p) { players[p.getAttribute("data-demo-panel")] = makePlayer(p); });
-      if (replayBtn) {
-        replayBtn.hidden = false;
-        replayBtn.addEventListener("click", function () { if (current) current.play(); });
-      }
-      if ("IntersectionObserver" in window) {
-        new IntersectionObserver(function (es) {
-          demoVisible = es[0].isIntersecting;
-          if (current) { if (demoVisible) current.resume(); else current.pause(); }
-        }, { threshold: 0.15 }).observe(demoBox);
-      }
-      document.addEventListener("visibilitychange", function () {
-        if (!current) return;
-        if (document.hidden) current.pause(); else if (demoVisible) current.resume();
-      });
+      introVideo.addEventListener("play", introStarted);
     }
-    dTabs.forEach(function (t, i) {
-      t.addEventListener("click", function () { selectDemo(t.getAttribute("data-demo-tab"), false); });
-      t.addEventListener("keydown", function (e) {
-        var j = e.key === "ArrowRight" ? (i + 1) % dTabs.length : e.key === "ArrowLeft" ? (i - 1 + dTabs.length) % dTabs.length : -1;
-        if (j >= 0) { e.preventDefault(); selectDemo(dTabs[j].getAttribute("data-demo-tab"), true); }
-      });
-    });
-    selectDemo(dTabs.length ? dTabs[0].getAttribute("data-demo-tab") : "skill", false);
   }
 
   /* ---------- home: stage flow chart ----------
