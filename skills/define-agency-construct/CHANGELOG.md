@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.4.0 - 2026-12-01
+A run now says what it rests on as it starts: the source post, written by The Agency Fund with Google Jigsaw; why the method helps; how settled the evidence on agency is; and a link to the skill's page, where the method and its sources can be read. The instruction is a new line in the shared voice block. "What it does" now says what the 2x2 grid is for: it shows what a definition leaves out. The "Missing context" test case checks the opening. Edited with Claude.
+
 ## 0.3.0 - 2026-11-11
 Follows the conversational-voice standard. The definition opens with a few plain sentences to the user (the working definition, the cells it covers and leaves open, and that it stays a hypothesis until users are asked), and its title says in plain words what agency means for the tool's users. "Not agency" becomes "What your usage numbers measure instead", "Erosion would look like" becomes "Signs the tool is wearing agency down", and the "Construct" column is glossed as a defined, measurable idea. The output ends with next moves and their reasons, chosen from candidates listed in the closing, and the skill carries the shared voice block. The method is unchanged. Edited with Claude.
 
