@@ -728,27 +728,25 @@ INTRO_LENGTH = ("2:38", "2 minutes 38 seconds")
 
 
 def hero_video() -> str:
-    """The intro video beside the hero copy.
+    """The intro video, full width under the hero copy so it reads without going fullscreen.
 
-    The video opens on a blank card, so the poster is a frame from 0:16, and a button over it
-    names the video and starts it. app.js shows that button and hides the browser's controls
-    until the video plays; without JavaScript the browser's own controls play it."""
+    The video opens on a blank card, so the poster is the /besci-skills title at 0:02, and a
+    button under the title names the video and starts it. app.js shows that button and hides
+    the browser's controls until the video plays; without JavaScript the browser's own controls
+    play it."""
     v = INTRO_VIDEO
     short, spoken = INTRO_LENGTH
-    return f"""<figure class="intro reveal" style="--i:2" data-intro>
-  <div class="intro-frame">
-    <video class="intro-video" controls preload="none" playsinline width="1920" height="1080" poster="{v}-poster.jpg"
-      aria-label="Introduction to the Behavioral Science Skills Library, {spoken}">
-      <source src="{v}.mp4" type="video/mp4">
-      <track kind="captions" src="{v}.vtt" srclang="en" label="English">
-      <a href="{v}.mp4">Download the intro video (MP4)</a>
-    </video>
-    <button class="intro-play" type="button" hidden aria-label="Play the intro video, {spoken}">
-      <span class="intro-pill"><span class="intro-icon">{ICONS['play']}</span><b>Watch the intro</b><span class="intro-len">{short}</span></span>
-    </button>
-  </div>
-  <figcaption>Why the library exists, what a skill is, and the navigator at work in Claude Code.</figcaption>
-</figure>"""
+    return f"""<div class="intro reveal" style="--i:4" data-intro>
+  <video class="intro-video" controls preload="none" playsinline width="1920" height="1080" poster="{v}-poster.jpg"
+    aria-label="Introduction to the Behavioral Science Skills Library, {spoken}">
+    <source src="{v}.mp4" type="video/mp4">
+    <track kind="captions" src="{v}.vtt" srclang="en" label="English">
+    <a href="{v}.mp4">Download the intro video (MP4)</a>
+  </video>
+  <button class="intro-play" type="button" hidden aria-label="Play the intro video, {spoken}">
+    <span class="intro-pill"><span class="intro-icon">{ICONS['play']}</span><b>Watch the intro</b><span class="intro-len">{short}</span></span>
+  </button>
+</div>"""
 
 
 def stage_flow(skills: List[dict], taxonomy: dict, by_name: Dict[str, dict]) -> str:
@@ -924,15 +922,15 @@ def build_index(skills: List[dict], taxonomy: dict, workflows: List[dict]) -> No
     body = f"""
 <section class="hero">
   <div class="hero-bg" aria-hidden="true"></div>
+  <div class="hero-logos reveal" style="--i:0">{logos_html()}</div>
   <div class="hero-grid">
-    <div class="hero-copy">
-      <div class="hero-logos reveal" style="--i:0">{logos_html()}</div>
-      <h1 class="reveal" style="--i:1">Behavioral science skills for your AI assistant</h1>
+    <h1 class="reveal" style="--i:1">Behavioral science skills for your AI assistant</h1>
+    <div class="hero-side">
       <p class="lede reveal" style="--i:2">{E(TAGLINE)}</p>
       <p class="hero-actions reveal" style="--i:3"><a class="btn" href="{DOCS_URL}/getting-started/#install-the-skills">Install {ICONS['arrow']}</a> <a class="btn-secondary" href="/skills/">Browse skills</a></p>
     </div>
-    {hero_video()}
   </div>
+  {hero_video()}
 </section>
 
 <section class="section" aria-labelledby="stages-h">

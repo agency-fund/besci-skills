@@ -210,9 +210,17 @@
   if (intro) {
     var introVideo = $("video", intro), introPlay = $(".intro-play", intro);
     if (introVideo && introPlay) {
-      var introStarted = function () { introPlay.hidden = true; introVideo.controls = true; };
+      var introStarted = function () {
+        if (introPlay.hidden) return;
+        introPlay.hidden = true;
+        introVideo.controls = true;
+        intro.classList.remove("is-idle");  // back to the full 16:9 frame
+        var r = intro.getBoundingClientRect();
+        if (r.top < 0 || r.bottom > window.innerHeight) intro.scrollIntoView({ block: "center", behavior: reduceMotion ? "auto" : "smooth" });
+      };
       introVideo.controls = false;
       introPlay.hidden = false;
+      intro.classList.add("is-idle");
       introPlay.addEventListener("click", function () {
         introStarted();
         introVideo.focus({ preventScroll: true });
