@@ -264,7 +264,7 @@ dl { margin: 0; }
 .tag:hover { color: var(--fg); }
 
 /* ---------- hero ---------- */
-.hero { position: relative; isolation: isolate; padding: clamp(2.5rem, 5vw, 4rem) 0 1rem; }
+.hero { position: relative; isolation: isolate; padding: clamp(2rem, 4vw, 3rem) 0 1rem; }
 /* The faded photo runs full width, from under the header to below the hero. */
 .hero-bg { position: absolute; z-index: -1; top: calc(-1 * var(--header-h)); bottom: -7rem; left: 50%; width: 100vw; transform: translateX(-50%); pointer-events: none;
   background: url("/assets/hero-dhow.jpg") 58% 32% / cover no-repeat; opacity: 0.2;
@@ -274,12 +274,11 @@ dl { margin: 0; }
   -webkit-mask-image: linear-gradient(to bottom, #000 25%, transparent 92%), radial-gradient(ellipse 70% 95% at 55% 30%, #000 35%, transparent 100%);
   mask-image: linear-gradient(to bottom, #000 25%, transparent 92%), radial-gradient(ellipse 70% 95% at 55% 30%, #000 35%, transparent 100%);
   -webkit-mask-composite: source-in; mask-composite: intersect; }
-/* The headline on the left; the lede and buttons on the right, sitting on the headline's last line. */
-.hero-grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 1.1rem 4rem; align-items: end; margin-top: 1.25rem; }
-@media (max-width: 960px) { .hero-grid { grid-template-columns: 1fr; } }
-.hero h1 { font-size: clamp(2.75rem, 6vw, 4.5rem); font-weight: 600; letter-spacing: -0.045em; line-height: 1.02; margin: 0; max-width: 13ch; }
-.hero .lede { margin: 0; max-width: 42ch; }
-.hero-actions { display: flex; gap: 0.6rem; flex-wrap: wrap; margin: 1.5rem 0 0; align-items: center; }
+/* One centered column above the video: partner logos, the headline on two balanced lines, the lede, the buttons. */
+.hero-head { display: flex; flex-direction: column; align-items: center; text-align: center; }
+.hero h1 { font-size: clamp(2.75rem, 6vw, 4.5rem); font-weight: 600; letter-spacing: -0.045em; line-height: 1.02; margin: 1.5rem 0 0; text-wrap: balance; }
+.hero .lede { margin: 1.25rem 0 0; max-width: 35rem; text-wrap: balance; }
+.hero-actions { display: flex; gap: 0.6rem; flex-wrap: wrap; justify-content: center; margin: 1.75rem 0 0; align-items: center; }
 .hero-logos .logos { gap: 0.9rem; }
 .hero-logos .logo-taf svg { height: 23px; }
 .hero-logos .logo-il svg { height: 33px; }
@@ -289,7 +288,7 @@ dl { margin: 0; }
 /* Hero intro video, the full width of the page so it reads without going fullscreen.
    The poster is the video's /besci-skills title card; the pill sits under the title, names the
    video, and plays it. The pill scales with the frame (cqi), and its parts scale with it (em). */
-.intro { position: relative; container-type: inline-size; margin-top: clamp(2rem, 4vw, 3rem); aspect-ratio: 16 / 9; border: 1px solid var(--border); border-radius: var(--r-card); overflow: hidden; background: #f1f0ec; box-shadow: var(--shadow); }
+.intro { position: relative; container-type: inline-size; margin-top: clamp(2rem, 3.5vw, 2.5rem); aspect-ratio: 16 / 9; border: 1px solid var(--border); border-radius: var(--r-card); overflow: hidden; background: #f1f0ec; box-shadow: var(--shadow); }
 .intro-video { display: block; width: 100%; height: 100%; object-fit: cover; }
 .intro-play { position: absolute; inset: 0; width: 100%; margin: 0; padding: 0; border: 0; background: transparent; font: inherit; color: inherit; cursor: pointer; }
 .intro-play[hidden] { display: none; }
@@ -307,8 +306,8 @@ dl { margin: 0; }
    and the button sit above the fold. app.js removes is-idle on play and the full 16:9 frame returns. */
 @media (min-width: 961px) {
   .intro.is-idle { aspect-ratio: 2.2 / 1; }
-  .intro.is-idle .intro-video { object-position: 50% 90%; }
-  .intro.is-idle .intro-pill { top: 54.6%; }
+  .intro.is-idle .intro-video { object-position: 50% 100%; }
+  .intro.is-idle .intro-pill { top: 52.3%; }
 }
 
 /* A skill name in mono, linked to its page */

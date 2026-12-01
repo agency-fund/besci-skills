@@ -922,13 +922,11 @@ def build_index(skills: List[dict], taxonomy: dict, workflows: List[dict]) -> No
     body = f"""
 <section class="hero">
   <div class="hero-bg" aria-hidden="true"></div>
-  <div class="hero-logos reveal" style="--i:0">{logos_html()}</div>
-  <div class="hero-grid">
+  <div class="hero-head">
+    <div class="hero-logos reveal" style="--i:0">{logos_html()}</div>
     <h1 class="reveal" style="--i:1">Behavioral science skills for your AI assistant</h1>
-    <div class="hero-side">
-      <p class="lede reveal" style="--i:2">{E(TAGLINE)}</p>
-      <p class="hero-actions reveal" style="--i:3"><a class="btn" href="{DOCS_URL}/getting-started/#install-the-skills">Install {ICONS['arrow']}</a> <a class="btn-secondary" href="/skills/">Browse skills</a></p>
-    </div>
+    <p class="lede reveal" style="--i:2">{E(TAGLINE)}</p>
+    <p class="hero-actions reveal" style="--i:3"><a class="btn" href="{DOCS_URL}/getting-started/#install-the-skills">Install {ICONS['arrow']}</a> <a class="btn-secondary" href="/skills/">Browse skills</a></p>
   </div>
   {hero_video()}
 </section>
