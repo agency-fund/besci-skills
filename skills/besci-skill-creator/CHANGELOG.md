@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.5.1 - 2026-12-01
+Bundles the updated spec and skill template: a skill now says what its run rests on as it starts, with a link to its page on the library site, and the template's Missing context case checks that opening. The interview guide's description of that case follows. Edited with Claude.
+
 ## 0.5.0 - 2026-11-25
 Asks one question at a time, as grill-me does, and waits for the answer before the next. Version 0.4.0 told the creator to ask every open question in one round of numbered questions. The rounds wording and the two-question template are gone. Recommended answers are for decisions only: a question about the author's own experience of the method is asked plainly, without a guessed answer. The rule to word each question so "yes" accepts the recommendation is gone. The interview guide, the revising step, and the test cases follow. Edited with Claude.
 

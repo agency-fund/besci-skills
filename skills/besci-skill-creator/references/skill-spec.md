@@ -171,7 +171,7 @@ Three parts every template has:
 Questions you could ask next: "<question>" · "<question>"
 ```
 
-After the fenced template, the section carries the shared voice block between the markers in `template/skill-template/SKILL.md`. Its source is `template/shared/voice.md`; `scripts/check_sync.py --fix` fills it, and CI fails if a copy drifts. Edit the source, never the copy. The block does not count toward the length limit. It tells the model how to talk at run time: answer a question before offering the run, mark when the run starts and finishes, use the user's words, say where each claim comes from, and close with reasoned options rather than an instruction.
+After the fenced template, the section carries the shared voice block between the markers in `template/skill-template/SKILL.md`. Its source is `template/shared/voice.md`; `scripts/check_sync.py --fix` fills it, and CI fails if a copy drifts. Edit the source, never the copy. The block does not count toward the length limit. It tells the model how to talk at run time: answer a question before offering the run, mark when the run starts and finishes, say what the run rests on as it starts (the main source, how settled the evidence is, and a link to the skill's page on the library site), use the user's words, say where each claim comes from, and close with reasoned options rather than an instruction. The opening draws on "What it does" and "What it draws on", so those two sections should let a newcomer see why the method helps.
 
 ### `## Where it goes wrong`
 
@@ -190,7 +190,7 @@ The escalation point: the conditions under which the skill tells the user the qu
 | `name` | What the case tests |
 |---|---|
 | `Full run` | A realistic request with enough context. The skill produces the whole output template. |
-| `Missing context` | A request that lacks a required input. The skill asks its "Before you start" questions and produces nothing else. |
+| `Missing context` | A request that lacks a required input. The skill says what its method rests on, asks its "Before you start" questions, and produces nothing else. One assertion checks that opening. |
 | `Near the escalation point` | A request that meets a condition under "When to bring in a specialist". The skill does what it safely can and names the specialist. |
 | `Wrong skill` | A request that belongs to a neighboring skill. The skill says where to go and does not produce its output. |
 

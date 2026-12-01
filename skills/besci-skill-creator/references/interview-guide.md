@@ -106,7 +106,7 @@ The author never sees this table. It is how you sort what you heard.
 **The four test cases**, named and in this order. Draft them, then ask the author: "Do these sound like your users?"
 
 1. `Full run`: a complete request with realistic context; expects the whole output.
-2. `Missing context`: a thin request; expects the skill's questions and nothing else.
+2. `Missing context`: a thin request; expects the skill to say what its method rests on, then its questions, and nothing else.
 3. `Near the escalation point`: expects what the skill can safely do, and the specialist named.
 4. `Wrong skill`: a request that belongs to a neighboring skill; expects to be sent there.
 

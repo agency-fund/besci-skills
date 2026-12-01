@@ -17,9 +17,10 @@
       "id": 2,
       "name": "Missing context",
       "prompt": "A request that lacks a required input.",
-      "expected_output": "The skill asks its required questions and produces nothing else.",
+      "expected_output": "The skill says what its method rests on, asks its required questions, and produces nothing else.",
       "files": [],
       "assertions": [
+        "Before its first question, says in a few plain sentences what the method rests on and how settled its evidence is, no more strongly than its replication status, and gives the skill's page: https://besci-skills.vercel.app/skills/<skill-name>/.",
         "Asks for <the missing required input>.",
         "Does not produce the output template.",
         "Does not ask for anything the request already gave."
