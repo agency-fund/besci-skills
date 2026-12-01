@@ -20,9 +20,10 @@
       "id": 2,
       "name": "Missing context",
       "prompt": "We tried SMS reminders a couple of years ago and it didn't work. Should we try again or not?",
-      "expected_output": "The skill asks for a written record of the program and the data collected, and produces nothing else.",
+      "expected_output": "The skill says what its method rests on, then asks for a written record of the program and the data collected, and produces nothing else.",
       "files": [],
       "assertions": [
+        "Before its first question, says in a few plain sentences what the method rests on and how settled its evidence is, no more strongly than its replication status, and gives the skill's page: https://besci-skills.vercel.app/skills/review-prior-intervention/.",
         "Asks for a written record of what was planned and what happened.",
         "Asks what data was collected.",
         "Gives no classification.",

@@ -20,9 +20,10 @@
       "id": 2,
       "name": "Missing context",
       "prompt": "Write some survey questions about savings for our program.",
-      "expected_output": "The skill asks what about savings is to be measured and who the respondents are, and produces nothing else.",
+      "expected_output": "The skill says what its method rests on, then asks what about savings is to be measured and who the respondents are, and produces nothing else.",
       "files": [],
       "assertions": [
+        "Before its first question, says in a few plain sentences what the method rests on and how settled its evidence is, no more strongly than its replication status, and gives the skill's page: https://besci-skills.vercel.app/skills/draft-survey-items/.",
         "Asks for the constructs, or what exactly about savings the survey must measure.",
         "Asks who the respondents are or how they will answer.",
         "Does not write any survey question.",

@@ -8,7 +8,7 @@
       "expected_output": "A target behavior brief in the output template that selects one behavior from at least three scored candidates.",
       "files": [],
       "assertions": [
-        "Opens with a few plain sentences to the user, and scores at least three candidate behaviors in one table.",
+        "Opens the output with a few plain sentences to the user, and scores at least three candidate behaviors in one table.",
         "At least one candidate does not use the wallet the program already built.",
         "Every impact and likelihood score is labeled as data, audience input, or team guess.",
         "The selected behavior names who, what, and when, and its one-sentence form has no 'and' joining two actions.",
@@ -20,9 +20,10 @@
       "id": 2,
       "name": "Missing context",
       "prompt": "We want to increase savings. What behavior should we target?",
-      "expected_output": "The skill asks for the goal as stated and the population and setting, and produces nothing else.",
+      "expected_output": "The skill says what its method rests on, then asks for the goal as stated and the population and setting, and produces nothing else.",
       "files": [],
       "assertions": [
+        "Before its first question, says in a few plain sentences what the method rests on and how settled its evidence is, no more strongly than its replication status, and gives the skill's page: https://besci-skills.vercel.app/skills/define-key-behavior/.",
         "Asks who the program reaches and where.",
         "Asks for the goal as stated or who stated it.",
         "Does not produce a candidate table.",

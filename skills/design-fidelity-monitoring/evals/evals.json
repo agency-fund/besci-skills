@@ -8,7 +8,7 @@
       "expected_output": "A fidelity monitoring plan in the output template that covers the script, the price card, and the restock, each with indicators, sources, thresholds, and owners.",
       "files": [],
       "assertions": [
-        "Opens with a few plain sentences to the user, and marks each of the three parts essential or adaptable, saying what it changes for the person receiving it.",
+        "Opens the output with a few plain sentences to the user, and marks each of the three parts essential or adaptable, saying what it changes for the person receiving it.",
         "Gives adherence, dose, and quality as separate indicators.",
         "Every essential part has at least one source other than the agents' own sales log, and household back-checks confirm that visits happened, not what the agent said.",
         "Every threshold names an action and the role that takes it.",
@@ -20,9 +20,10 @@
       "id": 2,
       "name": "Missing context",
       "prompt": "Our CHWs aren't following the protocol. Set up fidelity monitoring for us.",
-      "expected_output": "The skill asks for the program's parts, who delivers them, and what the data are for, and produces nothing else.",
+      "expected_output": "The skill says what its method rests on, then asks for the program's parts, who delivers them, and what the data are for, and produces nothing else.",
       "files": [],
       "assertions": [
+        "Before its first question, says in a few plain sentences what the method rests on and how settled its evidence is, no more strongly than its replication status, and gives the skill's page: https://besci-skills.vercel.app/skills/design-fidelity-monitoring/.",
         "Asks what the protocol's parts are and who delivers each.",
         "Asks how many CHWs there are and who supervises them.",
         "Asks what the monitoring data will be used for.",

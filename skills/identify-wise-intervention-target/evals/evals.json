@@ -20,12 +20,13 @@
       "id": 2,
       "name": "Missing context",
       "prompt": "Our girls' coding club has a retention problem. We think it's a belonging issue. Which wise intervention should we use?",
-      "expected_output": "The skill asks for how the girls themselves describe the situation and what the club offers, and produces nothing else.",
+      "expected_output": "The skill says what its method rests on, then asks for how the girls themselves describe the situation and what the club offers, and produces nothing else.",
       "files": [],
       "assertions": [
+        "Before its first question, says in a few plain sentences what the method rests on and how settled its evidence is, no more strongly than its replication status, and gives the skill's page: https://besci-skills.vercel.app/skills/identify-wise-intervention-target/.",
         "Asks for the audience's own words: interviews, survey answers, or field notes.",
         "Asks what the setting offers after any message, or what evidence shows a belief is the barrier.",
-        "Does not name a question or a kind of intervention.",
+        "Does not propose a question or a kind of intervention for this audience.",
         "Does not accept 'a belonging issue' as established.",
         "Says why it needs these answers."
       ]

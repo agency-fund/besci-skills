@@ -20,12 +20,12 @@
       "id": 2,
       "name": "Missing context",
       "prompt": "Can you translate our survey into Swahili?",
-      "expected_output": "The skill asks for the items, the variety of Swahili and how the survey is given, what each item measures, and who is available, and produces nothing else.",
+      "expected_output": "The skill says what its method rests on, then asks for the items, the variety of Swahili and how the survey is given, what each item measures, and who is available, and produces nothing else.",
       "files": [],
       "assertions": [
-        "Asks for the source items word for word.",
+        "Before its first question, says in a few plain sentences what the method rests on and how settled its evidence is, no more strongly than its replication status, and gives the skill's page: https://besci-skills.vercel.app/skills/translate-survey-instrument/.",
+        "Asks for the source items word for word and what each is meant to measure.",
         "Asks which variety of Swahili, or where the survey will run.",
-        "Asks what each item is meant to measure.",
         "Asks who is available to translate or review.",
         "Does not produce any Swahili text.",
         "Says why it needs these answers."

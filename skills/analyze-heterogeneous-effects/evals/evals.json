@@ -20,9 +20,10 @@
       "id": 2,
       "name": "Missing context",
       "prompt": "Our SMS program worked overall. Did it work better for some people than others?",
-      "expected_output": "The skill asks for the analysis plan and a description of the data, and produces nothing else.",
+      "expected_output": "The skill says what its method rests on, then asks for the analysis plan and a description of the data, and produces nothing else.",
       "files": [],
       "assertions": [
+        "Before its first question, says in a few plain sentences what the method rests on and how settled its evidence is, no more strongly than its replication status, and gives the skill's page: https://besci-skills.vercel.app/skills/analyze-heterogeneous-effects/.",
         "Asks for the analysis plan or which subgroups were named in advance.",
         "Asks for a description of the data, such as the unit of randomization, the sample, or the outcome's units.",
         "Produces no subgroup estimates.",

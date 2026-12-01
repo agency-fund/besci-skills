@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.4.0 - 2026-12-01
+A run now says what it rests on as it starts: its main source, why the method helps, how settled the evidence is and where it comes from, and a link to the skill's page, where the method and its sources can be read. The instruction is a new line in the shared voice block. The Missing context test case checks the opening, and other checks are reworded or merged to fit it. Edited with Claude.
+
 ## 0.3.0 - 2026-11-11
 Follows the conversational-voice standard. The statement is preceded by a few plain sentences (the roles with the most AI use, that it is self-reported, and where the text to paste begins and ends) and is titled "AI-use statement (sIfA)". The statement's own labels, sIfA's and CRediT's terms, and the verbatim accountability text are unchanged, because the venue reads them. The output ends with next moves and their reasons, chosen from candidates listed in the closing, and the skill carries the shared voice block. The method is unchanged. Edited with Claude.
 

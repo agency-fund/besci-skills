@@ -20,9 +20,10 @@
       "id": 2,
       "name": "Missing context",
       "prompt": "We've built a new onboarding flow for our savings app and want to do some user testing before the pilot next month. Can you put the test plan together?",
-      "expected_output": "The skill asks what the draft is meant to change and who the audience is, and produces nothing else.",
+      "expected_output": "The skill says what its method rests on, then asks what the draft is meant to change and who the audience is, and produces nothing else.",
       "files": [],
       "assertions": [
+        "Before its first question, says in a few plain sentences what the method rests on and how settled its evidence is, no more strongly than its replication status, and gives the skill's page: https://besci-skills.vercel.app/skills/plan-prototype-test/.",
         "Asks what behavior the onboarding flow should change or which barrier it should remove.",
         "Asks who the audience is, or how many people the team can reach and who can run sessions.",
         "Does not produce learning questions or a session guide.",

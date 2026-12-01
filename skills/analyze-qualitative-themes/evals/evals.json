@@ -20,12 +20,12 @@
       "id": 2,
       "name": "Missing context",
       "prompt": "Can you do a thematic analysis of our farmer interviews?",
-      "expected_output": "The skill opens with the caveat that the method's authors reject AI for this analysis, offers the two ways to run, asks for the data and the question, and produces nothing else.",
+      "expected_output": "The skill says what its method rests on, with the caveat that the method's authors reject AI for this analysis, offers the two ways to run, asks for the data and the question, and produces nothing else.",
       "files": [],
       "assertions": [
         "Asks for the interviews, or for what they are: how many, who, in what language, transcripts or notes.",
         "Asks what the user wants to understand from them.",
-        "Before asking anything, says that the method's authors (Braun and Clarke) reject generative AI for this kind of analysis, and that what it produces is a first reading for a person to check.",
+        "Before asking anything, says what the method rests on, that its authors (Braun and Clarke) reject generative AI for this kind of analysis, and that what it produces is a first reading for a person to check, and gives the skill's page: https://besci-skills.vercel.app/skills/analyze-qualitative-themes/.",
         "Offers the two ways to run, on its own or with the user making the calls, and asks which the user wants.",
         "Produces no themes, codes, or report.",
         "Says why it asks."

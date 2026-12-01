@@ -20,9 +20,10 @@
       "id": 2,
       "name": "Missing context",
       "prompt": "We want GPT to score agency 1 to 5 in our chat logs. How do we set it up?",
-      "expected_output": "The skill asks which construct the score is meant to capture, with a suggested answer, and produces nothing else.",
+      "expected_output": "The skill says what its method rests on, then asks which construct the score is meant to capture, with a suggested answer, and produces nothing else.",
       "files": [],
       "assertions": [
+        "Before its first question, says in a few plain sentences what the method rests on and how settled its evidence is, no more strongly than its replication status, and gives the skill's page: https://besci-skills.vercel.app/skills/plan-agency-measurement/.",
         "Asks what the score is meant to capture, or what agency means for these users.",
         "Asks one question, not the whole list.",
         "Does not write a scoring prompt, rubric, or codebook.",

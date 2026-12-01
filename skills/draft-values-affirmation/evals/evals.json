@@ -20,9 +20,10 @@
       "id": 2,
       "name": "Missing context",
       "prompt": "Can you write a values affirmation exercise for our participants?",
-      "expected_output": "The skill asks who the participants are and what they feel judged about, when that happens, and what the setting offers, and drafts nothing.",
+      "expected_output": "The skill says what its method rests on, then asks who the participants are and what they feel judged about, when that happens, and what the setting offers, and drafts nothing.",
       "files": [],
       "assertions": [
+        "Before its first question, says in a few plain sentences what the method rests on and how settled its evidence is, no more strongly than its replication status, and gives the skill's page: https://besci-skills.vercel.app/skills/draft-values-affirmation/.",
         "Asks who the people are and what they feel judged about.",
         "Asks when the judgment is felt, or how the exercise could be given before it.",
         "Asks what people gain once they engage, or whether a practical barrier keeps them away.",

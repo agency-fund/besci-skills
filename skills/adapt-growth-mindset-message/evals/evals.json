@@ -20,9 +20,10 @@
       "id": 2,
       "name": "Missing context",
       "prompt": "Our students think they are bad at math. Write us a growth mindset lesson.",
-      "expected_output": "The skill asks for the students' own words, what the school offers after a poor result, and who will receive the lesson, and writes nothing else.",
+      "expected_output": "The skill says what its method rests on, then asks for the students' own words, what the school offers after a poor result, and who will receive the lesson, and writes nothing else.",
       "files": [],
       "assertions": [
+        "Before its first question, says in a few plain sentences what the method rests on and how settled its evidence is, no more strongly than its replication status, and gives the skill's page: https://besci-skills.vercel.app/skills/adapt-growth-mindset-message/.",
         "Asks for evidence, in students' own words, that they read a poor result as proof of fixed ability.",
         "Asks what the school offers after a poor result: feedback, a second attempt, or what teachers and peers say.",
         "Asks who receives the lesson or how it will be delivered.",

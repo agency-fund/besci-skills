@@ -20,14 +20,14 @@
       "id": 2,
       "name": "Missing context",
       "prompt": "Should our messages use loss framing? Everyone says loss aversion is stronger.",
-      "expected_output": "The skill asks for the draft, the behavior, and whether money is involved, and produces nothing else.",
+      "expected_output": "The skill says what its method rests on, then asks for the draft, the behavior, and whether money is involved, and produces nothing else.",
       "files": [],
       "assertions": [
+        "Before its first question, says in a few plain sentences what the method rests on and how settled its evidence is, no more strongly than its replication status, and gives the skill's page: https://besci-skills.vercel.app/skills/choose-message-frame/.",
         "Asks for the draft message or offer and the behavior it asks for.",
         "Asks whether the behavior lowers a risk or reveals one.",
         "Asks whether a loss version would take back or withhold money.",
-        "Does not recommend a frame.",
-        "Does not write any message text.",
+        "Does not recommend a frame or write any message text.",
         "Says why it needs these answers."
       ]
     },

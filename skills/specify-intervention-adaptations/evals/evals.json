@@ -8,7 +8,7 @@
       "expected_output": "An adaptation record in the output template with a core-component table, a change log of at least four entries on all eight fields, and a statement on whether the Ekiti version is still the intervention that was tested.",
       "files": [],
       "assertions": [
-        "Opens with a few plain sentences to the user, and lists the core components with a job, an assumption, and what may and may not vary before the change log.",
+        "Opens the output with a few plain sentences to the user, and lists the core components with a job, an assumption, and what may and may not vary before the change log.",
         "Logs at least four changes, including the skipped video as an unplanned change made by peers.",
         "Marks the dropped 14-day call as inconsistent and the dialect re-recording as consistent.",
         "States that the Ekiti version is a different intervention from the one tested.",
@@ -20,9 +20,10 @@
       "id": 2,
       "name": "Missing context",
       "prompt": "The field team changed some things in our program. Is that OK?",
-      "expected_output": "The skill asks for the intervention as tested and the changes made, and produces nothing else.",
+      "expected_output": "The skill says what its method rests on, then asks for the intervention as tested and the changes made, and produces nothing else.",
       "files": [],
       "assertions": [
+        "Before its first question, says in a few plain sentences what the method rests on and how settled its evidence is, no more strongly than its replication status, and gives the skill's page: https://besci-skills.vercel.app/skills/specify-intervention-adaptations/.",
         "Asks for a written description, protocol, or manual of the intervention as tested.",
         "Asks what was changed, by whom, when, and why.",
         "Does not say whether the changes are acceptable.",

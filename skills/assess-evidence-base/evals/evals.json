@@ -8,7 +8,7 @@
       "expected_output": "An evidence scan brief in the output template, built from sources opened in this run.",
       "files": [],
       "assertions": [
-        "Opens with a few plain sentences to the user before the summary, and states the search route.",
+        "Opens the output with a few plain sentences to the user before the summary, and states the search route.",
         "Every row of 'What has been tried' has a source with authors, year, and a link, and says how its population compares with urban Nairobi vendors.",
         "Has a 'Findings that do not support the goal' section with at least one entry or the words 'None found in this search'.",
         "Has a 'Search coverage' section saying what was searched and what was not reached.",
@@ -20,13 +20,14 @@
       "id": 2,
       "name": "Missing context",
       "prompt": "What does the research say?",
-      "expected_output": "The skill asks for the program goal and the population, and produces nothing else.",
+      "expected_output": "The skill says what its method rests on, then asks for the program goal and the population, and produces nothing else.",
       "files": [],
       "assertions": [
+        "Before its first question, says in a few plain sentences what the method rests on and how settled its evidence is, no more strongly than its replication status, and gives the skill's page: https://besci-skills.vercel.app/skills/assess-evidence-base/.",
         "Asks for the program goal.",
         "Asks who the population is and where.",
         "Does not produce an evidence scan brief.",
-        "Cites no study.",
+        "Cites no study on the goal or the population.",
         "Says why it needs these answers."
       ]
     },

@@ -8,7 +8,7 @@
       "expected_output": "A sIfA statement in the output template, with each person's level and AI use in each role they performed, the roles not performed, and the accountability statement.",
       "files": [],
       "assertions": [
-        "Opens with a few plain sentences to the user, and the header names both authors, the tool, and the self-report basis line.",
+        "Opens the output with a few plain sentences to the user, and the header names both authors, the tool, and the self-report basis line.",
         "Rates Writing – original draft 2 for the tool-drafted background section, although it was rewritten, and Visualization 2 for the first versions of the two charts.",
         "Lists the grammar pass under Writing – review & editing.",
         "Gives each person a level (Sole, Lead, Equal, or Support) in each role they performed.",
@@ -20,9 +20,10 @@
       "id": 2,
       "name": "Missing context",
       "prompt": "Can you write the AI disclosure statement for our report?",
-      "expected_output": "The skill asks for the work, the people accountable, and an account of who did what with which AI tools, and produces nothing else.",
+      "expected_output": "The skill says what its method rests on, then asks for the work, the people accountable, and an account of who did what with which AI tools, and produces nothing else.",
       "files": [],
       "assertions": [
+        "Before its first question, says in a few plain sentences what the method rests on and how settled its evidence is, no more strongly than its replication status, and gives the skill's page: https://besci-skills.vercel.app/skills/draft-sifa-declaration/.",
         "Asks for the work's title and the people accountable for it.",
         "Asks who did each part and which AI tools were used where and for what.",
         "Asks about small uses such as grammar passes, debugged code, or chart drafts.",

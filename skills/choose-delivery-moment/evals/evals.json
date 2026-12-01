@@ -20,9 +20,10 @@
       "id": 2,
       "name": "Missing context",
       "prompt": "When is the best time to send our message?",
-      "expected_output": "The skill asks what the ask is, what shows the moment is the barrier, when money comes in and goes out, and when the action can be done, and produces nothing else.",
+      "expected_output": "The skill says what its method rests on, then asks what the ask is, what shows the moment is the barrier, when money comes in and goes out, and when the action can be done, and produces nothing else.",
       "files": [],
       "assertions": [
+        "Before its first question, says in a few plain sentences what the method rests on and how settled its evidence is, no more strongly than its replication status, and gives the skill's page: https://besci-skills.vercel.app/skills/choose-delivery-moment/.",
         "Asks what people are being asked to do and what it costs them at that moment.",
         "Asks when money comes in and goes out for these people.",
         "Asks when the action can be done.",

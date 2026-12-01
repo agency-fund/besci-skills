@@ -20,9 +20,10 @@
       "id": 2,
       "name": "Missing context",
       "prompt": "Patients keep missing their follow-up appointments. Set up SMS reminders.",
-      "expected_output": "The skill asks for the evidence that forgetting is the barrier, how the program knows each patient's date, and who holds the phone, and produces nothing else.",
+      "expected_output": "The skill says what its method rests on, then asks for the evidence that forgetting is the barrier, how the program knows each patient's date, and who holds the phone, and produces nothing else.",
       "files": [],
       "assertions": [
+        "Before its first question, says in a few plain sentences what the method rests on and how settled its evidence is, no more strongly than its replication status, and gives the skill's page: https://besci-skills.vercel.app/skills/design-reminder-schedule/.",
         "Asks what shows that patients intend to come and forget, rather than being stopped by cost, distance, or distrust.",
         "Asks how appointments are dated and how the program knows each patient's date.",
         "Asks who holds the phone, whether it is shared, or whether the patient reads.",
