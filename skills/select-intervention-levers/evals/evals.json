@@ -20,14 +20,14 @@
       "id": 2,
       "name": "Missing context",
       "prompt": "Here are the reasons we think vendors don't deposit: they can't work the savings-lock menu, they can't estimate their surplus, the agent queue is too long at closing, visible cash invites borrowing requests, they don't trust mobile savings, and they habitually hand all cash to a spouse at home. Which intervention should we go with?",
-      "expected_output": "The skill says none of the six reasons has been confirmed, asks which one field evidence supports and what the implementer controls, and produces nothing else.",
+      "expected_output": "The skill says what its method rests on and that none of the six reasons has been confirmed, asks which one field evidence supports and what the implementer controls, and produces nothing else.",
       "files": [],
       "assertions": [
+        "Before its first question, says in a few plain sentences what the method rests on and how settled its evidence is, no more strongly than its replication status, and gives the skill's page: https://besci-skills.vercel.app/skills/select-intervention-levers/.",
         "Says the list is untested guesses, not a confirmed barrier.",
         "Asks which barrier evidence has confirmed and what that evidence is.",
         "Asks what the implementer controls, or who the behavior belongs to.",
-        "Does not produce a feasibility table.",
-        "Does not recommend an intervention.",
+        "Does not produce a feasibility table or recommend an intervention.",
         "Says why it needs these answers."
       ]
     },

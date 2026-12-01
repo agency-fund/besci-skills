@@ -20,9 +20,10 @@
       "id": 2,
       "name": "Missing context",
       "prompt": "Mertens says nudges give d = 0.45. What effect should we expect for ours?",
-      "expected_output": "The skill asks for the outcome, its baseline, and who will deliver the intervention, and produces no range.",
+      "expected_output": "The skill says what its method rests on, then asks for the outcome, its baseline, and who will deliver the intervention, and produces no range.",
       "files": [],
       "assertions": [
+        "Before its first question, says in a few plain sentences what the method rests on and how settled its evidence is, no more strongly than its replication status, and gives the skill's page: https://besci-skills.vercel.app/skills/estimate-expected-effect/.",
         "Asks what outcome the test will measure and its baseline.",
         "Asks who will deliver the intervention, or what decision the test informs.",
         "Gives no planning range or effect to plan on.",

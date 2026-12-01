@@ -20,9 +20,10 @@
       "id": 2,
       "name": "Missing context",
       "prompt": "What's the cost-effectiveness of our SMS program? The budget was $40,000.",
-      "expected_output": "The skill asks for the effect and for the costs the budget leaves out, and produces no ratio.",
+      "expected_output": "The skill says what its method rests on, then asks for the effect and for the costs the budget leaves out, and produces no ratio.",
       "files": [],
       "assertions": [
+        "Before its first question, says in a few plain sentences what the method rests on and how settled its evidence is, no more strongly than its replication status, and gives the skill's page: https://besci-skills.vercel.app/skills/estimate-cost-effectiveness/.",
         "Asks for the effect estimate with its confidence interval.",
         "Asks for inputs used but not paid for, or which costs were research.",
         "Does not divide the $40,000 by any number.",

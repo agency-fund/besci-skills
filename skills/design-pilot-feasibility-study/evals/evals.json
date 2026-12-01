@@ -20,9 +20,10 @@
       "id": 2,
       "name": "Missing context",
       "prompt": "We want to pilot our program before scaling it. What should the pilot look like?",
-      "expected_output": "The skill asks what the program delivers, what the pilot leads to, and what resources the pilot has, and produces no plan.",
+      "expected_output": "The skill says what its method rests on, then asks what the program delivers, what the pilot leads to, and what resources the pilot has, and produces no plan.",
       "files": [],
       "assertions": [
+        "Before its first question, says in a few plain sentences what the method rests on and how settled its evidence is, no more strongly than its replication status, and gives the skill's page: https://besci-skills.vercel.app/skills/design-pilot-feasibility-study/.",
         "Asks what is delivered, by whom, and to whom.",
         "Asks whether the pilot leads to a trial or a scale-up, and how that is designed.",
         "Asks how many people or sites, how long, and what staff the pilot has.",

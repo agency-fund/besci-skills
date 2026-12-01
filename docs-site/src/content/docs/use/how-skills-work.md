@@ -17,7 +17,7 @@ If you know what you want, say it. "Help me find out why parents miss the second
 
 ## What a skill does in the conversation
 
-A skill starts by asking about your program, the people it serves, and what you already know. Short answers are fine. Then it works through its method, which comes from published sources that the skill names.
+A skill starts by telling you what it rests on: the published sources behind its method, how settled that evidence is, and a link to its page on the library site, where you can read the method and every source before you go on. Then it asks about your program, the people it serves, and what you already know. Short answers are fine.
 
 What you get back follows the skill's output template, so you know what to expect and can compare one run with another. At the end, the skill tells you which situations need a specialist, what kind, and what to hand them.
 

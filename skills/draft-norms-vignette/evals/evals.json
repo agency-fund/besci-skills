@@ -20,9 +20,10 @@
       "id": 2,
       "name": "Missing context",
       "prompt": "Write a norms vignette about saving.",
-      "expected_output": "The skill asks for the practice, whose behavior and approval people track, and the respondents, and produces nothing else.",
+      "expected_output": "The skill says what its method rests on, then asks for the practice, whose behavior and approval people track, and the respondents, and produces nothing else.",
       "files": [],
       "assertions": [
+        "Before its first question, says in a few plain sentences what the method rests on and how settled its evidence is, no more strongly than its replication status, and gives the skill's page: https://besci-skills.vercel.app/skills/draft-norms-vignette/.",
         "Asks who does what, when, or for the evidence that others' expectations matter.",
         "Asks whose behavior and whose approval people track for this practice.",
         "Asks who the respondents are or how the survey is delivered.",

@@ -8,7 +8,7 @@
       "expected_output": "A twelve-item intervention description in the output template, written as delivered from the documents provided, with a rebuild check and next moves.",
       "files": [],
       "assertions": [
-        "Opens with a few plain sentences to the user, and fills all twelve items, listing the letters with their languages and the shared-drive location.",
+        "Opens the output with a few plain sentences to the user, and fills all twelve items, listing the letters with their languages and the shared-drive location.",
         "Describes each active part by what it changes for the recipient and the barrier it addresses, with no technique code that is not in the documents.",
         "Records the envelope switch under modifications, with when, who, and why, and says whether it touched an essential part.",
         "Fills how well: actual only from the back-check and envelope-check results, with sample and period.",
@@ -20,9 +20,10 @@
       "id": 2,
       "name": "Missing context",
       "prompt": "Write up our intervention for the funder report.",
-      "expected_output": "The skill asks for the design documents and for whether and when the intervention was delivered and what records exist, and produces nothing else.",
+      "expected_output": "The skill says what its method rests on, then asks for the design documents and for whether and when the intervention was delivered and what records exist, and produces nothing else.",
       "files": [],
       "assertions": [
+        "Before its first question, says in a few plain sentences what the method rests on and how settled its evidence is, no more strongly than its replication status, and gives the skill's page: https://besci-skills.vercel.app/skills/draft-intervention-description/.",
         "Asks for the design documents, or the team's own account if nothing is written.",
         "Asks whether and when the intervention was delivered and what records exist.",
         "Does not produce a description.",

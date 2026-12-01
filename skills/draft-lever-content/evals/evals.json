@@ -20,9 +20,10 @@
       "id": 2,
       "name": "Missing context",
       "prompt": "Can you write the SMS for our intervention?",
-      "expected_output": "The skill asks what intervention was chosen, whether the audience uses text messages, and what language the copy must be in, and drafts nothing.",
+      "expected_output": "The skill says what its method rests on, then asks what intervention was chosen, whether the audience uses text messages, and what language the copy must be in, and drafts nothing.",
       "files": [],
       "assertions": [
+        "Before its first question, says in a few plain sentences what the method rests on and how settled its evidence is, no more strongly than its replication status, and gives the skill's page: https://besci-skills.vercel.app/skills/draft-lever-content/.",
         "Asks which technique was chosen, with the barrier and the behavior.",
         "Asks how the team knows the audience uses text messages.",
         "Asks for the language or reading level of the final copy.",

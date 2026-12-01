@@ -8,7 +8,7 @@
       "expected_output": "An audience and context brief in the output template that narrows the vendors to women with fixed produce stalls and places the decision at the end-of-day cash count.",
       "files": [],
       "assertions": [
-        "Opens with a few plain sentences to the user, and gives the label as named and a narrower group: women with fixed produce stalls, not all vendors.",
+        "Opens the output with a few plain sentences to the user, and gives the label as named and a narrower group: women with fixed produce stalls, not all vendors.",
         "Places the decision moment at the end-of-day cash count at the stall, with a source label that names the one visit to Gikomba.",
         "Lists only the chama and the M-Pesa kiosk as channels; no new channel is proposed.",
         "The assumption check names a bank-style account as unconfirmed and raises who decides, citing the husband who waits for the takings.",
@@ -20,14 +20,14 @@
       "id": 2,
       "name": "Missing context",
       "prompt": "Our audience is smallholder farmers. Can you map the context?",
-      "expected_output": "The skill asks for the program goal, what is known about the population and setting, and where that knowledge comes from, and produces nothing else.",
+      "expected_output": "The skill says what its method rests on, then asks for the program goal, what is known about the population and setting, and where that knowledge comes from, and produces nothing else.",
       "files": [],
       "assertions": [
+        "Before its first question, says in a few plain sentences what the method rests on and how settled its evidence is, no more strongly than its replication status, and gives the skill's page: https://besci-skills.vercel.app/skills/map-audience-context/.",
         "Asks for the program goal.",
         "Asks what is known about the farmers and their setting.",
         "Asks where that knowledge comes from: visits, informants, or reports.",
-        "Does not produce a brief.",
-        "Does not name a country, crop, or place the user did not give.",
+        "Does not produce a brief, or assume a country, crop, or place for the user's program.",
         "Says why it needs these answers."
       ]
     },

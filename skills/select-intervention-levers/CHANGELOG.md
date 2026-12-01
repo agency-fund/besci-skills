@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.4.0 - 2026-12-01
+A run now says what it rests on as it starts: its main source, why the method helps, how settled the evidence is and where it comes from, and a link to the skill's page, where the method and its sources can be read. The instruction is a new line in the shared voice block. The Missing context test case checks the opening, and other checks are reworded or merged to fit it. Edited with Claude.
+
 ## 0.3.0 - 2026-11-11
 Follows the conversational-voice standard. The output opens with a few plain sentences to the user (the kind and technique chosen, what decided it, and what must be confirmed before design), is titled "Choosing an intervention for <the barrier>" instead of "Intervention lever brief", and uses plain labels: "the Behaviour Change Wheel's table" for "the table", "How feasible each one is here (APEASE)" for "Feasibility (APEASE)", "The kind I'd choose, and the technique" for "Selected lever", "Label in the behavior change technique taxonomy" for "Taxonomy label", and "What to confirm before design starts" for "To confirm before design". The output ends with next moves and their reasons, chosen from candidates listed in the closing; drafting content is offered only once what is listed to confirm is in hand. The skill carries the shared voice block. The method is unchanged. Edited with Claude.
 

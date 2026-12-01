@@ -20,9 +20,10 @@
       "id": 2,
       "name": "Missing context",
       "prompt": "Our survey self-reports look too good. Can you make a list experiment?",
-      "expected_output": "The skill asks for the behavior, the respondents and mode, and the affordable sample, and produces nothing else.",
+      "expected_output": "The skill says what its method rests on, then asks for the behavior, the respondents and mode, and the affordable sample, and produces nothing else.",
       "files": [],
       "assertions": [
+        "Before its first question, says in a few plain sentences what the method rests on and how settled its evidence is, no more strongly than its replication status, and gives the skill's page: https://besci-skills.vercel.app/skills/design-list-experiment/.",
         "Asks which behavior, over what period, and why people would hide it.",
         "Asks who the respondents are or how they are surveyed.",
         "Asks how many respondents are affordable or whether the estimate is needed for subgroups.",

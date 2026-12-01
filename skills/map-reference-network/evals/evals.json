@@ -20,9 +20,10 @@
       "id": 2,
       "name": "Missing context",
       "prompt": "Who should we be talking to about latrine use in our villages?",
-      "expected_output": "The skill asks why others are thought to matter for the practice, about the population and the interviews possible, and who the program reaches now, and produces nothing else.",
+      "expected_output": "The skill says what its method rests on, then asks why others are thought to matter for the practice, about the population and the interviews possible, and who the program reaches now, and produces nothing else.",
       "files": [],
       "assertions": [
+        "Before its first question, says in a few plain sentences what the method rests on and how settled its evidence is, no more strongly than its replication status, and gives the skill's page: https://besci-skills.vercel.app/skills/map-reference-network/.",
         "Asks what suggests that others' behavior or approval matters for latrine use.",
         "Asks the size and boundary of the population, or how many interviews are possible.",
         "Asks who the program reaches now.",

@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.4.0 - 2026-12-01
+A run now says what it rests on as it starts: its main source, why the method helps, how settled the evidence is and where it comes from, and a link to the skill's page, where the method and its sources can be read. The instruction is a new line in the shared voice block. The Missing context test case checks the opening. Edited with Claude.
+
 ## 0.3.0 - 2026-11-11
 Follows the conversational-voice standard. The output opens with a few plain sentences to the user (what the copy asks of people, what it must contain, and that it waits on the test in the final language), is titled "Draft wording" instead of "Intervention content draft", and uses plain labels: "What each part of the draft delivers" for "Trace", "How often is too often" for "Frequency ceiling", and the EAST check glossed as "is it easy, attractive, social, and timely?". The output ends with next moves and their reasons, chosen from candidates listed in the closing, and the skill carries the shared voice block. The method is unchanged. Edited with Claude.
 

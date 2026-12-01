@@ -8,7 +8,7 @@
       "expected_output": "A transferability assessment in the output template with one of the five verdicts.",
       "files": [],
       "assertions": [
-        "Opens with a few plain sentences to the user before the assessment, and states how the study was read: full text, abstract only, or the user's summary.",
+        "Opens the output with a few plain sentences to the user before the assessment, and states how the study was read: full text, abstract only, or the user's summary.",
         "Gives the study's effect with its unit (40 percentage points on participation).",
         "Has a table comparing the study and the Bangladesh setting, with each row marked holds, does not hold, or unknown.",
         "Notes that the study measured participation and the team's outcome is the balance held after six months.",
@@ -20,13 +20,14 @@
       "id": 2,
       "name": "Missing context",
       "prompt": "Does the savings default effect work in Bangladesh?",
-      "expected_output": "The skill asks for the study and the setting, and produces nothing else.",
+      "expected_output": "The skill says what its method rests on, then asks for the study and the setting, and produces nothing else.",
       "files": [],
       "assertions": [
+        "Before its first question, says in a few plain sentences what the method rests on and how settled its evidence is, no more strongly than its replication status, and gives the skill's page: https://besci-skills.vercel.app/skills/assess-evidence-transferability/.",
         "Asks which study or finding the user means.",
         "Asks about the setting: who, what would be delivered, by whom, or which outcome.",
         "Gives no verdict.",
-        "Does not cite a study the user did not name.",
+        "Does not bring in a study of the finding or the setting that the user did not name.",
         "Says why it needs these answers."
       ]
     },

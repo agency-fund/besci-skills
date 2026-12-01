@@ -8,7 +8,7 @@
       "expected_output": "A scalability assessment in the output template that marks all seven rows, gives one of the three verdicts, and names one test to run first under county delivery.",
       "files": [],
       "assertions": [
-        "Opens with a few plain sentences that give the verdict, and fills all seven rows of the table comparing the pilot with delivery at scale, each marked plus, minus, or more information needed.",
+        "Opens the output with a few plain sentences that give the verdict, and fills all seven rows of the table comparing the pilot with delivery at scale, each marked plus, minus, or more information needed.",
         "Marks the dropped call-back to 'need help' replies as a minus, and notes that the effect sat in newly enrolled patients while the scale population differs.",
         "Gives 'Promising: test first' or 'Does not yet merit scale-up', not 'Recommended for scale-up'.",
         "Names one first test run by the county under routine conditions, with a comparison group.",
@@ -20,9 +20,10 @@
       "id": 2,
       "name": "Missing context",
       "prompt": "Our pilot worked. Can we scale it?",
-      "expected_output": "The skill asks for the pilot's result, how it was delivered, and the proposed scale-up, and produces nothing else.",
+      "expected_output": "The skill says what its method rests on, then asks for the pilot's result, how it was delivered, and the proposed scale-up, and produces nothing else.",
       "files": [],
       "assertions": [
+        "Before its first question, says in a few plain sentences what the method rests on and how settled its evidence is, no more strongly than its replication status, and gives the skill's page: https://besci-skills.vercel.app/skills/assess-scalability/.",
         "Asks for the pilot's result: the effect, its comparison, and the design.",
         "Asks who delivered the pilot and with what support.",
         "Asks who would deliver at scale and what would change.",

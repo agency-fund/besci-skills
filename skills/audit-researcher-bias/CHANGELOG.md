@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.4.0 - 2026-12-01
+A run now says what it rests on as it starts: its main source, why the method helps, how settled the evidence is and where it comes from, and a link to the skill's page, where the method and its sources can be read. The instruction is a new line in the shared voice block. The Missing context test case checks the opening. Edited with Claude.
+
 ## 0.3.0 - 2026-11-11
 Follows the conversational-voice standard. The audit opens with a few plain sentences to the user (how many beliefs drew a flag, the one most likely to steer the research wrong, and that a flag is a question for the field), takes a plain title for "Bias audit report", and renames its shorthand labels: "Where a belief assumes the audience is like, or unlike, the team" for "Assumed likeness or difference", "What would settle it" for "Check locally" (also where "What it draws on", the specialist section, and `references/evidence.md` quote it), "Experience from a different population" for "Carry-over from another population", "Beliefs earlier data did not support" for "Seen before", and "When to repeat this audit" for "Next audit". The output ends with next moves and their reasons, chosen from candidates listed in the closing, and the skill carries the shared voice block. The method is unchanged. Edited with Claude.
 

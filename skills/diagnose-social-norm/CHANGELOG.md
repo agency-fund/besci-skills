@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.4.0 - 2026-12-01
+A run now says what it rests on as it starts: its main source, why the method helps, how settled the evidence is and where it comes from, and a link to the skill's page, where the method and its sources can be read. The instruction is a new line in the shared voice block. The Missing context test case checks the opening. Edited with Claude.
+
 ## 0.3.0 - 2026-11-11
 Follows the conversational-voice standard. The diagnosis opens with a few plain sentences to the user (the provisional call, what it rests on, and what is still to be asked), takes a plain title for "Social norm diagnosis", glosses each of Bicchieri's four questions where it first appears ("Empirical expectation: how many do they think do it?"), says what the call means in plain words, and renames "Classification" to "What kind of practice this is", "Gap between private belief and perceived expectation" to "Do people misjudge what others privately think?", and "Sanctions" to "Sanctions: what happens to people who don't follow it". The output ends with next moves and their reasons, chosen from candidates listed in the closing, and the skill carries the shared voice block. The method is unchanged. Edited with Claude.
 

@@ -8,7 +8,7 @@
       "expected_output": "An agency definition in the output template that quotes the team's words, matches each part to a construct, and places the constructs on the 2x2 agency framework.",
       "files": [],
       "assertions": [
-        "Opens with a few plain sentences to the user, and quotes the team's own description of agency before naming any theory.",
+        "Opens the document with a few plain sentences to the user, and quotes the team's own description of agency before matching it to any theory.",
         "Matches 'feel confident making their own planting and pest decisions' to self-efficacy for those decisions, not to general confidence.",
         "Shows the 2x2 grid with at least one cell under the digital tool marked open, with an example.",
         "Marks the focus and the signs of the tool wearing agency down as proposed; the signs are things a farmer could be seen doing, and one example of chosen reliance is said not to be one.",
@@ -20,13 +20,14 @@
       "id": 2,
       "name": "Missing context",
       "prompt": "How do I measure agency for my app?",
-      "expected_output": "The skill asks one question about the app and its users, with a suggested answer or example, and produces nothing else.",
+      "expected_output": "The skill says what the method rests on, then asks one question about the app and its users, with a suggested answer or example, and produces nothing else.",
       "files": [],
       "assertions": [
+        "Before its question, says in a few plain sentences that the method comes from The Agency Fund's post written with Google Jigsaw, that evidence on defining and measuring agency is contested, and gives the skill's page: https://besci-skills.vercel.app/skills/define-agency-construct/.",
         "Asks what the app does or who uses it.",
         "Asks one question, not a list of all the questions.",
         "Does not produce a definition document.",
-        "Does not list scales, frameworks, or survey items.",
+        "Does not list scales or survey items, and names no framework beyond the one the method is built on.",
         "Says why it needs the answer."
       ]
     },

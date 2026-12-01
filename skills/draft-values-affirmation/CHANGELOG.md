@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.4.0 - 2026-12-01
+A run now says what it rests on as it starts: its main source, why the method helps, how settled the evidence is and where it comes from, and a link to the skill's page, where the method and its sources can be read. The instruction is a new line in the shared voice block. The Missing context test case checks the opening. Edited with Claude.
+
 ## 0.3.0 - 2026-11-11
 Follows the conversational-voice standard. "Before you start" now says the questions come before the exercise, not before any reply. The output opens with a few plain sentences to the user (whether the setting passed the check, when and how people do the exercise, and whether the value list still needs confirming), is titled "Values affirmation for <the people>: a short private writing exercise", and uses plain labels: "Who, and what they feel judged about" for "People and threat", "Does the setting give the exercise something to work with?" for "What the setting offers (gate)", with a yes or no verdict, and "What trials found" for "The record". The output ends with next moves and their reasons, chosen from candidates listed in the closing, and the skill carries the shared voice block. The method is unchanged. Edited with Claude.
 

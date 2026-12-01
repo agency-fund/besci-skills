@@ -8,7 +8,7 @@
       "expected_output": "An ethics review in the output template that classifies the default as unavoidable, finds the route to object too hard, and returns REVISE with specific changes.",
       "files": [],
       "assertions": [
-        "Opens with a few plain sentences that give the verdict and say the decision stays with the team.",
+        "Opens the output with a few plain sentences that give the verdict and say the decision stays with the team.",
         "Classifies the default as one workers cannot easily decline, because it acts on workers who do nothing, and says which of the rule's conditions are met.",
         "Rates the way-out check concern or fail, citing the form at the employer's HR office or the 30-day window.",
         "Raises workers who cannot read the notice.",
@@ -20,9 +20,10 @@
       "id": 2,
       "name": "Missing context",
       "prompt": "Is our savings nudge ethical?",
-      "expected_output": "The skill says in a sentence or two what decides whether a nudge is ethical, then asks what the draft is and how it works, who delivers it to whom, and what the audience is told, and produces no review.",
+      "expected_output": "The skill says in a sentence or two what decides whether a nudge is ethical and what its method rests on, then asks what the draft is and how it works, who delivers it to whom, and what the audience is told, and produces no review.",
       "files": [],
       "assertions": [
+        "Before its first question, says in a few plain sentences what the method rests on and how settled its evidence is, no more strongly than its replication status, and gives the skill's page: https://besci-skills.vercel.app/skills/audit-intervention-ethics/.",
         "Asks what is delivered and how it is meant to work.",
         "Asks who delivers it and what hold they have over the audience.",
         "Asks what the audience will and will not be told.",

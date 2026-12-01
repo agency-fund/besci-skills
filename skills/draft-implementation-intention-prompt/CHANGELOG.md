@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.4.0 - 2026-12-01
+A run now says what it rests on as it starts: its main source, why the method helps, how settled the evidence is and where it comes from, and a link to the skill's page, where the method and its sources can be read. The instruction is a new line in the shared voice block. The Missing context test case checks the opening. Edited with Claude.
+
 ## 0.3.0 - 2026-11-11
 Follows the conversational-voice standard. The output opens with a few plain sentences to the user (the prompt, what shows people already intend to act, and that it stays a draft until the pretest), is titled "A prompt to plan when and where" instead of "Implementation intention prompt", and uses plain labels: "If (the time, and where they will be just before)" for "If (time and cue)", "Added to" for "Rides on", and "How the person says it back" for "Said back". The output ends with next moves and their reasons, chosen from candidates listed in the closing, and the skill carries the shared voice block. The method is unchanged. Edited with Claude.
 

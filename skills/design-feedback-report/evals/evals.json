@@ -20,9 +20,10 @@
       "id": 2,
       "name": "Missing context",
       "prompt": "Our CHWs are underperforming. Design a feedback report for them.",
-      "expected_output": "The skill asks what shows that the health workers misjudge how they are doing, and what data exist for each of them, and produces nothing else.",
+      "expected_output": "The skill says what its method rests on, then asks what shows that the health workers misjudge how they are doing, and what data exist for each of them, and produces nothing else.",
       "files": [],
       "assertions": [
+        "Before its first question, says in a few plain sentences what the method rests on and how settled its evidence is, no more strongly than its replication status, and gives the skill's page: https://besci-skills.vercel.app/skills/design-feedback-report/.",
         "Asks for the behavior and the evidence that not knowing, and not supplies, pay, or skill, is the barrier.",
         "Asks what data exist for each health worker and how reliable they are.",
         "Asks who else would see the report, or whether it could be used in appraisal.",

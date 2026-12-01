@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.4.0 - 2026-12-01
+A run now says what it rests on as it starts: its main source, why the method helps, how settled the evidence is and where it comes from, and a link to the skill's page, where the method and its sources can be read. The instruction is a new line in the shared voice block. The Missing context test case checks the opening. Edited with Claude.
+
 ## 0.3.0 - 2026-11-11
 Follows the conversational-voice standard. The audit opens with a few plain sentences to the user (what finishing costs one person, where people are lost, which change heads the list), takes a plain title ("What it takes to <finish the process>, step by step" for "Process friction audit"), and names its step-log columns by what they hold ("Keep, remove, move, or check" for "Tag", "Why" for "Reason for the tag", "People in → out" for "In → out"). The output ends with next moves and their reasons, chosen from candidates listed in the closing, and the skill carries the shared voice block. The method is unchanged. Edited with Claude.
 

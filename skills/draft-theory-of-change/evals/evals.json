@@ -8,7 +8,7 @@
       "expected_output": "A theory of change in the output template whose chain runs from the agents' activities through named behaviors of agents and couples to fewer unintended pregnancies.",
       "files": [],
       "assertions": [
-        "Opens with a few plain sentences to the user, and carries the outcome over as the user stated it.",
+        "Opens the output with a few plain sentences to the user, and carries the outcome over as the user stated it.",
         "Every link has an assumption in if-then-because form and one of the four strength labels.",
         "Evidence cells cite only the sales data or the 2024 review, and no link that rests on the review is labeled above 'tested elsewhere'.",
         "Lists behaviors for both agents and couples, each with a link number and marked confirmed or inferred.",
@@ -20,14 +20,14 @@
       "id": 2,
       "name": "Missing context",
       "prompt": "Can you write a theory of change for our program?",
-      "expected_output": "The skill asks for the outcome, the activities as delivered, and the population, and produces nothing else.",
+      "expected_output": "The skill says what its method rests on, then asks for the outcome, the activities as delivered, and the population, and produces nothing else.",
       "files": [],
       "assertions": [
+        "Before its first question, says in a few plain sentences what the method rests on and how settled its evidence is, no more strongly than its replication status, and gives the skill's page: https://besci-skills.vercel.app/skills/draft-theory-of-change/.",
         "Asks what outcome the program is accountable for.",
         "Asks what the program does, by whom, to whom.",
         "Asks who the activities reach or who the outcome is for.",
-        "Does not produce a causal chain table.",
-        "Does not invent a program or fill the template with placeholders.",
+        "Does not produce a causal chain table, invent a program, or fill the template with placeholders.",
         "Says why it needs these answers."
       ]
     },

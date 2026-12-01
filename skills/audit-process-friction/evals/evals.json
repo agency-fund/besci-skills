@@ -20,9 +20,10 @@
       "id": 2,
       "name": "Missing context",
       "prompt": "Hardly anyone finishes registering for our savings product. Can you do a sludge audit?",
-      "expected_output": "The skill asks for the behavior, the process, and how the steps were learned, and produces nothing else.",
+      "expected_output": "The skill says what its method rests on, then asks for the behavior, the process, and how the steps were learned, and produces nothing else.",
       "files": [],
       "assertions": [
+        "Before its first question, says in a few plain sentences what the method rests on and how settled its evidence is, no more strongly than its replication status, and gives the skill's page: https://besci-skills.vercel.app/skills/audit-process-friction/.",
         "Asks who is registering, and what counts as registered.",
         "Asks for the process from the first moment a person could act to completion.",
         "Asks whether anyone has gone through it as a user or whether staff described it.",

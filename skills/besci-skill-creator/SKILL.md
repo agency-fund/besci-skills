@@ -17,7 +17,7 @@ metadata:
   title: Behavioral science skill creator
   type: meta
   stage: other
-  version: "0.5.0"
+  version: "0.5.1"
   status: draft
   authors: "Zezhen Wu"
   org: TAF

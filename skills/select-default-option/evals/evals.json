@@ -20,9 +20,10 @@
       "id": 2,
       "name": "Missing context",
       "prompt": "Enrollment in our health insurance scheme is low. Let's just auto-enroll everyone. What should the default be?",
-      "expected_output": "The skill asks for the evidence that people want the scheme and for the decision point, and produces nothing else.",
+      "expected_output": "The skill says what its method rests on, then asks for the evidence that people want the scheme and for the decision point, and produces nothing else.",
       "files": [],
       "assertions": [
+        "Before its first question, says in a few plain sentences what the method rests on and how settled its evidence is, no more strongly than its replication status, and gives the skill's page: https://besci-skills.vercel.app/skills/select-default-option/.",
         "Asks what shows that people want to enroll and are stopped by not acting.",
         "Asks what happens today to someone who does nothing, or who controls that.",
         "Does not produce a default specification.",

@@ -8,7 +8,7 @@
       "expected_output": "A scale-up strategy in the output template that walks all nine steps, with an operational plan whose every line has an owner and a date, and ends with next moves.",
       "files": [],
       "assertions": [
-        "Opens with a few plain sentences to the user, and lists the program's parts, including training and supervision, each marked essential or not.",
+        "Opens the output with a few plain sentences to the user, and lists the program's parts, including training and supervision, each marked essential or not.",
         "Fills the vertical-scaling table with each change marked yes, no, or unknown.",
         "Gates the second wave of districts on the open test of counseling without NGO supervision.",
         "Gives the resource team's role an end date within the 18 months of funding, and every line of the operational plan names a role in an organization as owner and has a date.",
@@ -20,13 +20,13 @@
       "id": 2,
       "name": "Missing context",
       "prompt": "Help us scale our iron-folate adherence program nationally in Malawi.",
-      "expected_output": "The skill asks for the scalability judgment, the program's parts, the organization that would run it, and the environment, and produces nothing else.",
+      "expected_output": "The skill says what its method rests on, then asks for the scalability judgment, the program's parts, the organization that would run it, and the environment, and produces nothing else.",
       "files": [],
       "assertions": [
+        "Before its first question, says in a few plain sentences what the method rests on and how settled its evidence is, no more strongly than its replication status, and gives the skill's page: https://besci-skills.vercel.app/skills/plan-scale-up-strategy/.",
         "Asks whether anyone has judged whether the effect will survive scale.",
         "Asks for every part of the program, including training and supervision.",
-        "Asks who would run it routinely and whether they have asked for it.",
-        "Asks about the budget cycle or the policy environment.",
+        "Asks who would run it routinely and whether they have asked for it, and about the budget cycle or the policy environment.",
         "Does not produce a strategy or an operational plan.",
         "Says why it needs these answers."
       ]

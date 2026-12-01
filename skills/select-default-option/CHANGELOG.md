@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.4.0 - 2026-12-01
+A run now says what it rests on as it starts: its main source, why the method helps, how settled the evidence is and where it comes from, and a link to the skill's page, where the method and its sources can be read. The instruction is a new line in the shared voice block. The Missing context test case checks the opening. Edited with Claude.
+
 ## 0.3.0 - 2026-11-11
 Follows the conversational-voice standard. The output opens with a few plain sentences to the user (the proposed default and who gets something else, what makes it fair, and whether a specialist must review it), is titled "What people get if they do nothing" instead of "Default option specification", and uses plain labels: "Why a default would work here" for "Mechanism", with endorsement, endowment, and ease each glossed; "Are people who stayed in worse off?" for "Harm check"; and "Whose interest it serves" for "Serves the chooser because". The output ends with next moves and their reasons, chosen from candidates listed in the closing, and the skill carries the shared voice block. The method is unchanged. Edited with Claude.
 

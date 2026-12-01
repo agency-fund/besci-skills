@@ -20,9 +20,10 @@
       "id": 2,
       "name": "Missing context",
       "prompt": "People in our program aren't paying their water bills on time. Write a norm message.",
-      "expected_output": "The skill asks what customers believe others do and what share really pays on time, and produces nothing else.",
+      "expected_output": "The skill says what its method rests on, then asks what customers believe others do and what share really pays on time, and produces nothing else.",
       "files": [],
       "assertions": [
+        "Before its first question, says in a few plain sentences what the method rests on and how settled its evidence is, no more strongly than its replication status, and gives the skill's page: https://besci-skills.vercel.app/skills/write-social-norm-message/.",
         "Asks what share of a named group pays on time, with the source and date.",
         "Asks what customers believe other customers do or approve of, and how that was learned.",
         "Does not write a message.",

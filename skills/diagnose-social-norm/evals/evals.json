@@ -20,9 +20,10 @@
       "id": 2,
       "name": "Missing context",
       "prompt": "Is open defecation a social norm in our villages?",
-      "expected_output": "The skill asks for the practice, what the people concerned have said, and whether the practice is sensitive, and produces nothing else.",
+      "expected_output": "The skill says what its method rests on, then asks for the practice, what the people concerned have said, and whether the practice is sensitive, and produces nothing else.",
       "files": [],
       "assertions": [
+        "Before its first question, says in a few plain sentences what the method rests on and how settled its evidence is, no more strongly than its replication status, and gives the skill's page: https://besci-skills.vercel.app/skills/diagnose-social-norm/.",
         "Asks who does what, when, and what the program wants.",
         "Asks what people who follow the practice have said, or whether anything has been collected.",
         "Does not classify the practice.",

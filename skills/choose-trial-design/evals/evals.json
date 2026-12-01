@@ -20,14 +20,14 @@
       "id": 2,
       "name": "Missing context",
       "prompt": "We want to run an RCT of our savings SMS. What design should we use?",
-      "expected_output": "The skill asks its required questions about the test, spillovers, rollout, control, and components, and produces nothing else.",
+      "expected_output": "The skill says what its method rests on, then asks its required questions about the test, spillovers, rollout, control, and components, and produces nothing else.",
       "files": [],
       "assertions": [
+        "Before its first question, says in a few plain sentences what the method rests on and how settled its evidence is, no more strongly than its replication status, and gives the skill's page: https://besci-skills.vercel.app/skills/choose-trial-design/.",
         "Asks whether the SMS could reach people not assigned to it, for instance through shared phones or groups.",
         "Asks whether everyone must receive it eventually or some can go without.",
         "Asks what decision the result will inform.",
-        "Does not produce the constraints table.",
-        "Does not recommend a design.",
+        "Does not produce the constraints table or recommend a design.",
         "Says why it needs these answers."
       ]
     },

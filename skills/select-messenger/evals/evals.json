@@ -20,14 +20,14 @@
       "id": 2,
       "name": "Missing context",
       "prompt": "Who should send our savings messages?",
-      "expected_output": "The skill asks for the behavior and barrier, the audience, and the messengers the program could field, and produces nothing else.",
+      "expected_output": "The skill says what its method rests on, then asks for the behavior and barrier, the audience, and the messengers the program could field, and produces nothing else.",
       "files": [],
       "assertions": [
+        "Before its first question, says in a few plain sentences what the method rests on and how settled its evidence is, no more strongly than its replication status, and gives the skill's page: https://besci-skills.vercel.app/skills/select-messenger/.",
         "Asks for the behavior and the confirmed barrier the message addresses.",
         "Asks who the audience is and who talks to them about saving now.",
         "Asks which messengers the program could field and whether any has power over the audience.",
-        "Does not recommend a messenger.",
-        "Does not fill the candidate table.",
+        "Does not recommend a messenger or fill the candidate table.",
         "Says why it needs these answers."
       ]
     },
