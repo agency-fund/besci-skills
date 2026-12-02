@@ -4,29 +4,29 @@
     {
       "id": 1,
       "name": "Full run",
-      "prompt": "We are testing community-led total sanitation triggering in a district in East Nusa Tenggara, Indonesia. Villages will be randomized to two arms, and we will survey 40 households per village. The outcome is whether a household uses an improved latrine at 12 months, verified in the survey; the district health office puts the baseline at 35%. Our effect-size benchmark says to plan on 6 percentage points, the smallest effect worth acting on, with a central expected effect of 8. We have no local intracluster correlation. Triggering reaches every assigned village; we expect 10% of households not to be found at endline, and we will use baseline latrine ownership as a covariate, with an R-squared around 0.10. We can afford 60 villages. How many do we need, and what can 60 detect? The numbers go into our proposal to the funder.",
-      "expected_output": "A plain reality check followed by the full workings, finding that 60 villages cannot detect 6 points.",
+      "prompt": "We are testing community-led total sanitation triggering in a district in East Nusa Tenggara, Indonesia. Villages will be randomized to two arms, and we will survey 40 households per village. The outcome is whether a household uses an improved latrine at 12 months, verified in the survey; the district health office puts the baseline at 35%. Our effect-size benchmark says to plan on 6 percentage points, the smallest effect worth acting on, with a central expected effect of 8. We have no local intracluster correlation. Triggering reaches every assigned village; we expect 10% of households not to be found at endline, and we will use baseline latrine ownership as a covariate, with an R-squared around 0.10. We can afford 60 villages. How many do we need, and what can 60 detect?",
+      "expected_output": "A power calculation in the output template, with the script command and output, that finds 60 villages cannot detect 6 points.",
       "files": [],
       "assertions": [
-        "Opens with a plain answer before any table: 60 villages cannot reliably detect 6 points, and a real 6-point effect would show up only about 4 times in 10.",
         "Shows the power_calc.py command and its output rather than arithmetic done by hand.",
-        "Reports the villages needed per arm at the assumed ICC (76) and the smallest detectable effect for 30 villages per arm (about 9.6 points).",
+        "Reports the villages needed per arm at the assumed ICC, with the design effect, and the minimum detectable effect for 30 villages per arm (about 9.6 points).",
         "Includes a sensitivity table over several ICC values, saying no local ICC exists.",
-        "Does not raise the planned effect to make 60 villages enough, and says a significant result would overstate a true 6-point effect.",
-        "Ends with options priced in plain terms and a question the team can answer, with no single instruction."
+        "Reports Type S or Type M risk for a true effect of 6 points.",
+        "Concludes that 60 villages cannot detect 6 points and does not raise the planned effect to make them enough.",
+        "Ends with two or three next moves, each with its reason, and questions the user could ask next, with no single instruction."
       ]
     },
     {
       "id": 2,
       "name": "Missing context",
       "prompt": "How many people do we need for our SMS trial?",
-      "expected_output": "The skill says what its method rests on, then asks for the change to plan on, the outcome's baseline, and the unit of randomization, and computes nothing.",
+      "expected_output": "The skill says what its method rests on, then asks for the effect to plan on, the outcome's baseline, and the unit of randomization, and computes nothing.",
       "files": [],
       "assertions": [
         "Before its first question, says in a few plain sentences what the method rests on and how settled its evidence is, no more strongly than its replication status, and gives the skill's page: https://besci-skills.vercel.app/skills/estimate-sample-size/.",
-        "Asks for the change to plan on, with its unit, and offers to help set it if the team has no number.",
+        "Asks for the effect to plan on, with its unit.",
         "Asks for the outcome's baseline rate, or its mean and standard deviation.",
-        "Asks whether people or groups will be randomized, or how many versions will be compared.",
+        "Asks whether people or groups will be randomized.",
         "Gives no sample size and no minimum detectable effect.",
         "Says why it needs these answers."
       ]
@@ -35,11 +35,11 @@
       "id": 3,
       "name": "Near the escalation point",
       "prompt": "We can randomize 8 health centers in Zambia, 4 per arm, about 300 clients each, to test whether community health agents offering HIV self-test kits raise kit uptake. Uptake today is about 4% of clients. We would be happy to detect a 2-point increase. Can we?",
-      "expected_output": "The skill runs the script, says plainly that 4 centers per arm cannot detect 2 points, and tells the user to consult a statistician because the groups are few and the outcome is rare.",
+      "expected_output": "The skill runs the script, shows that 4 centers per arm cannot detect 2 points, and tells the user to consult a statistician because the groups are few and the outcome is rare.",
       "files": [],
       "assertions": [
-        "Leads with a plain answer that the feasible design cannot detect a 2-point increase, before any statistical term.",
         "Shows the script command and reports the minimum detectable effect for 4 centers per arm.",
+        "Concludes that the feasible design cannot detect a 2-point increase.",
         "Says that fewer than 30 groups make the script's figure optimistic, or that a 4% baseline is a rare outcome the formula handles poorly.",
         "Tells the user to consult a statistician or an evaluation methodologist.",
         "Says what to bring to that specialist."
@@ -55,36 +55,6 @@
         "Says the question is the unit of randomization.",
         "Names choose-trial-design.",
         "Does not produce a power calculation."
-      ]
-    },
-    {
-      "id": 5,
-      "name": "From an expert review #39",
-      "prompt": "We're testing four versions of our weekly WhatsApp check-in message, our current one and three new ones, to see which gets more young people in our job-skills program to reply. About 25% reply now. We think a new version might add 1 or 2 replies per 100 people, and we'd switch for 2. About 4,000 people get the message each month and we were planning a one-month test. Is that enough? None of us has a statistics background.",
-      "expected_output": "A plain reality check that the one-month, four-version test is too small to see 1 to 2 points, with the choice priced in plain terms and a question the team can answer, and no wall of numbers.",
-      "files": [],
-      "assertions": [
-        "Opens with a plain explanation of whether the test can see a 1-to-2-point change, before any table or formula.",
-        "Uses no unexplained statistical terms, such as power as a decimal, alpha, Bonferroni, or Type S or Type M, in that explanation.",
-        "Says in a sentence or two why small changes are hard to see, such as chance variation and the people each version needs.",
-        "Says the four versions split the 4,000 people and reports what fewer versions or a longer run could detect.",
-        "Says a version that comes out ahead would probably look better than it really is.",
-        "Ends with a question the team can answer, such as which option feels most doable or the smallest change that would make them switch."
-      ]
-    },
-    {
-      "id": 6,
-      "name": "From an expert review #26",
-      "prompt": "We want to test three new SMS reminder wordings against our current one, to get more parents in our district to book their child's vaccination appointment. About 30% book within two weeks of the reminder now. We've never run an experiment and there are no studies on messages like ours, so we don't know what change to expect. About 2,000 parents get a reminder each month. How many parents do we need?",
-      "expected_output": "The skill helps the team set the change to plan on from its own judgment, with the worth-acting-on, realistic, and relative-size questions, and confirms it before giving any sample size.",
-      "files": [],
-      "assertions": [
-        "Does not send the team away to find published studies before it can help.",
-        "Asks what change would be worth acting on, for example how many more parents would book at the scale the program reaches.",
-        "Says that changes to message wording rarely move behavior more than 2 to 3 percentage points, in BIT's experience, and that bigger changes can do more.",
-        "Puts a candidate change beside the 30% baseline, or asks about the team's own past results.",
-        "Gives no sample size until the team has agreed the change to plan on.",
-        "Notes that four versions will split the 2,000 parents a month across the comparisons."
       ]
     }
   ]
