@@ -2,22 +2,22 @@
 name: estimate-sample-size
 description: >-
   Use when someone asks "how many people, villages, or clinics do we need?",
-  "is 400 enough?", "can we test four versions?", or "what could we detect
-  with the sample we have?", or when a funder wants a power calculation. Runs
-  a script for the sample size or the smallest detectable change, for two or
-  more versions, group randomization, take-up, and attrition, and says in
-  plain words whether the test can see the change expected. Not for turning
-  published estimates into the effect to plan on (estimate-expected-effect)
-  or choosing the unit of randomization (choose-trial-design).
+  "is 400 enough?", or "what could we detect with the sample we have?", or
+  when a funder wants a power calculation. Gathers the inputs in a short
+  conversation, runs a script for the sample size or the smallest detectable
+  effect, and gives a short plain answer first, with the full calculation on
+  request. Do not use to decide what effect to plan on; use
+  estimate-expected-effect. Not for choosing the unit of randomization; use
+  choose-trial-design.
 license: CC-BY-4.0
 metadata:
   title: Work out how big the sample must be
   type: atomic
   stage: test
-  version: "0.5.0"
+  version: "0.6.0"
   status: draft
-  authors: "Zezhen Wu"
-  org: TAF
+  authors: "Magda Bober"
+  org: IL
   tested_in: not-applicable
   tags: "experimental-design, quantitative"
   consumes: "effect-size-benchmark, evaluation-design"
@@ -26,133 +26,116 @@ metadata:
 
 ## What it does
 
-Computes the sample a test needs to detect a planned effect, or the smallest effect a fixed sample can detect.
+Works out how many people or groups a test needs, through a short conversation.
 
-**What this adds:** every number from `scripts/power_calc.py`; a plain answer first, with how often the test would show the change expected and how much a winner would overstate it; tests of several versions; options such as fewer versions or a longer run; never a larger effect to fit the budget; the workings underneath.
+**What this adds:** one question at a time, with a suggested answer; a play-back check before calculating; every number from `scripts/power_calc.py`; a three-to-five-sentence answer first, with the full calculation on request; never raises the effect to fit the budget.
 
 ## When to use it
 
 ### Use it when
 - Someone asks "how many people do we need?", "how many clinics or villages?", or "is our sample big enough?"
-- A team plans to test several versions of a message or design
 - A funder, ethics board, or registry asks for a power calculation
-- The sample is fixed and the team asks what it could detect
+- The sample is fixed by budget and the team asks what it could detect
 
 ### Do not use it when
-- The team has published estimates to turn into the effect to plan on; use `estimate-expected-effect`
+- Nobody has decided what change to plan on, or the only number is a published headline; use `estimate-expected-effect`
 - The unit of randomization is still open ("people or villages?"); use `choose-trial-design`
 
 ## Before you start
 
-Ask these before the calculation, a few at a time. Do not ask anything the user has already answered.
+Gather context as a conversation, not a form: many users have never done a power calculation.
 
-1. **Required.** The change to plan on, with its unit, and whether it is the change expected or the smallest worth acting on. With no number and no studies, set one with the team using `references/choosing-the-effect.md`.
-2. **Required.** The outcome's baseline: the rate for a yes-or-no outcome, or the mean and standard deviation (SD), with their source.
-3. **Required.** The unit of randomization; for groups, the number measured per group and any intracluster correlation (ICC: how alike people in one group are).
-4. **Required.** The feasible sample: a total, or how many join each week or month and for how long.
-5. How many versions, counting the current one, and which comparisons matter: each against the current one, or every pair.
-6. Optional. Take-up, attrition, a baseline measure's R², alpha and power if a protocol fixed them, and the number reached at scale.
+**First, offer to look before you ask.** In one short message, before any question, offer to pull context from where their plan already lives, and name the places you can reach: for example, "Before I ask you anything, want me to look for your plan first? I can search your Slack, Google Drive, and our past chats, or you can paste a doc." Name only the tools you actually have; with none, ask them to paste. If they say yes, search, sum up what you found in two or three bullets, and ask only for what is still missing.
 
-If 1, 2, or 3 is missing, ask and stop; confirm a change the team sets before computing. Without 4, mark the verdict "not assessed"; without 5, assume two arms. For 6, assume full take-up, no attrition or covariates, alpha 0.05 two-sided, and power 0.80, labeled as assumptions.
+**Then say how it will go:** a few quick questions, one at a time; they can type or use dictation, which usually gives more detail.
+
+**Then ask one question per message,** in this order, skipping anything the user or their documents already answered:
+
+1. **Required.** What are you testing, and what result counts as success? (Infer yes-or-no vs measured; never ask "binary or continuous?")
+2. **Required.** How often does that happen today? Offer an example ("about 12% of caregivers confirm care").
+3. **Required.** What is the smallest change that would make you roll it out? If unsure, suggest one and call it a guess.
+4. **Required.** Who gets the versions: individuals, or groups such as clinics? If groups, how many people per group?
+5. **Required.** How many can you realistically reach and afford?
+6. Optional, as one question: "I'll assume everyone offered it gets it and nobody drops out. Roughly right?"
+
+Give one plain sentence on why you ask each question. Accept "not sure": use the default, label it an assumption, move on. Never ask for an ICC (intracluster correlation); for groups, use the range 0.01 to 0.20.
+
+If 1 to 4 stay missing, stop and say what is needed; if 5 is missing, mark the verdict "not assessed". Defaults: alpha 0.05 two-sided, power 0.80, full take-up, no attrition.
 
 ## What it draws on
 
-- Gupta, S., & Kopper, S. (2021). *Power calculations*. J-PAL Research Resources. https://www.povertyactionlab.org/resource/power-calculations Supports: the script's formulas, including the design effect 1 + (m − 1) × ICC and dilution by take-up; with several arms, powering every comparison with the adjustment for multiple comparisons the analysis will use.
-- Kettle, S., & Persian, R. (2022). *Target, Explore, Solution, Trial, Scale: An introduction to running simple behavioural insights projects*. The Behavioural Insights Team. https://www.bi.team/wp-content/uploads/2022/11/BIT-Handbook-How-to-run-simple-BI-projects.pdf Supports: running the calculation both ways; the options when the detectable effect is unrealistic; the realism check: communication interventions "often don't bring about a change that is larger than 2-3 percentage points".
-- Gelman, A., & Carlin, J. (2014). Beyond power calculations. *Perspectives on Psychological Science*, 9(6), 641–651. https://doi.org/10.1177/1745691614551642 Supports: how often a significant result from a small test points the wrong way (Type S) and how much it overstates the truth (Type M).
+- Gupta, S., & Kopper, S. (2021). *Power calculations*. J-PAL Research Resources. https://www.povertyactionlab.org/resource/power-calculations Supports: the script's formulas, including the design effect 1 + (m − 1) × ICC and dilution by take-up; taking the ICC from data "preferably in the same or a similar population"; the sensitivity table.
+- Kettle, S., & Persian, R. (2022). *Target, Explore, Solution, Trial, Scale: An introduction to running simple behavioural insights projects*. The Behavioural Insights Team. https://www.bi.team/wp-content/uploads/2022/11/BIT-Handbook-How-to-run-simple-BI-projects.pdf Supports: running the calculation both ways, and strengthening the intervention, enlarging the sample, or accepting less power when the detectable effect is unrealistic.
+- Gelman, A., & Carlin, J. (2014). Beyond power calculations. *Perspectives on Psychological Science*, 9(6), 641–651. https://doi.org/10.1177/1745691614551642 Supports: the Type S and Type M report.
 
-**Where the evidence comes from:** The arithmetic makes no claim about how people behave; its inputs are local. ICC compilations from US schools, school achievement in 15 sub-Saharan African countries, and perinatal outcomes in India, Bangladesh, and Malawi find the ICC varies with the outcome, its prevalence, and cluster size; the script's default range, 0.01 to 0.20, comes from none of them.
+**Where the evidence comes from:** The arithmetic makes no claim about how people behave; its inputs are local. One ICC compilation uses national samples of US schools; others, for school achievement in 15 sub-Saharan African countries and perinatal outcomes in India, Bangladesh, and Malawi, find the ICC varies with the outcome, its prevalence, and cluster size. The script's default ICC range, 0.01 to 0.20, comes from no compilation.
 
-**Replication status:** Not applicable; the formulas are standard approximations, which understate the sample when groups are few.
+**Replication status:** Not applicable; the formulas are standard approximations, and the script's normal approximation understates the sample when groups are few.
 
 ## How to do it
 
-1. **Fill the inputs table**, each value with its source, or labeled an assumption; a change set without studies is "the team's judgment".
-2. **Run `python3 scripts/power_calc.py`**; `--help` lists its flags by input. Never do the arithmetic yourself, including splitting a sample across versions.
-   - Several versions: `--arms`, counting the current one, and `--comparisons control` or `all`. Alpha is divided among the comparisons, since the more versions, the likelier one wins by chance; pass `--correction none` only if the team names one main comparison in advance, and say so.
-   - `--sensitivity` when the ICC, take-up, or effect is a guess; `--true-effect`, positive, when the expected change differs from the planned one.
-3. **Give the reality check first**, from the script's plain-words lines. Explain why small changes are hard to see; keep terms such as "power" and "Bonferroni" for the workings.
-4. **Offer the choice and stop**: options priced in the same terms, and a question the team can answer. Never raise the effect to fit the sample. Rerun for their pick.
-5. **Give the workings** when asked, or at once for a funder, ethics board, registry, or statistician.
-
-See `references/worked-example.md` for a complete run.
+1. **Gather the inputs** as in "Before you start", one question per message.
+2. **Play them back before calculating,** as the small table in Part 0 of the template, one row per input, marking where each came from (you, a document, or my guess). Ask "Is that right? Tell me what to change." and wait: a table lets the user spot a wrong input in seconds.
+3. **Run `python3 scripts/power_calc.py`;** never do the arithmetic yourself. Flags: `--outcome binary --p0 --p1` (`--direction decrease` for a drop) or `--outcome continuous --effect`; `--icc --cluster-size`; `--takeup --attrition --r2`; `--n-per-arm` or `--clusters-per-arm` for a fixed sample; `--sensitivity` when an input is a guess; `--true-effect` when the expected effect is below the detectable one. See `references/worked-example.md`.
+4. **Give the short answer first** (Part 1), in plain words; explain any unavoidable term in the same sentence.
+5. **If the sample is too small, say so kindly and plainly:** a significant result would likely overstate the effect, or even point the wrong way. Never raise the planned effect to fit.
+6. **Offer to go deeper** with the numbered menu, and show only what the user picks (Part 2).
 
 ## Output template
 
 ```markdown
-<The reality check: a short paragraph to the team, in their words, with no statistical terms. If the test can see the change expected, say so in two sentences and skip the rest. Otherwise:
-- the change they expect, as people out of 100 or in the outcome's own units, and what it would mean at scale
-- what this test can reliably see, against the change expected
-- how often the test would show a real change of the expected size ("about 4 times in 10"), and that otherwise it would say "no clear difference" even though the change helped, so a working idea could be dropped
-- that a version which does come out ahead would probably look better than it really is, about <n> times its real size
-- why small changes are hard to see, in one or two sentences: the outcome moves up and down by chance, so each version needs enough people to tell a real change from chance; seeing half the change takes about four times the people; with several versions, each gets only its share>
-
-<The workings follow only when asked, or straight away when the calculation is for a funder, ethics board, registry, or statistician. Otherwise leave out everything from here to the closing, and offer it there.>
-
----
-
-# The workings: how big the sample must be for <test>
-
-**Design:** <individual or group randomized; number of arms; which comparisons; allocation>
-**Change planned on:** <value, unit>; <expected / smallest worth acting on / the team's judgment>, from <source>
-
-## Inputs
-| Input | Value | Source |
+<!-- Part 0: the play-back, before calculating -->
+Here's what I understood:
+| | What I have | Where it came from |
 |---|---|---|
-| Alpha, two-sided (the accepted chance of a false alarm) | <0.05 for the whole test; <...> per comparison when divided among comparisons (Bonferroni)> | <convention / protocol> |
-| Power (the chance of detecting a true change of the planned size) | <0.80> | <convention / protocol> |
-| Arms and comparisons | <number; each against the current version / every pair> | <...> |
-| Outcome, baseline | <yes-or-no, current rate / measured, mean and SD> | <...> |
-| People per group | <...> | <...> |
-| ICC (how alike people in one group are) | <value, or "no local estimate; range used"> | <...> |
-| Take-up (treatment, control) | <...> | <...> |
-| Attrition (people lost before measurement) | <...> | <...> |
-| Covariate R² (the share of variation a baseline measure explains) | <...> | <...> |
+| What you're testing | <...> | <you / doc or Slack / my guess> |
+| What counts as success | <...> | <...> |
+| How often it happens today | <...> | <...> |
+| Smallest change worth it | <...> | <...> |
+| Who gets each version | <people, or groups of about N> | <...> |
+| How many you can reach | <...> | <...> |
+| My assumptions | <everyone offered it gets it; nobody drops out> | my guess |
+Is that right? Tell me what to change.
 
-## Calculation
-- Script: `python3 scripts/power_calc.py <arguments>`
-- Sample per arm before adjustments: <n>
-- Multipliers, each also in words (half take-up means four times the sample): design effect for randomizing groups <...>; take-up ÷ <...>; attrition ÷ <...>; covariates × <...>
-- **Required:** <n enrolled per arm>; <groups per arm, if grouped>; <total across arms, and time to enroll it>
+<!-- Part 1: the short answer, always shown -->
+<Three to five plain sentences: how many people (or groups) per version and in total; whether the reach they have is enough; the one guess the answer depends on most; the one change that would help most.>
 
-## Smallest change the feasible sample can detect (minimum detectable effect)
-<feasible sample per arm>: <value, unit> (<SD>) in every comparison, against a planned change of <...>; chance of showing the planned change (power) <...>
+Want to go deeper? I can show you:
+1. How I got the number (inputs, assumptions, and the calculation)
+2. How the answer changes if my guesses are off
+3. The smallest change your current reach could detect
+4. What could go wrong with a sample this size
 
-## Options: fewer versions, a longer run, or more groups
-| Versions | <sample ×1> | <×2> | <×3> |
-|---|---|---|---|
-| <...> | <smallest detectable change> | <...> | <...> |
+<!-- Part 2: only the sections the user asks for -->
+## How I got the number
+| Input | Value | Where it comes from |
+|---|---|---|
+| <plain label, glossed> | <...> | <user / document / assumption> |
+- Command: `python3 scripts/power_calc.py <arguments>`
+- Before adjustments: <n> per version. Adjusted for <groups / take-up / drop-out / baseline measure>: <multipliers in words>
+- **Needed:** <n per version>; <groups per version, if grouped>
 
-## Sensitivity: how the answer moves with the guesses
-| ICC \ change | <...> | <...> | <...> | <...> |
-|---|---|---|---|---|
-| <...> | <groups or people per arm> | <...> | <...> | <...> |
+## If my guesses are off
+| How alike people in a group are (ICC) \ change you hope for | <...> | <...> |
+|---|---|---|
+| <...> | <people or groups per version> | <...> |
 
-## How a significant result could mislead, when the expected change is below the detectable one
-At a true change of <...>: power <...>; chance a significant result has the wrong sign (Type S) <...>; how many times its real size a significant result would show (Type M, exaggeration) <...>
+## What your current reach can detect
+<reach>: a change of <value, unit>, against the <value> you planned on.
 
-## Verdict
-<Can / Cannot> detect the planned change with the feasible sample, because <...>.
-
-## What to check before relying on this
-- <the ICC source, or that none exists>
-- <the baseline or SD source>
-- <the take-up and attrition assumptions>
-
----
+## What could go wrong at this size
+At a true change of <...>: chance of detecting it <...>; chance a significant result points the wrong way <...>; how much it would overstate the effect <...>
 
 ## Where you could go from here
-<One line saying the reality check is done.>
-<Two to four options, each with what it buys in the same plain terms as the reality check, taken from the script's options table, such as "test 2 versions instead of 4 for two months: you could spot about 2 in 100". Draw from: fewer versions; a longer run or more groups; bolder versions, saying how big a change they would need to make; a baseline measure; higher take-up; or not testing yet. Never a larger assumed change. Where they fit, add moves beyond the test itself:
-- `estimate-expected-effect`, when the change planned on is a published headline and the verdict hinges on it
-- `choose-trial-design`, when the verdict is "cannot detect" and a different unit, such as more and smaller groups, is worth weighing
-- `write-pre-analysis-plan`, when the sample is settled and the comparisons, and any covariate counted on here, should be fixed before the data arrive
-- `design-pilot-feasibility-study`, when take-up, attrition, or the baseline is a guess that a pilot could measure first
-- a baseline survey or the program's own records, when there is no local ICC or baseline and the answer moves most on it
-- a statistician, when a condition under "When to bring in a specialist" holds>
-<Which option you would lean toward, and why.>
-<A question the team can answer from what they know, such as "Which of these feels most doable for you?" or "What is the smallest change that would make you switch?">
-Questions you could ask next: "<Walk me through one of the options>" · "<How did you get these numbers?, when the workings were left out>"
+<One line saying the calculation is done.>
+<Two or three next moves that fit what this run found, each with why and when. Candidates:
+- `estimate-expected-effect`, when the planned change is a published headline or a guess and the verdict hinges on it
+- `choose-trial-design`, when the sample is too small and more, smaller groups are worth weighing
+- `write-pre-analysis-plan`, when the sample is settled and the analysis should be fixed before data arrive
+- `design-pilot-feasibility-study`, when take-up, drop-out, or today's rate is a guess a pilot could measure
+- the program's own records or a baseline survey, when there is no local rate or ICC
+- a statistician, when fewer than 30 groups are feasible, the outcome is rare, or the design is not two equal versions>
+Questions you could ask next: "<question>" · "<question>"
 ```
 
 <!-- shared: template/shared/voice.md. Edit it there, then run scripts/check_sync.py --fix. -->
@@ -168,18 +151,18 @@ Questions you could ask next: "<Walk me through one of the options>" · "<How di
 
 ## Where it goes wrong
 
-- **Leading with numbers.** "Power 0.22" and a table first hide whether the test can see the change expected.
-- **Counting people instead of groups.** Four clinics per arm with 300 clients each is not a trial of 2,400 people; above an ICC of zero, the clinics set the power.
-- **Treating the total as each comparison's sample.** Four versions split the people four ways.
-- **Reading "powered" as "will find it".** At power 0.80, one test in five misses a true effect of the planned size, and in a small test the significant results are the overstated ones.
+- **Asking everything at once.** Five technical questions read like a form; newcomers guess or give up.
+- **Leading with the tables.** The full calculation is right but unread; it waits until asked for.
+- **Counting people instead of groups.** Four clinics per version with 300 clients each is not a trial of 2,400 people; above an ICC of zero, the clinics set the power.
+- **A borrowed ICC used as fact.** One figure from another country or outcome, with no range, hides the input the answer moves most on.
+- **Reading "powered" as "will find it".** At power 0.80, one test in five misses a true effect of the planned size, and in an underpowered test the significant results are the overstated ones.
 
 ## When to bring in a specialist
 
 Tell the user to consult a statistician or an evaluation methodologist when:
 - Fewer than 30 groups are feasible; with 10, the script understates the sample by about 30%
 - The outcome is rare (baseline below 5% or above 95%), a count, or a time until an event
-- The design is stepped-wedge or factorial, or has unequal arms or group sizes
-- More than five versions are planned, where a larger shared control group may suit
+- The design is stepped-wedge, factorial, or has unequal arms or group sizes; the script assumes two equal arms of equal groups
 - An ethics board or registry will review the calculation
 
 Bring them: the inputs table, the script output, the sensitivity table, and the design.
