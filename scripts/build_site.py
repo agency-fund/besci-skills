@@ -724,13 +724,13 @@ def skill_link(name: str, by_name: Dict[str, dict]) -> str:
 
 
 INTRO_VIDEO = "/assets/video/besci-skills-intro"  # .mp4, .vtt captions, -poster.jpg
-INTRO_LENGTH = ("2:38", "2 minutes 38 seconds")
+INTRO_LENGTH = ("2:30", "2 minutes 30 seconds")
 
 
 def hero_video() -> str:
     """The intro video, full width under the hero copy so it reads without going fullscreen.
 
-    The video opens on a blank card, so the poster is the /besci-skills title at 0:02, and a
+    The video opens by typing out the logo, so the poster is the finished /besci-skills logo at 0:01.5, and a
     button under the title names the video and starts it. app.js shows that button and hides
     the browser's controls until the video plays; without JavaScript the browser's own controls
     play it."""
