@@ -5,25 +5,27 @@
       "id": 1,
       "name": "A described problem",
       "prompt": "Mothers in our maternal nutrition program in Bihar stop attending group sessions after the third visit. Attendance at visit 1 is 80%, by visit 4 it's under 30%. We have the attendance data and some field notes from our community workers. Where do I start?",
-      "expected_output": "One question about the attendance drop, with a recommended answer if it is a decision. No summary of the topic first and no skill list yet.",
+      "expected_output": "The problem played back in one line, a short plain explanation of the three steps (gather context, clarifying questions one at a time, where to start), then Step 1 as lettered options: offer to search the tools it can reach, add materials here (naming the attendance data and field notes they mentioned), say where they are, or go on. No search before the person agrees, no interview question yet, no summary of the topic, no skill named.",
       "files": [],
       "assertions": [
-        "Asks exactly one question and stops.",
-        "Opens with the question, not with a summary of the topic or a list of skills.",
-        "Gives no recommended answer to a question about facts only the person knows.",
-        "Any skill named in a recommendation is in the catalog snapshot.",
-        "Does not present a final list of recommended skills."
+        "Makes gathering materials its own first step, before any interview question.",
+        "Opens with the problem played back and a short plain explanation of the three steps, then the Step 1 options; no summary of the topic or list of skills.",
+        "Offers to search the person's tools and waits for a yes before searching; names only tools it can reach.",
+        "Invites the person to add the attendance data and field notes they mentioned.",
+        "Asks no interview question in the same reply.",
+        "Names no library skill yet."
       ]
     },
     {
       "id": 2,
       "name": "Shared understanding confirmed",
       "prompt": "Here is where our interview got to. Outcome: more smallholder farmers in Machakos get planting advice they act on. People: about 4,000 farmers registered on our WhatsApp advice chatbot. Behavior: a registered farmer sends the chatbot a second question within 30 days of the first; only 1 in 5 do. Why: we don't know; we have chat logs but no one has talked to farmers who stopped. Tried: a weekly broadcast tip, no change. Limits: two staff, eight weeks, no budget for a survey firm. Yes, that's our shared understanding.",
-      "expected_output": "The recommendation: the skills in the order to use them, each with why and what to have ready, and which one to start with.",
+      "expected_output": "The recommendation: where to start, then at most three skills in the order to use them, each by plain title in one or two lines saying what it gives them, how it builds on the one before, and what to type to start it. Ends with one question.",
       "files": [],
       "assertions": [
         "Suggests only skills or workflows in the catalog snapshot, starting from diagnosing the behavior and not from defining it again.",
-        "Gives each suggestion a reason tied to what the person said, and what to have ready.",
+        "Names at most three skills, each by its plain title, not by file name alone.",
+        "Says why the first step comes first, tied to what the person said, and how each skill leads to the next.",
         "Says which suggestion it would start with.",
         "Asks no further interview question."
       ]
