@@ -1,7 +1,7 @@
 # Changelog
 
 ## 0.7.0 - 2026-12-08
-Paces the interview for busy program staff, many reading in a second language. Changes come from live tests with program teams and two test runs (a maternal-health messaging program and a rural savings group). Edited with Claude.
+Addresses expert review #51. Paces the interview for busy program staff, many reading in a second language. Changes come from live tests with program teams and two test runs (a maternal-health messaging program and a rural savings group). Edited with Claude.
 
 - Three visible steps: your materials, a few questions, where to start.
 - Step 1 is its own step. The navigator offers, unprompted, to search the tools it can reach (Slack, Google Drive, email, meeting notes, past chats, project files), searches once the person agrees, and reports what it learned rather than a file list. Material from other programs or organizations is not shared without asking.
