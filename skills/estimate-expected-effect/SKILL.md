@@ -1,12 +1,12 @@
 ---
 name: estimate-expected-effect
 description: >-
-  Use when a team needs the effect size to plan a test on and has published
-  estimates in hand: "the paper found 12 points, what should we plan for?",
-  "what effect goes in the power calculation?", "is d = 0.45 realistic for
-  us?". Reads the studies, puts each estimate in the test's units, corrects
-  for selective publication and delivery at scale, and returns a range and
-  one number to plan on. Do not use to judge whether one study applies to
+  Use when a team needs the effect size to plan a test on: "the paper found
+  12 points, what should we plan for?", "what effect goes in the power
+  calculation?", "is d = 0.45 realistic for us?". Starts from the team's own
+  past results, finds published estimates if they have none, corrects for
+  selective publication and delivery at scale, and gives one number to plan
+  on in plain words. Do not use to judge whether one study applies to
   your setting; use assess-evidence-transferability. Not for the sample size;
   use estimate-sample-size.
 license: CC-BY-4.0
@@ -14,9 +14,9 @@ metadata:
   title: Set a realistic effect size to plan for
   type: atomic
   stage: test
-  version: "0.4.0"
+  version: "0.5.0"
   status: draft
-  authors: "Zezhen Wu"
+  authors: "Zezhen Wu, Magda Bober"
   org: TAF
   tested_in: beyond-western-holds
   tags: "evidence-synthesis, experimental-design, quantitative"
@@ -26,7 +26,7 @@ metadata:
 
 ## What it does
 
-Sets the effect size a test should plan on from the published estimates a team supplies.
+Sets the effect size a test should plan on, starting from the team's own past results.
 
 **What this adds:** each estimate taken from the study's results and converted with the arithmetic shown; no size carried from lab studies; bias-corrected meta-analytic figures; a low end from unselected results or one sixth of the high end; the smallest effect worth acting on kept separate.
 
@@ -43,15 +43,17 @@ Sets the effect size a test should plan on from the published estimates a team s
 
 ## Before you start
 
+Short replies, one question each. The first reply is the opening (see "Output template") as normal text, then the first question, even when their notes hold the inputs. Put each question under a `---` line, then **Question** alone on its own line (not "**Question:**" plus text), then the question in one or two lines, with examples as lettered choices. Here the opening replaces "answer the question first", and the short answer's Next line replaces the closing; the full working carries the closing.
+
 Ask these before producing the range. Do not ask anything the user has already answered.
 
-1. **Required.** Each study behind the estimate (link, file, or full citation) and the number taken from it.
+1. **Required.** All the team's past tests of this kind, including the ones that didn't work, and what each did. Choices: a) Yes, here's what each test did, even the flops: … b) No, but we know a study: … c) Nothing yet. I'll describe the idea, and you search.
 2. **Required.** The test's outcome, unit, and baseline: the control-group rate, or the mean and standard deviation (SD).
 3. **Required.** Who will deliver the intervention, to how many people, and the decision it informs.
 4. Optional. The smallest effect the program would act on, or its cost and the outcome's value.
 5. Optional. Take-up: the share offered the intervention who will receive it.
 
-If 1, 2, or 3 is missing, ask and stop. If 4 is missing, write "not set". If 5 is missing, assume the source's take-up and say so.
+If their notes hold inputs, first list them in up to three lines: "Did I get this right?" Then ask only what is missing. If 2 or 3 stays missing, stop. If 4 is missing, write "not set". If 5 is missing, assume the source's take-up and say so. With several versions, estimate each against the control and name the smallest: it sets the sample size.
 
 ## What it draws on
 
@@ -65,8 +67,8 @@ If 1, 2, or 3 is missing, ask and stop. If 4 is missing, write "not set". If 5 i
 
 ## How to do it
 
-1. **Read each study** following `references/citing-sources.md`, recording the effect from its results with unit, baseline, population, deliverer, and design.
-2. **Label each estimate:** lab or online; published field trial, including cases picked for a guide; meta-analysis (pooled studies), corrected for publication bias or not; or unselected: every trial an organization ran, whatever it found.
+1. **Gather the estimates:** the team's own results, then each study, read following `references/citing-sources.md`, recording effect, unit, baseline, population, deliverer, and design. Always search for trials of the same change, outcome, and channel; if you cannot, say so.
+2. **Label each estimate:** lab or online; published field trial, including cases picked for a guide; meta-analysis (pooled studies), corrected for publication bias or not; or unselected: every trial an organization ran, whatever it found. The team's own: all their tests are unselected; one picked test or pilot is a published field trial.
 3. **Put each estimate in the test's units** at its baseline, showing the arithmetic: one SD of a yes-or-no outcome is √(p(1 − p)); odds ratios convert through the baseline odds; percentage points are not percent change.
 4. **Correct**, marking each applied or not:
    - Lab or online: direction only (loss-framed incentives: 0.33 SD in the lab, 0.02 in the field).
@@ -80,9 +82,37 @@ See `references/worked-example.md` for a complete run.
 
 ## Output template
 
-```markdown
-<Two or three plain sentences to the user: the effect to plan on and the range around it, the correction that moved the numbers most, and how this compares with the published figure the team started from.>
+**The opening:**
 
+```
+**Estimate the expected effect**
+Before you run a test, you need a guess: how much will your idea change things?
+For example: "Today, 10 in 100 people sign up. With your idea, maybe 12 in 100 will."
+This guess is called the effect size. It tells us how many people the test needs. If we expect a bigger change than really happens, the test will be too small, and a good idea might look like it failed.
+Here's how we'll make the best-informed guess together:
+1. Look at your own past results first.
+2. Add similar studies. Share any you know, and I'll look too.
+3. Bring the number down. Published studies usually report bigger wins than real programs get.
+4. End with one number to plan on, plus a range.
+```
+
+Give only the short answer, with one "Plan on" line per version; caveats go in the full working, on request.
+
+**The short answer:**
+
+```markdown
+**Plan on: <the change in their units, for example "+2 percentage points">** (from <today's rate, for example 30%> to <expected rate, for example 32%>). It could realistically be anywhere from <low> to <high> <points or units>. <For a rate, give the change in percentage points, never as "a 2% increase".>
+
+**Why this number:** <One plain sentence. If you lowered a source's number, say which number and why, for example "The study found 6, but published studies usually show bigger wins than real programs get, so I brought it down.">
+
+**Next:** <One line: the one thing to check before relying on it, and the skill that checks it, for example "Check that 6,000 families is enough to spot a change this small, with estimate-sample-size.">
+
+Want to see how I got there? I can walk you through the numbers I used and how I adjusted them.
+```
+
+**The full working**, on request:
+
+```markdown
 # What effect to plan for: <intervention> on <outcome>
 
 **Decision this informs:** <pilot / scale-up / policy / funder report>
