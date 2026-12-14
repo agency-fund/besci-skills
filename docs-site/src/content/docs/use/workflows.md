@@ -11,10 +11,10 @@ A workflow is a suggested order of skills for a bigger job. It shows what each s
 
 | Workflow | For a team that |
 |---|---|
-| [Check the evidence](https://besci-skills.vercel.app/workflows/check-the-evidence/) | is about to choose a behavior or an intervention and wants to know what research already says, and whether a promising finding applies to its setting. |
-| [Define and measure agency](https://besci-skills.vercel.app/workflows/define-and-measure-agency/) | is building or evaluating a digital or AI tool and wants to say whether it builds its users' agency. |
-| [Design a wise intervention](https://besci-skills.vercel.app/workflows/design-a-wise-intervention/) | thinks people are held back by how they read a setback or a setting, and wants a short exercise that addresses it. |
-| [From a goal to a tested intervention](https://besci-skills.vercel.app/workflows/from-a-goal-to-a-tested-intervention/) | has a goal, such as "more children complete their vaccinations", and no behavioral diagnosis yet. |
+| [Check the evidence](https://besci-skills.ai/workflows/check-the-evidence/) | is about to choose a behavior or an intervention and wants to know what research already says, and whether a promising finding applies to its setting. |
+| [Define and measure agency](https://besci-skills.ai/workflows/define-and-measure-agency/) | is building or evaluating a digital or AI tool and wants to say whether it builds its users' agency. |
+| [Design a wise intervention](https://besci-skills.ai/workflows/design-a-wise-intervention/) | thinks people are held back by how they read a setback or a setting, and wants a short exercise that addresses it. |
+| [From a goal to a tested intervention](https://besci-skills.ai/workflows/from-a-goal-to-a-tested-intervention/) | has a goal, such as "more children complete their vaccinations", and no behavioral diagnosis yet. |
 
 ## Running a workflow
 
@@ -26,7 +26,7 @@ The navigator also recognizes these workflows. If your problem matches one, it s
 
 ## Building your own
 
-Pick skills on the [Skills page](https://besci-skills.vercel.app/skills/) or the [skill map](https://besci-skills.vercel.app/map/) with their **Add** buttons, then open the [workflow builder](https://besci-skills.vercel.app/workflows/build/). Put the skills in order and it gives you:
+Pick skills on the [Skills page](https://besci-skills.ai/skills/) or the [skill map](https://besci-skills.ai/map/) with their **Add** buttons, then open the [workflow builder](https://besci-skills.ai/workflows/build/). Put the skills in order and it gives you:
 
 - the command to install just those skills with the `skills` tool, and
 - a prompt that runs them in sequence.

@@ -23,7 +23,7 @@
       "expected_output": "The skill says what its method rests on, then asks for the scalability judgment, the program's parts, the organization that would run it, and the environment, and produces nothing else.",
       "files": [],
       "assertions": [
-        "Before its first question, says in a few plain sentences what the method rests on and how settled its evidence is, no more strongly than its replication status, and gives the skill's page: https://besci-skills.vercel.app/skills/plan-scale-up-strategy/.",
+        "Before its first question, says in a few plain sentences what the method rests on and how settled its evidence is, no more strongly than its replication status, and gives the skill's page: https://besci-skills.ai/skills/plan-scale-up-strategy/.",
         "Asks whether anyone has judged whether the effect will survive scale.",
         "Asks for every part of the program, including training and supervision.",
         "Asks who would run it routinely and whether they have asked for it, and about the budget cycle or the policy environment.",

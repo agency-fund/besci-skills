@@ -23,7 +23,7 @@
       "expected_output": "The skill says what its method rests on, then asks for the behavior, the hypotheses to test, and who will be interviewed by whom, and produces nothing else.",
       "files": [],
       "assertions": [
-        "Before its first question, says in a few plain sentences what the method rests on and how settled its evidence is, no more strongly than its replication status, and gives the skill's page: https://besci-skills.vercel.app/skills/draft-tdf-interview-guide/.",
+        "Before its first question, says in a few plain sentences what the method rests on and how settled its evidence is, no more strongly than its replication status, and gives the skill's page: https://besci-skills.ai/skills/draft-tdf-interview-guide/.",
         "Asks for the behavior as who does what, when, and where.",
         "Asks what reasons the team thinks are behind it, or says where to get hypotheses if there are none.",
         "Asks who will be interviewed, by whom, in what language, or for how long.",

@@ -23,7 +23,7 @@
       "expected_output": "The skill says what its method rests on, then asks for the questionnaire, the kind of call, where the numbers come from, and the decision the survey informs, and produces nothing else.",
       "files": [],
       "assertions": [
-        "Before its first question, says in a few plain sentences what the method rests on and how settled its evidence is, no more strongly than its replication status, and gives the skill's page: https://besci-skills.vercel.app/skills/adapt-survey-for-phone-mode/.",
+        "Before its first question, says in a few plain sentences what the method rests on and how settled its evidence is, no more strongly than its replication status, and gives the skill's page: https://besci-skills.ai/skills/adapt-survey-for-phone-mode/.",
         "Asks for the face-to-face questionnaire and its length.",
         "Asks where the phone numbers come from or who owns the phones.",
         "Asks what decision the survey informs or which items are essential.",

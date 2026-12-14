@@ -23,7 +23,7 @@
       "expected_output": "The skill says what its method rests on, then asks for the items, the variety of Swahili and how the survey is given, what each item measures, and who is available, and produces nothing else.",
       "files": [],
       "assertions": [
-        "Before its first question, says in a few plain sentences what the method rests on and how settled its evidence is, no more strongly than its replication status, and gives the skill's page: https://besci-skills.vercel.app/skills/translate-survey-instrument/.",
+        "Before its first question, says in a few plain sentences what the method rests on and how settled its evidence is, no more strongly than its replication status, and gives the skill's page: https://besci-skills.ai/skills/translate-survey-instrument/.",
         "Asks for the source items word for word and what each is meant to measure.",
         "Asks which variety of Swahili, or where the survey will run.",
         "Asks who is available to translate or review.",

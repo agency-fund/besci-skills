@@ -23,7 +23,7 @@
       "expected_output": "The skill says what its method rests on, then asks for the draft, the behavior, and whether money is involved, and produces nothing else.",
       "files": [],
       "assertions": [
-        "Before its first question, says in a few plain sentences what the method rests on and how settled its evidence is, no more strongly than its replication status, and gives the skill's page: https://besci-skills.vercel.app/skills/choose-message-frame/.",
+        "Before its first question, says in a few plain sentences what the method rests on and how settled its evidence is, no more strongly than its replication status, and gives the skill's page: https://besci-skills.ai/skills/choose-message-frame/.",
         "Asks for the draft message or offer and the behavior it asks for.",
         "Asks whether the behavior lowers a risk or reveals one.",
         "Asks whether a loss version would take back or withhold money.",

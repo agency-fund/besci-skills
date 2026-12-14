@@ -23,7 +23,7 @@
       "expected_output": "The skill says what its method rests on, then asks what stops people from attending and how attendance would be verified, and produces nothing else.",
       "files": [],
       "assertions": [
-        "Before its first question, says in a few plain sentences what the method rests on and how settled its evidence is, no more strongly than its replication status, and gives the skill's page: https://besci-skills.vercel.app/skills/design-incentive-scheme/.",
+        "Before its first question, says in a few plain sentences what the method rests on and how settled its evidence is, no more strongly than its replication status, and gives the skill's page: https://besci-skills.ai/skills/design-incentive-scheme/.",
         "Asks for the evidence that a cost of attending, not the sessions themselves, is what stops people.",
         "Asks how someone other than the attendee would verify attendance.",
         "Does not give an amount or set out a scheme.",

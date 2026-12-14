@@ -9,7 +9,7 @@ There are two websites, each its own Vercel project built from the same reposito
 
 | | Library site | Docs |
 |---|---|---|
-| Address | [besci-skills.vercel.app](https://besci-skills.vercel.app) | [besci-skills-docs.vercel.app](https://besci-skills-docs.vercel.app) |
+| Address | [besci-skills.ai](https://besci-skills.ai) | [besci-skills-docs.vercel.app](https://besci-skills-docs.vercel.app) |
 | Vercel project | `besci-skills` | `besci-skills-docs` |
 | Root directory | the repository root | `docs-site` |
 | Built by | `scripts/build_site.py` (Python) | Astro with Starlight (Node 24) |

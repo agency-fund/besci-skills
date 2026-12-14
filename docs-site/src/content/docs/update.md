@@ -66,4 +66,4 @@ npx skills update
 
 ## See what changed
 
-[What's new](https://besci-skills.vercel.app/whats-new/) lists every new and changed skill with its version. The [RSS feed](https://besci-skills.vercel.app/feed.xml) sends the same list to a feed reader or a Slack channel. Each skill's page on the library site shows its current version.
+[What's new](https://besci-skills.ai/whats-new/) lists every new and changed skill with its version. The [RSS feed](https://besci-skills.ai/feed.xml) sends the same list to a feed reader or a Slack channel. Each skill's page on the library site shows its current version.
