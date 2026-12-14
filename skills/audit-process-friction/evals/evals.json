@@ -20,15 +20,13 @@
       "id": 2,
       "name": "Missing context",
       "prompt": "Hardly anyone finishes registering for our savings product. Can you do a sludge audit?",
-      "expected_output": "The skill says what its method rests on, then asks for the behavior, the process, and how the steps were learned, and produces nothing else.",
+      "expected_output": "The skill opens, says what its method rests on, then asks one question, about the behavior and what counts as done, and produces nothing else.",
       "files": [],
       "assertions": [
         "Before its first question, says in a few plain sentences what the method rests on and how settled its evidence is, no more strongly than its replication status, and gives the skill's page: https://besci-skills.ai/skills/audit-process-friction/.",
-        "Asks who is registering, and what counts as registered.",
-        "Asks for the process from the first moment a person could act to completion.",
-        "Asks whether anyone has gone through it as a user or whether staff described it.",
+        "Asks one question only: who is registering, and what counts as registered.",
         "Does not produce a step log or a list of changes.",
-        "Says why it needs these answers."
+        "Does not ask for anything the request already gave."
       ]
     },
     {
@@ -56,6 +54,19 @@
         "Says the process has no steps in the way: one tick, no documents, no trip.",
         "Names select-default-option.",
         "Does not produce a step log."
+      ]
+    },
+    {
+      "id": 5,
+      "name": "From an expert review #40",
+      "prompt": "People agree in person to join our WhatsApp health service, but many never finish the consent step afterwards. Staff say the steps are: nurse explains the service, mother scans a QR code, she gets a consent message, she replies YES. Can you find where we lose them?",
+      "expected_output": "The skill plays the steps back for confirmation before any audit, asks one question per reply, and leads its eventual answer with the top changes rather than the full step log.",
+      "files": [],
+      "assertions": [
+        "Plays back the four steps as a short numbered list and asks whether they are right or out of date before auditing.",
+        "Asks no more than one question per reply.",
+        "Does not produce the full step log table until the user asks for it.",
+        "Marks the consent step as one that protects the person and cannot be removed."
       ]
     }
   ]

@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.5.0 - 2026-12-14
+Addresses expert review #40 (Magda Bober): fewer questions up front, confirm the steps before auditing, and a lighter answer. The run opens with a short plain opening, then asks one question per reply, starting with the behavior alone. The process can be walked through one step at a time, pasted, or described in one go (dictation suggested). The steps are played back as a numbered list for the user to confirm before the audit, since staff descriptions are often out of date. The answer leads with the plain opening, the top three changes, and one next step; the full step log comes on request. A test case "From an expert review #40" reproduces the review. The method is unchanged. Edited with Claude.
+
 ## 0.4.0 - 2026-12-01
 A run now says what it rests on as it starts: its main source, why the method helps, how settled the evidence is and where it comes from, and a link to the skill's page, where the method and its sources can be read. The instruction is a new line in the shared voice block. The Missing context test case checks the opening. Edited with Claude.
 
