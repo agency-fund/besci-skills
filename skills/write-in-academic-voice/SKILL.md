@@ -6,12 +6,17 @@ metadata:
   title: Write or revise research prose in a natural academic voice
   type: supporting
   stage: other
-  version: "0.1.0"
+  version: "0.2.0"
   status: draft
   authors: "Zezhen Wu"
   org: TAF
   tags: "academic-writing"
 ---
+
+<!-- version line: scripts/check_sync.py --fix writes it from metadata.version and the top CHANGELOG.md entry. Do not edit it by hand. -->
+Version 0.2.0, last updated 14 December 2026.
+Say this line to the user once, the first time this skill is used in a conversation: on its own line just before the first question of your first reply, or at the top of that reply if it asks none.
+<!-- /version line -->
 
 PRIORITY: Correctness > precision > clarity > natural academic voice > stylistic rules. Preserve disciplinary terminology and logical accuracy. Do not sacrifice precision merely to make prose sound more conversational.
 

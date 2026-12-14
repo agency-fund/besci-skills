@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.7.0 - 2026-12-14
+Drafts and revisions carry the version line under the frontmatter: the version and the date of the top changelog entry, which a skill says once in its first reply. The bundled spec, checklist, template, and validator describe and check it (E057), and the creator says its own version in its first reply. Edited with Claude.
+
 ## 0.6.0 - 2026-12-14
 Bundles the updated spec, checklist, and skill template for a paced, plain-language conversation: every skill opens with a short opening (a bold title, an everyday example, why it matters, the steps), asks one question per reply under a bold **Question** line with lettered choices, starts from what the team already has, and leads its output with a short answer, keeping the full working for when the user asks. The drafting guide asks for generic examples and plain words for readers in a second language. Edited with Claude.
 

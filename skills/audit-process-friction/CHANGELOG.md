@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.6.0 - 2026-12-14
+Talks with the user at a steadier pace, through the library's shared conversation standard (PR #54, Magda Bober): a plain opening with an everyday example, one question per reply, the answer first with the full working on request, and changes in rates written in percentage points. The first reply also says which version of the skill is running and when it was last updated. The method, evidence, and output template are unchanged. Edited with Claude.
+
 ## 0.5.0 - 2026-12-14
 Addresses expert review #40 (Magda Bober): fewer questions up front, confirm the steps before auditing, and a lighter answer. The run opens with a short plain opening, then asks one question per reply, starting with the behavior alone. The process can be walked through one step at a time, pasted, or described in one go (dictation suggested). The steps are played back as a numbered list for the user to confirm before the audit, since staff descriptions are often out of date. The answer leads with the plain opening, the top three changes, and one next step; the full step log comes on request. A test case "From an expert review #40" reproduces the review. The method is unchanged. Edited with Claude.
 

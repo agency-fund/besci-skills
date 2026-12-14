@@ -28,7 +28,7 @@ CI runs the validator, the sync check, the site build, packaging, test_feedback,
 ## Rules
 
 1. **One validator.** Change validation rules only in `scripts/besci_validate.py`, then update `docs/skill-spec.md` and `skills/besci-skill-creator/references/checklist.md` to match, then `uv run scripts/check_sync.py --fix`.
-2. **Never hand-edit generated files**: `skills/besci-navigator/references/catalog.md`, anything under `site/dist/`, `dist/`, or `docs-site/dist/`, or the bundled copies listed in `scripts/check_sync.py`.
+2. **Never hand-edit generated files**: `skills/besci-navigator/references/catalog.md`, anything under `site/dist/`, `dist/`, or `docs-site/dist/`, the bundled copies listed in `scripts/check_sync.py`, or the version line at the top of each `SKILL.md` (`check_sync.py --fix` writes it from `metadata.version` and the top `CHANGELOG.md` entry).
 3. **Frontmatter is spec-compliant.** Only `name`, `description`, `license`, `compatibility`, `allowed-tools`, `metadata`. Everything under `metadata` is a plain string; lists are comma-separated. No nested objects.
 4. **Skill names are verb-first kebab-case** from the verb list in `taxonomy.yaml`; meta-skills use the `besci-` prefix. American spelling everywhere.
 5. **Eight sections, fixed order**, in every atomic skill's `SKILL.md`. "Before you start" and "When to bring in a specialist" may be "Not applicable: <real reason>". Four named test cases, each with assertions. Atomic skills carry `references/worked-example.md` and `references/evidence.md`. Changelog top entry matches `metadata.version`.

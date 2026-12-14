@@ -107,6 +107,21 @@ SKILL_NAME_IN_TEXT_RE = re.compile(r"`([a-z]+(?:-[a-z0-9]+)+)`")
 STRICT_VOICE = True
 VOICE_START = "<!-- shared: template/shared/voice.md. Edit it there, then run scripts/check_sync.py --fix. -->"
 VOICE_END = "<!-- /shared -->"
+# --- The version line -----------------------------------------------
+# Right after the frontmatter, every SKILL.md carries its version and the date of
+# its last change, and asks the AI to say them once, so the user knows which
+# version ran. It sits in the body because the frontmatter does not always reach
+# the AI. scripts/check_sync.py --fix writes it from metadata.version and the top
+# CHANGELOG.md entry; this validator checks that it matches them (E057).
+VERSION_START = "<!-- version line: scripts/check_sync.py --fix writes it from metadata.version and the top CHANGELOG.md entry. Do not edit it by hand. -->"
+VERSION_END = "<!-- /version line -->"
+VERSION_SAY = (
+    "Say this line to the user once, the first time this skill is used in a conversation: "
+    "on its own line just before the first question of your first reply, or at the top of that reply if it asks none."
+)
+CHANGELOG_TOP_RE = re.compile(r"^## +(\d+\.\d+\.\d+) +- +(\d{4})-(\d{2})-(\d{2})\s*$")
+MONTHS = ["January", "February", "March", "April", "May", "June", "July",
+          "August", "September", "October", "November", "December"]
 CLOSING_HEADING = "Where you could go from here"
 DIRECTIVE_CLOSING_RE = re.compile(
     r"(\*\*\s*(next actions?|next steps?|check first|do this next|start with|your next step)\b"
@@ -330,6 +345,35 @@ def strip_voice_block(text: str) -> str:
         return text
     head, rest = text.split(VOICE_START, 1)
     return head + (rest.split(VOICE_END, 1)[1] if VOICE_END in rest else "")
+
+
+def version_line(version: str, changelog: Optional[str]) -> Optional[str]:
+    """The text that belongs between the version-line markers, or None when the
+    top CHANGELOG.md entry is not '## <version> - YYYY-MM-DD'."""
+    heads = [ln for ln in (changelog or "").splitlines() if ln.startswith("## ")]
+    m = CHANGELOG_TOP_RE.match(heads[0]) if heads else None
+    if not version or not m or not 1 <= int(m.group(3)) <= 12:
+        return None
+    date = f"{int(m.group(4))} {MONTHS[int(m.group(3)) - 1]} {m.group(2)}"
+    return f"Version {version}, last updated {date}.\n{VERSION_SAY}"
+
+
+def version_block(text: str) -> Optional[str]:
+    """The text between the version-line markers, or None when they are missing."""
+    if VERSION_START not in text:
+        return None
+    rest = text.split(VERSION_START, 1)[1]
+    if VERSION_END not in rest:
+        return None
+    return rest.split(VERSION_END, 1)[0].strip()
+
+
+def strip_version_block(text: str) -> str:
+    """The text with the version line and its markers removed."""
+    if VERSION_START not in text:
+        return text
+    head, rest = text.split(VERSION_START, 1)
+    return head + (rest.split(VERSION_END, 1)[1] if VERSION_END in rest else "")
 
 
 def known_names(start: str) -> Optional[set]:
@@ -568,6 +612,8 @@ def validate_skill(skill: Skill, taxonomy: dict) -> Skill:
     # A supporting skill is a plain Agent Skill: frontmatter and files are
     # checked, and nothing else in the library's spec applies to it.
     if mtype == "supporting":
+        _validate_changelog(skill, version)
+        _validate_version_line(skill, version)
         _validate_files(skill)
         return skill
 
@@ -578,6 +624,7 @@ def validate_skill(skill: Skill, taxonomy: dict) -> Skill:
         _validate_named_skills(skill, verbs)
         _validate_evals(skill, name, mtype)
         _validate_changelog(skill, version)
+        _validate_version_line(skill, version)
         _validate_files(skill)
         return skill
 
@@ -637,6 +684,7 @@ def validate_skill(skill: Skill, taxonomy: dict) -> Skill:
 
     _validate_evals(skill, name, mtype)
     _validate_changelog(skill, version)
+    _validate_version_line(skill, version)
     _validate_files(skill)
     return skill
 
@@ -672,6 +720,23 @@ def _validate_changelog(skill: Skill, version: str) -> None:
         skill.error("E030", "CHANGELOG.md has no '## <version>' entry.", file="CHANGELOG.md")
     elif version and version not in heads[0]:
         skill.error("E030", f"CHANGELOG.md top entry '{heads[0]}' does not mention the current version {version}. Bump both together.", file="CHANGELOG.md")
+
+
+def _validate_version_line(skill: Skill, version: str) -> None:
+    """SKILL.md carries the version line, and it matches metadata.version and the top CHANGELOG.md entry."""
+    heads = [ln for ln in (skill.changelog or "").splitlines() if ln.startswith("## ")]
+    if not version or not heads or version not in heads[0]:
+        return  # E014 or E030 already says what is wrong
+    want = version_line(version, skill.changelog)
+    if want is None:
+        skill.error("E057", f"CHANGELOG.md top entry '{heads[0]}' must read '## {version} - YYYY-MM-DD': the version line in SKILL.md takes its date from it.", file="CHANGELOG.md")
+        return
+    have = version_block(skill.body)
+    fix = "Run: uv run scripts/check_sync.py --fix. Outside the repository, write these lines right after the frontmatter:\n" + f"{VERSION_START}\n{want}\n{VERSION_END}"
+    if have is None:
+        skill.error("E057", "SKILL.md needs the version line right after the frontmatter. " + fix)
+    elif have != want:
+        skill.error("E057", "The version line does not match metadata.version and the top CHANGELOG.md entry. " + fix)
 
 
 def _validate_files(skill: Skill) -> None:

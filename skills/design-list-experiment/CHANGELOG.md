@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.6.0 - 2026-12-14
+Talks with the user at a steadier pace, through the library's shared conversation standard (PR #54, Magda Bober): a plain opening with an everyday example, one question per reply, the answer first with the full working on request, and changes in rates written in percentage points. The first reply also says which version of the skill is running and when it was last updated. The method, evidence, and output template are unchanged. Edited with Claude.
+
 ## 0.5.0 - 2026-12-14
 Addresses expert review #41 (Magda Bober): a shorter answer without jargon, assumptions confirmed before designing, and program changes raised as decisions for the owner. The run opens with a short plain opening and asks one question per reply. Before designing, it plays back what it took or assumed, and never assumes the survey languages. A new step raises any change to the program itself, such as pausing related messages, as a question for the owner. The answer leads with go or no-go, the likeliest failure, a cheaper option to try first, and one next step, in plain words; the full design comes on request. A test case "From an expert review #41" reproduces the review. The method is unchanged. Edited with Claude.
 
