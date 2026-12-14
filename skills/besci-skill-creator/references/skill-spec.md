@@ -319,6 +319,8 @@ Addresses expert review #42 (Jane Doe): the first run now checks every link befo
 
 Patch for wording, minor for new behavior, major when the output template changes shape. Before 1.0, a change of shape bumps the minor version. Name the reviewer in the entry that marks a skill `published`. An entry that answers an expert review cites the issue in the form above; the site uses it to mark the review answered. The changelog is also where a note on how a version was drafted belongs, including any use of AI.
 
+**The version line.** Right after the frontmatter, every `SKILL.md` (atomic, meta-skill, and supporting skill) carries two lines between the version-line markers: `Version 0.2.0, last updated 10 November 2026.`, and an instruction to say it to the user once, the first time the skill is used in a conversation, just before the first question of the first reply. The AI does not always see the frontmatter, so the version sits in the body, and the user can tell which version ran. `scripts/check_sync.py --fix` writes it from `metadata.version` and the date of the top changelog entry, and the validator fails when it does not match (E057). Do not edit it by hand: bump the version, write the changelog entry, then run the fix.
+
 ## 10. Files
 
 Allowed types: markdown, text, JSON, YAML, CSV, Python, R, shell, HTML, CSS, JavaScript, PNG, JPG, SVG, GIF. 2 MB per file, 10 MB per skill. Every path `SKILL.md` mentions under `references/`, `scripts/`, or `assets/` must exist.
@@ -355,9 +357,10 @@ It needs:
 
 - `SKILL.md` with a `name` that matches the folder, a `description`, a `license`, and the six required `metadata` fields: `type`, `stage`, `version`, `status`, `authors`, `org`.
 - A row under "Supporting skills" in `docs/canonical-sources.md`. The validator warns without one (W013).
+- `CHANGELOG.md`, as in section 9, and the version line it describes.
 - Files within the limits of section 10.
 
-Nothing else in this document applies: no eight sections, no "Use when" clause, no verb-first name, no test cases, no reference files, no evidence scan, no `tested_in` or `produces`, no voice block, no changelog. The site shows the skill's text and its reviews, and no other tabs.
+Nothing else in this document applies: no eight sections, no "Use when" clause, no verb-first name, no test cases, no reference files, no evidence scan, no `tested_in` or `produces`, no voice block. The site shows the skill's text, its version history, and its reviews, and no other tabs.
 
 A skill that names a supporting skill says what to do when it is not installed, so that it still works alone.
 
@@ -370,7 +373,7 @@ It needs:
 - The frontmatter of section 3. The `description` still carries a "Use when" clause and a "Do not use when" clause, because the AI reads it to decide between the meta-skill and the skill a user named.
 - An opening paragraph that says what the skill does. The catalog and the site show it.
 - `evals/evals.json` with `skill_name` and at least one case. Each case has `id`, `prompt`, and `expected_output`; `name` and `assertions` are optional and their wording is free. A case the skill should leave alone carries `"should_trigger": false`, and `besci-eval` uses it as a triggering test.
-- `CHANGELOG.md`, as in section 9.
+- `CHANGELOG.md`, as in section 9, and the version line it describes.
 - Files within the limits of section 10, and every skill or workflow it names must exist.
 
 The style rules of section 11 still describe how a meta-skill talks to people. Each one states the manner it needs in its own words.

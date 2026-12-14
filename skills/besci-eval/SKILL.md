@@ -17,7 +17,7 @@ metadata:
   title: Behavioral science skill evaluator
   type: meta
   stage: other
-  version: "0.4.0"
+  version: "0.5.0"
   status: draft
   authors: "Zezhen Wu"
   org: TAF
@@ -26,6 +26,11 @@ metadata:
   consumes: "skill-draft"
   produces: "eval-report"
 ---
+
+<!-- version line: scripts/check_sync.py --fix writes it from metadata.version and the top CHANGELOG.md entry. Do not edit it by hand. -->
+Version 0.5.0, last updated 14 December 2026.
+Say this line to the user once, the first time this skill is used in a conversation: on its own line just before the first question of your first reply, or at the top of that reply if it asks none.
+<!-- /version line -->
 
 Diagnoses one library skill: whether its structure is sound, whether it fires on the right requests, and whether it makes the AI do the job better than the AI does alone. Reports what it found on one screen.
 
@@ -43,7 +48,7 @@ Find out which skill (a folder, a `.skill` file, or pasted text) and how you can
 
 ## Three checks
 
-**Structure.** Run `python scripts/besci_validate.py <skill-folder>` from this skill's folder, or walk `references/checklist.md` when you cannot. Report errors in plain words. A meta-skill or supporting skill is written in its own shape, so only its frontmatter and files are checked (plus test cases and a changelog for a meta-skill); say so. Structural errors do not stop the other checks unless there is no description to test.
+**Structure.** Run `python scripts/besci_validate.py <skill-folder>` from this skill's folder, or walk `references/checklist.md` when you cannot. Report errors in plain words. A meta-skill or supporting skill is written in its own shape, so only its frontmatter, files, changelog, and version line are checked (plus test cases for a meta-skill); say so. Structural errors do not stop the other checks unless there is no description to test.
 
 **Triggering.** Would an AI that sees only descriptions load this skill for the right requests, and leave it alone for the wrong ones?
 

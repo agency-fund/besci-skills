@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.5.0 - 2026-12-14
+Talks with the user at a steadier pace, through the library's shared conversation standard (PR #54, Magda Bober): a plain opening with an everyday example, one question per reply, the answer first with the full working on request, and changes in rates written in percentage points. The first reply also says which version of the skill is running and when it was last updated. The method, evidence, and output template are unchanged. Edited with Claude.
+
 ## 0.4.0 - 2026-12-01
 A run now says what it rests on as it starts: the source post, written by The Agency Fund with Google Jigsaw; why the method helps; how settled the evidence on agency is; and a link to the skill's page, where the method and its sources can be read. The instruction is a new line in the shared voice block. "What it does" now says what the 2x2 grid is for: it shows what a definition leaves out. The "Missing context" test case checks the opening. Edited with Claude.
 

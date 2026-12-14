@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.8.0 - 2026-12-14
+The first reply says which version of the navigator is running and when it was last updated, through the version line every library skill now carries. Edited with Claude.
+
 ## 0.7.0 - 2026-12-08
 Addresses expert review #51. Paces the interview for busy program staff, many reading in a second language. Changes come from live tests with program teams and two test runs (a maternal-health messaging program and a rural savings group). Edited with Claude.
 

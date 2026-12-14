@@ -16,7 +16,7 @@ metadata:
   title: Behavioral science navigator
   type: meta
   stage: other
-  version: "0.7.0"
+  version: "0.8.0"
   status: draft
   authors: "Zezhen Wu, Magda Bober"
   org: TAF
@@ -24,6 +24,11 @@ metadata:
   tags: "meta, navigation, interview, workflow"
   consumes: "program-goal"
 ---
+
+<!-- version line: scripts/check_sync.py --fix writes it from metadata.version and the top CHANGELOG.md entry. Do not edit it by hand. -->
+Version 0.8.0, last updated 14 December 2026.
+Say this line to the user once, the first time this skill is used in a conversation: on its own line just before the first question of your first reply, or at the top of that reply if it asks none.
+<!-- /version line -->
 
 Grills a person about a behavior-change problem and recommends the library skills that fit.
 

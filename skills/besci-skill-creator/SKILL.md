@@ -17,7 +17,7 @@ metadata:
   title: Behavioral science skill creator
   type: meta
   stage: other
-  version: "0.6.0"
+  version: "0.7.0"
   status: draft
   authors: "Zezhen Wu"
   org: TAF
@@ -25,6 +25,11 @@ metadata:
   tags: "meta, authoring, interview"
   produces: "skill-draft"
 ---
+
+<!-- version line: scripts/check_sync.py --fix writes it from metadata.version and the top CHANGELOG.md entry. Do not edit it by hand. -->
+Version 0.7.0, last updated 14 December 2026.
+Say this line to the user once, the first time this skill is used in a conversation: on its own line just before the first question of your first reply, or at the top of that reply if it asks none.
+<!-- /version line -->
 
 Grills an author about a behavioral-science method, then drafts a skill folder that meets the library's standard.
 

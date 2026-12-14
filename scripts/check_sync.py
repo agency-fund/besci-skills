@@ -21,6 +21,11 @@ Some text is shared as a block inside files rather than as a whole file:
                                        template/skill-template/SKILL.md and in every
                                        skills/*/SKILL.md that carries the markers
 
+Every skills/*/SKILL.md also carries a version line right after its frontmatter,
+between the version-line markers: its version and the date of its last change,
+taken from metadata.version and the top CHANGELOG.md entry. The text comes from
+besci_validate.version_line, and the validator checks it (E057).
+
 CI fails if a copy drifts. `--fix` overwrites the copies from the sources.
 A pair is skipped (exit 0) if the target's skill folder does not exist yet.
 Blocks are synced before files, so the template folder copy carries the current block.
@@ -33,6 +38,8 @@ import filecmp
 import os
 import shutil
 import sys
+
+import yaml
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
@@ -102,6 +109,52 @@ def sync_blocks(fix: bool) -> int:
     return problems
 
 
+def _validator():
+    """The repo's validator, imported from this folder, so both scripts share one version-line format."""
+    sys.path.insert(0, HERE)
+    import besci_validate
+    return besci_validate
+
+
+def sync_version_lines(fix: bool) -> int:
+    """Write or check the version line in every skill's SKILL.md."""
+    v = _validator()
+    problems = 0
+    skills = os.path.join(ROOT, "skills")
+    for name in sorted(os.listdir(skills)) if os.path.isdir(skills) else []:
+        path = os.path.join(skills, name, "SKILL.md")
+        if not os.path.exists(path):
+            continue
+        rel = f"skills/{name}/SKILL.md"
+        with open(path, encoding="utf-8") as fh:
+            text = fh.read()
+        yaml_text, body = v.split_frontmatter(text)
+        try:
+            meta = (yaml.safe_load(yaml_text or "") or {}).get("metadata") or {}
+        except yaml.YAMLError:
+            meta = {}
+        changelog_path = os.path.join(skills, name, "CHANGELOG.md")
+        changelog = open(changelog_path, encoding="utf-8").read() if os.path.exists(changelog_path) else None
+        want = v.version_line(str(meta.get("version") or ""), changelog)
+        if yaml_text is None or want is None:
+            print(f"FAIL  {rel}: cannot write the version line; it needs metadata.version and a top CHANGELOG.md entry '## <version> - YYYY-MM-DD'")
+            problems += 1
+            continue
+        if v.version_block(body) == want:
+            print(f"ok    {rel} (version line)")
+            continue
+        if not fix:
+            print(f"FAIL  {rel}: the version line is missing or out of date. Run: uv run scripts/check_sync.py --fix")
+            problems += 1
+            continue
+        frontmatter = text[: len(text) - len(body)]
+        rest = v.strip_version_block(body).lstrip("\n")
+        with open(path, "w", encoding="utf-8") as fh:
+            fh.write(f"{frontmatter}\n{v.VERSION_START}\n{want}\n{v.VERSION_END}\n\n{rest}")
+        print(f"fixed {rel} (version line)")
+    return problems
+
+
 def dirs_equal(a: str, b: str) -> bool:
     cmp = filecmp.dircmp(a, b, ignore=[".DS_Store", "__pycache__"])
     if cmp.left_only or cmp.right_only or cmp.diff_files or cmp.funny_files:
@@ -115,6 +168,7 @@ def main(argv=None) -> int:
     args = ap.parse_args(argv)
 
     problems = sync_blocks(args.fix)
+    problems += sync_version_lines(args.fix)
     for src_rel, dst_rel in PAIRS:
         src = os.path.join(ROOT, src_rel)
         dst = os.path.join(ROOT, dst_rel)

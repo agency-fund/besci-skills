@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.8.0 - 2026-12-14
+Talks with the user at a steadier pace, through the library's shared conversation standard (PR #54, Magda Bober): a plain opening with an everyday example, one question per reply, the answer first with the full working on request, and changes in rates written in percentage points. The first reply also says which version of the skill is running and when it was last updated. The method, evidence, and output template are unchanged. Edited with Claude.
+
 ## 0.7.0 - 2026-12-03
 Brings back the 0.5.0 support for several versions under the 0.6.0 conversation flow, so neither change is lost. The script, worked example, evidence notes, test cases, and `references/choosing-the-effect.md` return to their 0.5.0 versions (`--arms`, `--comparisons`, `--correction` with Bonferroni by default, `--total-n`, `--per-period`, `--periods`, `--reach`, the options table, the plain-words block). The conversation now asks how many versions are planned, counting the current one, asks for the reach as a total or a monthly intake, and helps a team with no studies set the change to plan on. The play-back table gains a versions row; the short answer says how often a test that is too small would show the change expected and that a winner would look better than it is; the "go deeper" menu offers the options table. One failure mode added back: treating the total as each comparison's sample. Edited with Claude.
 

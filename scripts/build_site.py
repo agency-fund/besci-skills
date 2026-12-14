@@ -332,7 +332,7 @@ def load_skills(taxonomy: dict) -> List[dict]:
         entry["_changelog"] = sk.changelog or ""
         entry["_sections"] = sk.sections
         # Text before the first level-2 heading. A supporting skill is a plain skill and may open with some.
-        entry["_preamble"] = re.split(r"^## ", sk.body, maxsplit=1, flags=re.MULTILINE)[0].strip()
+        entry["_preamble"] = re.split(r"^## ", v.strip_version_block(sk.body), maxsplit=1, flags=re.MULTILINE)[0].strip()
         cases = sk.evals.get("evals") if isinstance(sk.evals, dict) else None
         entry["_evals"] = [c for c in cases if isinstance(c, dict)] if isinstance(cases, list) else []
         for sub in ("references", "scripts", "assets"):

@@ -1,6 +1,6 @@
 # Manual validation checklist
 
-Use when the validator script cannot run. Each line mirrors a rule in `scripts/besci_validate.py`; the code in brackets is what the script would report. The list is for an atomic skill. A supporting skill is checked on "Frontmatter" and the file limits only, and a meta-skill on those plus "Meta-skills" at the end.
+Use when the validator script cannot run. Each line mirrors a rule in `scripts/besci_validate.py`; the code in brackets is what the script would report. The list is for an atomic skill. A supporting skill is checked on "Frontmatter", the file limits, its changelog, and its version line only, and a meta-skill on "Frontmatter", the file limits, and "Meta-skills" at the end.
 
 ## Folder and files
 - [ ] Folder name is kebab-case, 1 to 64 characters, no leading, trailing, or double hyphens, and equals `name` in the frontmatter. [E003, E004]
@@ -45,10 +45,12 @@ Codes E040 to E049 and E053 to E056 are errors, except the warnings W043, W044, 
 - [ ] Atomic skills have four cases named, in order, Full run, Missing context, Near the escalation point, Wrong skill; any later case is named "From an expert review #<issue>". [E047]
 - [ ] Each case has three to six assertions and a one-sentence expected_output. [E048, W052]
 - [ ] `CHANGELOG.md` top entry is `## <version> - <date>` matching `metadata.version`. [E030]
+- [ ] Right after the frontmatter, `SKILL.md` carries the version line between its markers, with the version and the date of the top changelog entry (`Version 0.2.0, last updated 10 November 2026.`); `scripts/check_sync.py --fix` writes it. Applies to every skill, meta-skills and supporting skills included. [E057]
 
 ## Meta-skills
 A meta-skill's body takes any shape, so "Body" above does not apply to it, and neither do the four named cases, the reference files, or `tested_in`.
 - [ ] The body opens with a paragraph that says what the skill does.
 - [ ] `evals.json` has `skill_name` equal to the name and at least one case with id, prompt, expected_output. [E029]
 - [ ] `CHANGELOG.md` top entry matches `metadata.version`. [E030]
+- [ ] `SKILL.md` carries the version line right after the frontmatter. [E057]
 - [ ] Every skill or workflow named in SKILL.md exists in the library. [E056]

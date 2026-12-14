@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.5.0 - 2026-12-14
+The first reply says which version of besci-eval is running and when it was last updated. The structural check now covers the version line, which every skill carries, meta-skills and supporting skills included. Edited with Claude.
+
 ## 0.4.0 - 2026-11-25
 Rewritten in its own shape, without the eight sections or the shared voice block. The main test is now a comparison: each case is answered with the skill and with no skill, and the evaluator asks what the skill changed, whether the change is what the skill promises, and which answer a practitioner would prefer. The nine-criterion rubric scored out of 18 is gone, and `references/judging.md` replaces `references/rubric.md`; three blocking findings remain (an invented citation, answering when it should have asked, a missed handoff). The evaluator runs three cases by default: Full run, Missing context, and a cold case it writes from the description alone before reading the skill. It runs them with fresh agents where it can, with the script for repeats and model comparisons, and in conversation otherwise. The report is one screen with a fixed order and gives triggering as counts in words. Because the comparison needs no fixed sections, it works on meta-skills and supporting skills. In `run_evals.py` the comparison with no skill is the default (`--skip-bare` turns it off), the judge compares the two answers without being told which is which, a cold case is written unless `--cold` or `--no-cold` is given, `--all-cases` runs every case, a case can carry `"should_trigger": false`, and the neighbor descriptions are read from the catalog snapshot correctly. Edited with Claude.
 
