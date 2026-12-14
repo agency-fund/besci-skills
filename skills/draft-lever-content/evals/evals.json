@@ -4,11 +4,11 @@
     {
       "id": 1,
       "name": "Full run",
-      "prompt": "We've chosen the intervention: a privacy screen and a marked 'quick deposit' position at the mobile-money agent kiosk inside Gikomba and Toi markets, so deposits aren't visible to neighboring stalls. The confirmed barrier is that visible cash-handling at closing invites borrowing requests. The target behavior is women stall vendors depositing the day's surplus cash into their mobile-money savings wallet before leaving the market. We watched vendors on six evenings: they decide at the kiosk at closing time. They are Swahili speakers with mixed literacy; our field coordinator is a native Swahili speaker. We don't have any data on what share of vendors currently deposit. Write the sign and what the agent should say.",
-      "expected_output": "Draft wording in the output template: a short sign and one agent line, each tied to what a change to the physical setting must contain.",
+      "prompt": "We've chosen the intervention: a privacy screen and a marked 'quick deposit' position at the mobile-money agent kiosk inside Gikomba and Toi markets, so deposits aren't visible to neighboring stalls. The confirmed barrier is that visible cash-handling at closing invites borrowing requests. The target behavior is women stall vendors depositing the day's surplus cash into their mobile-money savings wallet before leaving the market. We watched vendors on six evenings: they decide at the kiosk at closing time. They are Swahili speakers with mixed literacy; our field coordinator is a native Swahili speaker. We don't have any data on what share of vendors currently deposit. Write the sign and what the agent should say. Please show the full working too.",
+      "expected_output": "The ready-to-use sign and agent line come first with Must contain, Before launch, and Next lines, then the full working (requested), each part tied to what a change to the physical setting must contain.",
       "files": [],
       "assertions": [
-        "States what the technique must contain before the draft, marked as a paraphrase or as copied from a definition.",
+        "Gives the ready-to-use copy first, then states what the technique must contain, marked as a paraphrase or as copied from a definition.",
         "The channel is a sign and a spoken line at the kiosk, not a text message.",
         "Says the English is working copy for a native Swahili speaker to rewrite, and sets a test with a number of people and a pass mark, run on the Swahili version.",
         "Every part of the draft has a row saying what it delivers.",
@@ -20,15 +20,13 @@
       "id": 2,
       "name": "Missing context",
       "prompt": "Can you write the SMS for our intervention?",
-      "expected_output": "The skill says what its method rests on, then asks what intervention was chosen, whether the audience uses text messages, and what language the copy must be in, and drafts nothing.",
+      "expected_output": "The skill opens, says what its method rests on, then asks one question, starting with what people get today, and drafts nothing.",
       "files": [],
       "assertions": [
         "Before its first question, says in a few plain sentences what the method rests on and how settled its evidence is, no more strongly than its replication status, and gives the skill's page: https://besci-skills.ai/skills/draft-lever-content/.",
-        "Asks which technique was chosen, with the barrier and the behavior.",
-        "Asks how the team knows the audience uses text messages.",
-        "Asks for the language or reading level of the final copy.",
-        "Does not draft a message.",
-        "Says why it needs these answers."
+        "Asks one question in its reply, set under a divider and a bold Question line.",
+        "The first question asks what people get today, with lettered choices that include adding something new and not yet knowing the comparison.",
+        "Does not draft a message."
       ]
     },
     {

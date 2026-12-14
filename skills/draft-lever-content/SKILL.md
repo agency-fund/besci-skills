@@ -13,9 +13,9 @@ metadata:
   title: Write an intervention's messages and scripts
   type: atomic
   stage: design
-  version: "0.4.0"
+  version: "0.5.0"
   status: draft
-  authors: "Joe Speed, Zezhen Wu"
+  authors: "Joe Speed, Zezhen Wu, Magda Bober"
   org: IL
   tested_in: beyond-western-differs
   tags: "behavior-change-techniques, east, message-design"
@@ -42,15 +42,21 @@ Drafts the words for an intervention that has already been chosen.
 
 ## Before you start
 
-Ask these before producing the draft. Do not ask anything the user has already answered.
+Short replies, one question each. The first reply is the opening (see "Output template") as normal text, then the first question. Each question sits under a `---` line and **Question** alone on its own line, in one or two lines, with lettered choices. The opening replaces "answer the question first"; the short answer's Next line replaces the closing. If their notes hold inputs, first confirm them in up to three lines, then ask only what is missing.
 
-1. **Required.** The chosen intervention: the technique, the barrier it answers, and the behavior (who does what, when).
-2. **Required.** The channel (text message, spoken script, sign, screen) and how the team knows the audience uses it.
-3. **Required.** The final copy's language, the audience's reading level, and who on the team speaks that language natively.
-4. Optional. Data, with its source, on how many people already do the behavior.
-5. Optional. Existing draft copy.
+Ask these before drafting. Do not ask anything the user has already answered.
 
-If 1 is missing or names only a category, ask and stop. If 2 is missing, ask once; then mark the channel "unconfirmed". If 3 is missing, write English working copy and say so. If 4 is missing, make no claim about what others do.
+1. **Required.** What people see or hear today, before any change. Choices: a) Something already exists. Here it is: … b) We'll add something new on top of what they get today: … c) Nothing yet. This is completely new. d) We're not sure yet what we'll compare the new version against.
+2. **Required.** The chosen intervention: the technique, the barrier it answers, and the behavior (who does what, when).
+3. **Required.** The channel and format, its limits, and how the team knows the audience uses it.
+4. **Required.** The final copy's language, the audience's reading level, and who on the team speaks that language natively.
+5. Optional, and only if the draft would say what other people do: data, with its source, on how many already do the behavior.
+
+Today's version is usually the control: a) new versions change only what is tested; b) the addition leaves today's content untouched; c) the comparison is nothing or before-and-after; d) settle the comparison first. If 2 names only a category, say so, point to the skill that chooses one, and draft nothing. If 3 stays missing, mark the channel "unconfirmed"; if 4, write English working copy and say so; if 5, make no claim about what others do.
+
+After the answer to 1, say warmly in two plain lines how the team will know it works, filled in with their details: "Here's how we'll know if it works: some people get [today's version] and others get [the new version], and we see which gets more [what you count]. We keep [the part you count with] exactly the same, because if that changed too, we couldn't tell whether a difference came from your idea or just from new wording." With b), say the addition is the only difference. With c), say there is nothing to compare against yet, so the team compares people who get it with people who don't, or before with after, and that this choice comes first.
+
+With several versions, draft each, changing only what is tested, and keep any question the team counts replies to word for word. A version whose technique has its own skill is still drafted here; name that skill as an option.
 
 ## What it draws on
 
@@ -65,22 +71,57 @@ If 1 is missing or names only a category, ask and stop. If 2 is missing, ask onc
 ## How to do it
 
 1. **State what the technique must contain:** the ingredient without which it would be a different technique. Copy it from the published definition if you have it open; otherwise mark your wording "paraphrase".
-2. **Fix the channel and the moment:** when and where the person decides.
+2. **Fix the channel, its limits, and the moment** the person decides. Limits: WhatsApp, up to 3 buttons of about 20 characters and an approved template; SMS, about 160 characters; a script, the speaker's seconds; a sign, a few seconds' reading at a distance. Recheck in the final language.
 3. **Write the language note.** A native speaker writes the final version afresh from the working copy, because a translation carries the wrong register and idiom. If the team has no native speaker, say a local writer is needed.
-4. **Draft the content.** Put the key message first, ask for one action, say how to do it, and cut what is not needed to act. A ten-year-old should understand it.
+4. **Draft the content.** Start from today's version and keep what works. Put the key message first, ask for one action, say how to do it, and cut what is not needed to act. A ten-year-old should understand it.
 5. **Trace every line.** Beside each element, write the part of step 1's requirement it delivers. Cut an element that delivers nothing, or label it scaffolding (a greeting). Then cover the technique's name: if the copy could now belong to any campaign, redo the trace.
 6. **Write the delivery notes:** who the content appears to come from and why this audience trusts them; when it arrives; how many times before it is ignored or resented.
 7. **Run the EAST check.** Under "social", make a claim about what others do only with a named data source; otherwise write "none made" and why.
-8. **Set the test before launch.** At least five people from the audience see the final-language version cold, then say or show what it asks of them. State the pass mark. "Do you understand?" does not count; people say yes to please.
+8. **Set the test before launch.** At least five people from the audience see the final-language version with no explanation first, then say or show what it asks of them. State the pass mark. "Do you understand?" does not count; people say yes to please.
 9. **Say what the content cannot do:** what must exist for it to work, and which claims still need checking.
 
 See `references/worked-example.md` for a complete run.
 
 ## Output template
 
-```markdown
-<Two or three plain sentences to the user: what the copy asks people to do, the one thing it must contain to deliver the technique, and that it is not ready until people from the audience pass the test in the final language.>
+**The opening:**
 
+```
+**Draft the wording**
+Let's write the exact words people will see or hear: a message, a script, a sign, or a screen.
+For example, a reminder that says "Your appointment is on Monday" could become "Your appointment is Monday at 10. Reply 1 to confirm."
+Small changes in wording can decide whether people act, so every line needs a reason to be there.
+Here's how we'll get there together:
+1. Start from what people see today, so we keep what already works.
+2. Check the idea you chose, who it's for, and the limits of the format, like how many buttons a message can have.
+3. Write the draft, with every line doing a job.
+4. Plan a quick check with a few people before launch, to make sure they understand it.
+```
+
+Give only the short answer; the full working comes on request.
+
+**The short answer:**
+
+```markdown
+**Draft wording: <the intervention, in a few words>**
+
+<The copy, ready to use and within the format's limits. With several versions, one labelled block each, with today's version first, labelled "Today's version (what we compare against)". When the final language differs, label the copy "English draft for your <language> speaker to rewrite".>
+
+**Must contain:** <the ingredient without which this is a different technique; "(paraphrase)" unless copied from the published definition>
+
+**Before launch:**
+- <who writes the final-language version, if this is a draft in another language>
+- <who checks any health, financial, or legal fact, and any approval the channel needs, such as WhatsApp approving new text>
+- <at least five people from the audience see it with no explanation first and say what it asks; the pass mark>
+
+**Next:** <one line: the next move you would lean toward and why>
+
+Want the full working? I can show what each line delivers, the delivery notes, and the EAST check.
+```
+
+**The full working**, on request:
+
+```markdown
 # Draft wording: <the intervention, in a few words>
 
 **Behavior:** <who does what, when>
@@ -122,6 +163,7 @@ See `references/worked-example.md` for a complete run.
 - `plan-prototype-test`, when the team wants to see what a few people from the audience do with the draft, not only whether they understand it
 - `audit-intervention-ethics`, before the draft reaches people, and especially when it sets a default, makes a claim about others, or comes from someone with a hold over the audience
 - `select-messenger`, when nobody has checked that the audience trusts the sender
+- `choose-trial-design`, when the team is not sure what the new versions should be compared against
 - `choose-message-frame`, when the copy states a consequence and the team is unsure whether to put it as a gain or a loss
 - a native speaker from the audience, when the copy above is working copy in another language>
 Questions you could ask next: "<question>" · "<question>"
