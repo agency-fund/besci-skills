@@ -4,7 +4,7 @@ A full run of the skill on a realistic case, showing the output it should produc
 
 ## The request
 
-"We're the revenue unit of a county government in Kenya. About 40,000 small businesses must renew their single business permit by 31 March; last year 30% renewed on time, from our own records. We want to test an SMS from the county revenue office two weeks before the deadline that states the late-renewal penalty and says enforcement visits follow. About 80% of permits have a working phone number on file. Our proposal quotes the Mexico tax SMS trial in BIT's TESTS guide, where on-time declarations rose from 24% to 33%. We also have Antinyan and Asatryan's meta-analysis of tax nudges, https://doi.org/10.1093/ej/ueae088. The revenue director says she would send the SMS to every permit holder for a gain of 1 percentage point or more; each SMS costs KSh 1. What effect should we plan the test on?"
+"We're the revenue unit of a county government in Kenya. About 40,000 small businesses must renew their single business permit by 31 March; last year 30% renewed on time, from our own records. We want to test an SMS from the county revenue office two weeks before the deadline that states the late-renewal penalty and says enforcement visits follow. About 80% of permits have a working phone number on file. Our proposal quotes the Mexico tax SMS trial in BIT's TESTS guide, where on-time declarations rose from 24% to 33%. We also have Antinyan and Asatryan's meta-analysis of tax nudges, https://doi.org/10.1093/ej/ueae088. The revenue director says she would send the SMS to every permit holder for a gain of 1 percentage point or more; each SMS costs KSh 1. What effect should we plan the test on? Please show the full working, it goes in our proposal."
 
 ## The output
 

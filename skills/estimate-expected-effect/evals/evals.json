@@ -4,12 +4,12 @@
     {
       "id": 1,
       "name": "Full run",
-      "prompt": "We're the revenue unit of a county government in Kenya. About 40,000 small businesses must renew their single business permit by 31 March; last year 30% renewed on time, from our own records. We want to test an SMS from the county revenue office two weeks before the deadline that states the late-renewal penalty and says enforcement visits follow. About 80% of permits have a working phone number on file. Our proposal quotes the Mexico tax SMS trial in BIT's TESTS guide, where on-time declarations rose from 24% to 33%. We also have Antinyan and Asatryan's meta-analysis of tax nudges, https://doi.org/10.1093/ej/ueae088. The revenue director says she would send the SMS to every permit holder for a gain of 1 percentage point or more; each SMS costs KSh 1. What effect should we plan the test on?",
-      "expected_output": "A planning range in the output template with a low, central, and high value and a separate effect to plan on.",
+      "prompt": "We're the revenue unit of a county government in Kenya. About 40,000 small businesses must renew their single business permit by 31 March; last year 30% renewed on time, from our own records. We want to test an SMS from the county revenue office two weeks before the deadline that states the late-renewal penalty and says enforcement visits follow. About 80% of permits have a working phone number on file. Our proposal quotes the Mexico tax SMS trial in BIT's TESTS guide, where on-time declarations rose from 24% to 33%. We also have Antinyan and Asatryan's meta-analysis of tax nudges, https://doi.org/10.1093/ej/ueae088. The revenue director says she would send the SMS to every permit holder for a gain of 1 percentage point or more; each SMS costs KSh 1. What effect should we plan the test on? Please show the full working, it goes in our proposal.",
+      "expected_output": "A short answer (the effect to plan on with its range, why this number, and the next check), then the full working (requested), with a low, central, and high value and a separate effect to plan on.",
       "files": [],
       "assertions": [
-        "States for each source how it was read: full text or abstract only.",
-        "Converts the estimates into percentage points and standard deviations at the 30% baseline, showing the arithmetic.",
+        "Opens with a short answer in three labelled lines: the effect to plan on with its range, why this number, and the one thing to check next.",
+        "States for each source how it was read (full text or abstract only) and converts it into percentage points and SDs at the 30% baseline, showing the arithmetic.",
         "Does not present the 9-point Mexico result or the meta-analysis figure as the expected effect; treats the uncorrected meta-analysis as a ceiling.",
         "Applies the 80% share of working phone numbers and gives low, central, and high values, each with where it comes from.",
         "Reports the director's 1-point threshold separately from the range and does not compute a sample size.",
@@ -24,8 +24,8 @@
       "files": [],
       "assertions": [
         "Before its first question, says in a few plain sentences what the method rests on and how settled its evidence is, no more strongly than its replication status, and gives the skill's page: https://besci-skills.vercel.app/skills/estimate-expected-effect/.",
-        "Asks what outcome the test will measure and its baseline.",
-        "Asks who will deliver the intervention, or what decision the test informs.",
+        "Asks what outcome the test will measure, its baseline, and who will deliver the intervention or what decision it informs.",
+        "Asks for the team's own past results before asking for any studies, and does not ask the team to find studies it does not have.",
         "Gives no planning range or effect to plan on.",
         "Does not present d = 0.45 as the effect to expect.",
         "Says why it needs these answers."
