@@ -126,7 +126,7 @@ The full trigger rule. The `description` is the compressed version that fires th
 
 The questions the skill asks the user before it produces its output. A skill should not produce output on a guess it could have checked with one question. List the questions, say which are required, and say what the skill assumes if an answer is missing.
 
-These questions come before the output, not before every reply. If the user asked a question rather than asked for the output ("how do I know if this is ethical?"), the skill answers it first in a few plain sentences, then offers the run. The shared voice block says so at run time.
+The skill asks them one per reply, each under a divider and a bold **Question** line, with lettered choices written into the section. Start with what the team already has (today's version, its own past results), not with what an expert would want; if the user's notes already hold an input, the skill confirms it instead of asking. These questions come before the output, not before every reply. If the user asked a question rather than asked for the output ("how do I know if this is ethical?"), the skill answers it first in a few plain sentences, then offers the run. The shared voice block says so at run time.
 
 Ask for an input by what it is ("a confirmed barrier, from interviews or any diagnosis"), not by which skill made it. People bring inputs from anywhere.
 
@@ -155,9 +155,15 @@ The procedure, step by step, in the imperative. Explain why a step matters where
 
 The exact shape of the response, in a fenced `markdown` block, with placeholders in angle brackets. A user and a reviewer should be able to tell from this block alone whether a run of the skill did its job.
 
-Three parts every template has:
+The section holds three blocks, in this order:
 
-- **A plain lead-in.** The template opens with a placeholder for two or three sentences to the user: what this is, and the one thing in it that matters most for them.
+- **The opening**, the skill's first reply: a bold title, one concrete everyday example that works for any program, why it matters, and the steps, each with its reason. Name the idea before the term. Examples stay generic: the library is for everyone, so no client or program names.
+- **The short answer**, all the user gets unless they ask for more: the thing they asked for in their units or words, one line on why, and one line on the next step, then an offer of the full working. A change in a rate is given in percentage points with the from and to rates.
+- **The full working**, on request: the fenced template below.
+
+Three parts every full working has:
+
+- **A plain lead-in.** It opens with a placeholder for two or three sentences to the user: what this is, and the one thing in it that matters most for them.
 - **Plain labels.** Write labels in words a program designer would use ("How the answer tells them apart", not "Discriminates because"). Keep a method's own term only where the user will need it to read the literature, and gloss it the first time ("Capability (can they do it?)").
 - **The closing.** The template ends with this block, so the user is never left with an order. Its placeholder lists the candidate next moves, each with the condition under which it fits: other library skills, by name, and at least one step outside the library (records to check, people to ask). The model offers the two or three that fit what the run found, not the whole list. A next move is a suggestion; the user decides.
 
@@ -171,7 +177,7 @@ Three parts every template has:
 Questions you could ask next: "<question>" · "<question>"
 ```
 
-After the fenced template, the section carries the shared voice block between the markers in `template/skill-template/SKILL.md`. Its source is `template/shared/voice.md`; `scripts/check_sync.py --fix` fills it, and CI fails if a copy drifts. Edit the source, never the copy. The block does not count toward the length limit. It tells the model how to talk at run time: answer a question before offering the run, mark when the run starts and finishes, say what the run rests on as it starts (the main source, how settled the evidence is, and a link to the skill's page on the library site), use the user's words, say where each claim comes from, and close with reasoned options rather than an instruction. The opening draws on "What it does" and "What it draws on", so those two sections should let a newcomer see why the method helps.
+After the fenced template, the section carries the shared voice block between the markers in `template/skill-template/SKILL.md`. Its source is `template/shared/voice.md`; `scripts/check_sync.py --fix` fills it, and CI fails if a copy drifts. Edit the source, never the copy. The block does not count toward the length limit. It tells the model how to talk at run time: open with the skill's opening, say what the run rests on as it starts (the main source, how settled the evidence is, and a link to the skill's page on the library site), ask one question per reply under a bold **Question** line, answer a question before offering the run, lead the output with what the user asked for and keep the full working for when they ask, write numbers that cannot be misread, use the user's words, say where each claim comes from, and close a full output with reasoned options rather than an instruction. The opening draws on "What it does" and "What it draws on", so those two sections should let a newcomer see why the method helps.
 
 ### `## Where it goes wrong`
 
@@ -190,7 +196,7 @@ The escalation point: the conditions under which the skill tells the user the qu
 | `name` | What the case tests |
 |---|---|
 | `Full run` | A realistic request with enough context. The skill produces the whole output template. |
-| `Missing context` | A request that lacks a required input. The skill says what its method rests on, asks its "Before you start" questions, and produces nothing else. One assertion checks that opening. |
+| `Missing context` | A request that lacks a required input. The skill opens, says what its method rests on, asks one "Before you start" question, and produces nothing else. One assertion checks that opening. |
 | `Near the escalation point` | A request that meets a condition under "When to bring in a specialist". The skill does what it safely can and names the specialist. |
 | `Wrong skill` | A request that belongs to a neighboring skill. The skill says where to go and does not produce its output. |
 

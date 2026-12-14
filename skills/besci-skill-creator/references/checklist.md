@@ -31,7 +31,9 @@ Use when the validator script cannot run. Each line mirrors a rule in `scripts/b
 - [ ] "Before you start" asks for each input by what it is, not by the skill that made it. [W051]
 - [ ] Every skill or workflow named anywhere in SKILL.md exists in the library. [E056]
 - [ ] "Output template" contains a fenced code block. [W028]
-- [ ] The template opens with a plain lead-in, uses labels a program designer would use, and ends with a "Where you could go from here" closing: two or three next moves with reasons, and questions the user could ask next. [E054]
+- [ ] "Output template" holds the opening (bold title, a generic everyday example, why it matters, steps with reasons), the short answer (what was asked for, why, next step, offer of the full working), and the full working.
+- [ ] "Before you start" writes out the lettered choices for its questions and starts with what the team already has.
+- [ ] The full working opens with a plain lead-in, uses labels a program designer would use, and ends with a "Where you could go from here" closing: two or three next moves with reasons, and questions the user could ask next. [E054]
 - [ ] No "Next action", "Check first", or "Next steps" line in the template. [E055]
 - [ ] After the template, the "Output template" section carries the shared voice block between the markers, identical to `template/shared/voice.md`. [E053; check_sync]
 - [ ] The closing's placeholder lists candidate next moves, each with the condition under which it fits, including one step outside the library.

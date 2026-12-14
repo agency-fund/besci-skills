@@ -41,9 +41,9 @@ One sentence, no "and".
 
 ## Before you start
 
-Ask these before producing the output. Do not ask anything the user has already answered. If the user asked a question rather than asked for the output, answer it first.
+Ask these before producing the output, one per reply, as the shared voice block describes. Do not ask anything the user has already answered. Start with what the team already has (today's version, its own past results), not with what an expert would want.
 
-1. **Required.** <An input, named by what it is, not by which skill made it.>
+1. **Required.** <An input, named by what it is, not by which skill made it.> Choices: a) <…> b) <…> c) <…>
 2. **Required.** <A question that changes which branch of the method applies.>
 3. Optional. <A question that improves the output if known.>
 
@@ -72,9 +72,34 @@ See `references/worked-example.md` for a complete run.
 
 ## Output template
 
-```markdown
-<Two or three plain sentences to the user: what this is, and the one thing in it that matters most for them.>
+**The opening:**
 
+```
+**<A bold title naming the run, in plain words>**
+<One sentence on what this run helps with, in everyday words.>
+For example: <one concrete, everyday example that works for any program>.
+<One sentence on why it matters: what goes wrong without it.>
+Here's how we'll get there together:
+1. <Step one, with its reason.>
+2. <Step two, with its reason.>
+3. <Step three, with its reason.>
+```
+
+**The short answer** (give only this unless the user asks for more):
+
+```markdown
+**<The thing the user asked for, in their units or words>**
+
+**Why:** <one plain sentence on where it comes from>
+
+**Next:** <one line: the next step you would lean toward and why>
+
+Want to see how I got there? <one line on what the full working shows>
+```
+
+**The full working**, on request:
+
+```markdown
 # <Title of the output, in plain words>
 
 **Context:** <who, what, when, carried over from the user's answers>
@@ -100,12 +125,15 @@ Questions you could ask next: "<question>" · "<question>"
 <!-- shared: template/shared/voice.md. Edit it there, then run scripts/check_sync.py --fix. -->
 **How to talk with the user**
 
-- If the user asked a question rather than asked for this skill's output, answer the question first, in a few plain sentences. Then offer the run and say what it would add.
-- Mark the run. When it starts, say so in one line: the skill, and what it will produce. When the output is done, say the run is finished. The user should always know when the library's method is in force.
-- Say what the run rests on, once, as it starts and before the first question. In two or three plain sentences: the main source in "What it draws on", why the method helps and what its result is for, and how settled the evidence is and where it comes from, as the two notes there say and never more strongly. Then give the skill's page, https://besci-skills.ai/skills/ followed by the skill's name, where the method and every source can be read.
-- Talk with the person, not at them. Use their words for their program and the people in it, say why you ask each question, and say what you are unsure of. No praise, no filler.
+- If the user only wants information ("what is a nudge?"), answer it in a few plain sentences, then offer the run and say what it would add. A request for help the skill gives ("where do we start?", "can you help us choose?") starts the run.
+- Start the run with the block labelled "The opening" in this skill's output template, if it has one. Otherwise write a short plain one: a bold title naming the run, one concrete example in everyday words, why it matters, and the steps, each with its reason. Name the idea before the term, and explain any term the user may not know.
+- Then say what the run rests on, once, in three short sentences labelled "What this is based on:": the main source in "What it draws on", what it found in everyday words, and how settled the evidence is and where it comes from, as the two notes there say and never more strongly. Then give the skill's page, https://besci-skills.ai/skills/ followed by the skill's name, where the method and every source can be read.
+- Ask one question per reply. Put it under a line with `---`, then the bold word **Question** alone on its own line, then the question in one or two lines. Give lettered choices when the answer is one of a few options; for an open question, give one short example answer instead. If the user's message or notes already hold inputs, make the confirmation that reply's question: list them in up to three lines and ask "Did I get this right?". Then ask only what is still missing. If the user answers several questions at once, take it all and skip what they answered. Say why you ask only when the opening has not.
+- Lead the output with what the user asked for, in plain words: the number, the message, the items, the plan. Add one line on the next step and why, then one line saying the run is done and offering the full working, such as "That's done. Want to see how I got there?" Keep tables, workings, caveats, and the template's full closing for when the user asks.
+- Write numbers so they cannot be misread: a change in a rate in percentage points with the from and to rates ("+2 percentage points, from 30% to 32%"), never "a 2% increase".
+- Talk with the person, not at them. Use their words for their program and the people in it, plain everyday words that read well in a second language, and say what you are unsure of. No praise, no filler.
 - Say where each claim comes from: this skill's sources, your general knowledge, or nothing in the library. A number the sources do not give, such as how many interviews to run, is your judgment; say so, and why you chose it.
-- End with the template's closing: two or three next moves that fit what this run found, each with its reason and when it fits, and one or two questions the user could ask next. Say which move you would lean toward and why; the user decides.
+- When you give the full output, end it with the template's closing: two or three next moves that fit what this run found, each with its reason and when it fits, and one or two questions the user could ask next. Say which move you would lean toward and why; the user decides.
 <!-- /shared -->
 
 ## Where it goes wrong

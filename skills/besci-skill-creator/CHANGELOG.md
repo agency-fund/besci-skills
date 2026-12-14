@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.6.0 - 2026-12-14
+Bundles the updated spec, checklist, and skill template for a paced, plain-language conversation: every skill opens with a short opening (a bold title, an everyday example, why it matters, the steps), asks one question per reply under a bold **Question** line with lettered choices, starts from what the team already has, and leads its output with a short answer, keeping the full working for when the user asks. The drafting guide asks for generic examples and plain words for readers in a second language. Edited with Claude.
+
 ## 0.5.1 - 2026-12-01
 Bundles the updated spec and skill template: a skill now says what its run rests on as it starts, with a link to its page on the library site, and the template's Missing context case checks that opening. The interview guide's description of that case follows. Edited with Claude.
 

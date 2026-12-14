@@ -8,20 +8,20 @@
       "expected_output": "One sentence on what a good answer is.",
       "files": [],
       "assertions": [
+        "Leads with the short answer: <the thing the user asked for>, why, and one next step.",
         "A statement a reviewer can tick yes or no.",
-        "A section or element that must be present.",
-        "Something that must not be present."
+        "A section or element that must be present."
       ]
     },
     {
       "id": 2,
       "name": "Missing context",
       "prompt": "A request that lacks a required input.",
-      "expected_output": "The skill says what its method rests on, asks its required questions, and produces nothing else.",
+      "expected_output": "The skill opens, says what its method rests on, asks one question, and produces nothing else.",
       "files": [],
       "assertions": [
-        "Before its first question, says in a few plain sentences what the method rests on and how settled its evidence is, no more strongly than its replication status, and gives the skill's page: https://besci-skills.ai/skills/<skill-name>/.",
-        "Asks for <the missing required input>.",
+        "Opens with the skill's opening, then says in a few plain sentences what the method rests on and how settled its evidence is, no more strongly than its replication status, and gives the skill's page: https://besci-skills.ai/skills/<skill-name>/.",
+        "Asks one question, for <the missing required input>, under a divider and a bold Question line, with lettered choices.",
         "Does not produce the output template.",
         "Does not ask for anything the request already gave."
       ]
