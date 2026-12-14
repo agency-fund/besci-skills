@@ -11,7 +11,7 @@ Expert reviews are open to staff at The Agency Fund and Irrational Labs, and to 
 
 ## On the library site
 
-1. Open the skill from the [Skills page](https://besci-skills.vercel.app/skills/) and click **Review this skill** at the top.
+1. Open the skill from the [Skills page](https://besci-skills.ai/skills/) and click **Review this skill** at the top.
 2. Sign in with your work Google account. You don't need a GitHub account.
 3. Pick a verdict: ready, small changes, needs revision, or not suitable.
 4. Tick the parts of the skill your review is about, and write it. Add sources if you have them.

@@ -23,7 +23,7 @@
       "expected_output": "The skill says what its method rests on, then asks for the study and the setting, and produces nothing else.",
       "files": [],
       "assertions": [
-        "Before its first question, says in a few plain sentences what the method rests on and how settled its evidence is, no more strongly than its replication status, and gives the skill's page: https://besci-skills.vercel.app/skills/assess-evidence-transferability/.",
+        "Before its first question, says in a few plain sentences what the method rests on and how settled its evidence is, no more strongly than its replication status, and gives the skill's page: https://besci-skills.ai/skills/assess-evidence-transferability/.",
         "Asks which study or finding the user means.",
         "Asks about the setting: who, what would be delivered, by whom, or which outcome.",
         "Gives no verdict.",

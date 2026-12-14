@@ -7,7 +7,7 @@ sidebar:
 
 Anyone with a Google account can rate a skill.
 
-1. Open the skill from the [Skills page](https://besci-skills.vercel.app/skills/).
+1. Open the skill from the [Skills page](https://besci-skills.ai/skills/).
 2. Click **Rate this skill** at the top and sign in with Google.
 3. Give it one to five stars, and add a comment if you like.
 

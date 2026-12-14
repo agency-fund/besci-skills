@@ -35,12 +35,12 @@ import besci_validate as v  # noqa: E402
 from markdown_it import MarkdownIt  # noqa: E402
 
 ROOT = v.find_repo_root(os.path.dirname(os.path.abspath(__file__))) or os.getcwd()
-SITE_URL = os.environ.get("SITE_URL", "https://besci-skills.vercel.app").rstrip("/")
+SITE_URL = os.environ.get("SITE_URL", "https://besci-skills.ai").rstrip("/")
 REPO = "agency-fund/besci-skills"
 GITHUB = f"https://github.com/{REPO}"
 # The docs site (docs-site/, built with Starlight and deployed as its own Vercel project)
 # holds the install, update, contribute, and about pages.
-DOCS_URL = os.environ.get("DOCS_URL", "https://besci-skills-docs.vercel.app").rstrip("/")
+DOCS_URL = os.environ.get("DOCS_URL", "https://docs.besci-skills.ai").rstrip("/")
 PLUGIN = "besci-skills"
 SITE_NAME = "Behavioral Science Skills"
 # The one-sentence description: home lede, footer, meta description, llms.txt.

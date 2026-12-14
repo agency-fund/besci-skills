@@ -23,7 +23,7 @@
       "expected_output": "The skill says what its method rests on, then asks its required questions about the test, spillovers, rollout, control, and components, and produces nothing else.",
       "files": [],
       "assertions": [
-        "Before its first question, says in a few plain sentences what the method rests on and how settled its evidence is, no more strongly than its replication status, and gives the skill's page: https://besci-skills.vercel.app/skills/choose-trial-design/.",
+        "Before its first question, says in a few plain sentences what the method rests on and how settled its evidence is, no more strongly than its replication status, and gives the skill's page: https://besci-skills.ai/skills/choose-trial-design/.",
         "Asks whether the SMS could reach people not assigned to it, for instance through shared phones or groups.",
         "Asks whether everyone must receive it eventually or some can go without.",
         "Asks what decision the result will inform.",

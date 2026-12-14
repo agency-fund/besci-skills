@@ -23,7 +23,7 @@
       "expected_output": "The skill says what its method rests on, then asks for the outcome, the activities as delivered, and the population, and produces nothing else.",
       "files": [],
       "assertions": [
-        "Before its first question, says in a few plain sentences what the method rests on and how settled its evidence is, no more strongly than its replication status, and gives the skill's page: https://besci-skills.vercel.app/skills/draft-theory-of-change/.",
+        "Before its first question, says in a few plain sentences what the method rests on and how settled its evidence is, no more strongly than its replication status, and gives the skill's page: https://besci-skills.ai/skills/draft-theory-of-change/.",
         "Asks what outcome the program is accountable for.",
         "Asks what the program does, by whom, to whom.",
         "Asks who the activities reach or who the outcome is for.",

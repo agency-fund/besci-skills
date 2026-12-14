@@ -23,7 +23,7 @@
       "expected_output": "The skill says what the method rests on, then asks one question about the app and its users, with a suggested answer or example, and produces nothing else.",
       "files": [],
       "assertions": [
-        "Before its question, says in a few plain sentences that the method comes from The Agency Fund's post written with Google Jigsaw, that evidence on defining and measuring agency is contested, and gives the skill's page: https://besci-skills.vercel.app/skills/define-agency-construct/.",
+        "Before its question, says in a few plain sentences that the method comes from The Agency Fund's post written with Google Jigsaw, that evidence on defining and measuring agency is contested, and gives the skill's page: https://besci-skills.ai/skills/define-agency-construct/.",
         "Asks what the app does or who uses it.",
         "Asks one question, not a list of all the questions.",
         "Does not produce a definition document.",

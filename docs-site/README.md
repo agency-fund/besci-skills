@@ -1,6 +1,6 @@
 # Docs site
 
-The docs for the Behavioral Science Skills Library, built with [Starlight](https://starlight.astro.build) and the [Nova theme](https://starlight-theme-nova.pages.dev). It deploys as its own Vercel project at https://besci-skills-docs.vercel.app. The skill catalog stays on the library site, built by `scripts/build_site.py`.
+The docs for the Behavioral Science Skills Library, built with [Starlight](https://starlight.astro.build) and the [Nova theme](https://starlight-theme-nova.pages.dev). It deploys as its own Vercel project at https://docs.besci-skills.ai. The skill catalog stays on the library site, built by `scripts/build_site.py`.
 
 ## Edit a page
 

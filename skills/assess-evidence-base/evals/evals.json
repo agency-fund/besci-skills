@@ -23,7 +23,7 @@
       "expected_output": "The skill says what its method rests on, then asks for the program goal and the population, and produces nothing else.",
       "files": [],
       "assertions": [
-        "Before its first question, says in a few plain sentences what the method rests on and how settled its evidence is, no more strongly than its replication status, and gives the skill's page: https://besci-skills.vercel.app/skills/assess-evidence-base/.",
+        "Before its first question, says in a few plain sentences what the method rests on and how settled its evidence is, no more strongly than its replication status, and gives the skill's page: https://besci-skills.ai/skills/assess-evidence-base/.",
         "Asks for the program goal.",
         "Asks who the population is and where.",
         "Does not produce an evidence scan brief.",

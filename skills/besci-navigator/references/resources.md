@@ -41,7 +41,7 @@ Anything not on this page has to be opened before it is named. A title recalled 
 
 ## The library itself
 
-- The catalog, the map of how skills chain, and the workflows: https://besci-skills.vercel.app/
-- "Propose a skill", for a step the library does not cover: https://besci-skills.vercel.app/propose/
+- The catalog, the map of how skills chain, and the workflows: https://besci-skills.ai/
+- "Propose a skill", for a step the library does not cover: https://besci-skills.ai/propose/
 
 This list is thin on analyzing results. Only the J-PAL resources and the Medical Research Council guidance say much about it, so for a statistical question say that the library's sources do not go far and suggest a statistician.

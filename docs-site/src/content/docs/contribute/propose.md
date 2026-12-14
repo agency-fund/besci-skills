@@ -16,10 +16,10 @@ A skill covers one method, small enough to describe in one sentence without the 
 | Decompose a defined behavior into COM-B barrier hypotheses | Design a behavior change program |
 | Draft a saying-is-believing exercise for a target population | Apply behavioral science to a chatbot |
 
-Also search the [Skills page](https://besci-skills.vercel.app/skills/) to make sure it isn't there already.
+Also search the [Skills page](https://besci-skills.ai/skills/) to make sure it isn't there already.
 
 ## Send it
 
-Fill in the [propose form](https://besci-skills.vercel.app/propose/) on the library site. It asks for a title, what the skill does, its project stage, why it's one method, and the evidence it draws on. Submitting opens a pre-filled GitHub issue, so you'll need a GitHub account.
+Fill in the [propose form](https://besci-skills.ai/propose/) on the library site. It asks for a title, what the skill does, its project stage, why it's one method, and the evidence it draws on. Submitting opens a pre-filled GitHub issue, so you'll need a GitHub account.
 
 A maintainer replies on the issue to say whether the idea fits. If it does and you want to write it, go on to [Write a skill](/contribute/write-a-skill/).

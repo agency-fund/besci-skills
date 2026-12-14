@@ -51,17 +51,17 @@
   "redirects": [
     {
       "source": "/install/:path*",
-      "destination": "https://besci-skills-docs.vercel.app/getting-started/#install-the-skills",
+      "destination": "https://docs.besci-skills.ai/getting-started/#install-the-skills",
       "permanent": false
     },
     {
       "source": "/contribute/:path*",
-      "destination": "https://besci-skills-docs.vercel.app/contribute/",
+      "destination": "https://docs.besci-skills.ai/contribute/",
       "permanent": false
     },
     {
       "source": "/about/:path*",
-      "destination": "https://besci-skills-docs.vercel.app/about/",
+      "destination": "https://docs.besci-skills.ai/about/",
       "permanent": false
     }
   ]

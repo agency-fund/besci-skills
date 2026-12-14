@@ -23,7 +23,7 @@
       "expected_output": "The skill says what its method rests on, then asks for the intervention as tested and the changes made, and produces nothing else.",
       "files": [],
       "assertions": [
-        "Before its first question, says in a few plain sentences what the method rests on and how settled its evidence is, no more strongly than its replication status, and gives the skill's page: https://besci-skills.vercel.app/skills/specify-intervention-adaptations/.",
+        "Before its first question, says in a few plain sentences what the method rests on and how settled its evidence is, no more strongly than its replication status, and gives the skill's page: https://besci-skills.ai/skills/specify-intervention-adaptations/.",
         "Asks for a written description, protocol, or manual of the intervention as tested.",
         "Asks what was changed, by whom, when, and why.",
         "Does not say whether the changes are acceptable.",

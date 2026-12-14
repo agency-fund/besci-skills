@@ -9,7 +9,7 @@ Every skill has a version number, and each version is fixed. So a project can re
 
 ## A skill
 
-Name the skill, its version, its authors, and the library. Each skill's page on the [library site](https://besci-skills.vercel.app/skills/) has a ready-made **Cite this skill** block you can copy.
+Name the skill, its version, its authors, and the library. Each skill's page on the [library site](https://besci-skills.ai/skills/) has a ready-made **Cite this skill** block you can copy.
 
 In APA style:
 
@@ -33,7 +33,7 @@ Use the **Cite this repository** button on the [GitHub repository](https://githu
 
 ## Recording what the AI did
 
-We encourage you to follow Busara's [SIFA framework](https://busara.global/our-works/the-sifa-tool-for-a-statement-of-intellectual-fellowship-and-accountability/) (Statement of Intellectual Fellowship and Accountability), which records how people and AI tools each contributed to a piece of work. The [`draft-sifa-declaration`](https://besci-skills.vercel.app/skills/draft-sifa-declaration/) skill writes one for you. A minimal statement looks like this:
+We encourage you to follow Busara's [SIFA framework](https://busara.global/our-works/the-sifa-tool-for-a-statement-of-intellectual-fellowship-and-accountability/) (Statement of Intellectual Fellowship and Accountability), which records how people and AI tools each contributed to a piece of work. The [`draft-sifa-declaration`](https://besci-skills.ai/skills/draft-sifa-declaration/) skill writes one for you. A minimal statement looks like this:
 
 > *AI contribution.* The following skills from the Behavioral Science Skills Library were used: [list with versions]. The AI produced [drafts / analyses / code]. Human authors [reviewed, revised, decided X]. Responsibility for the final work rests with the human authors.
 

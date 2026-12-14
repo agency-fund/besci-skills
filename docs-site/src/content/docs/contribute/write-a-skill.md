@@ -9,7 +9,7 @@ A skill only helps if it works for someone months later who never talked to you.
 
 ## 1. Claim it
 
-Check the [Skills page](https://besci-skills.vercel.app/skills/) so you don't duplicate a skill, then [propose it](/contribute/propose/). A maintainer confirms it's one method before you start writing.
+Check the [Skills page](https://besci-skills.ai/skills/) so you don't duplicate a skill, then [propose it](/contribute/propose/). A maintainer confirms it's one method before you start writing.
 
 ## 2. Draft it
 
@@ -66,7 +66,7 @@ Send the `.skill` file to a [maintainer](https://github.com/agency-fund/besci-sk
 
 ### Upload it without git
 
-Use the [upload form](https://besci-skills.vercel.app/upload/) on the library site with a contributor key from a maintainer. Or open the [`inbox/` folder](https://github.com/agency-fund/besci-skills/tree/main/inbox) on GitHub, choose **Add file → Upload files**, drop the `.skill` file, and pick **Create a new branch for this commit and start a pull request**. Either way, a bot unpacks it into `skills/<name>/`, runs the validator, and posts the report on the pull request.
+Use the [upload form](https://besci-skills.ai/upload/) on the library site with a contributor key from a maintainer. Or open the [`inbox/` folder](https://github.com/agency-fund/besci-skills/tree/main/inbox) on GitHub, choose **Add file → Upload files**, drop the `.skill` file, and pick **Create a new branch for this commit and start a pull request**. Either way, a bot unpacks it into `skills/<name>/`, runs the validator, and posts the report on the pull request.
 
 ### Open a pull request yourself
 

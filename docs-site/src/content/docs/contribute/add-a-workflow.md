@@ -11,7 +11,7 @@ Workflows aren't skills. Each one is a single Markdown file in [`workflows/`](ht
 
 ## Draft one
 
-The quickest way is on the library site. Choose skills with their **Add** buttons, put them in order in the [workflow builder](https://besci-skills.vercel.app/workflows/build/), and use it to start a proposal.
+The quickest way is on the library site. Choose skills with their **Add** buttons, put them in order in the [workflow builder](https://besci-skills.ai/workflows/build/), and use it to start a proposal.
 
 The navigator can also do it: after it recommends a set of skills, ask it to save them as a workflow file. Or write one by hand by copying [`workflows/WORKFLOW-TEMPLATE.md`](https://github.com/agency-fund/besci-skills/blob/main/workflows/WORKFLOW-TEMPLATE.md) to `workflows/<name>.md`.
 

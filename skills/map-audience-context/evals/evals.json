@@ -23,7 +23,7 @@
       "expected_output": "The skill says what its method rests on, then asks for the program goal, what is known about the population and setting, and where that knowledge comes from, and produces nothing else.",
       "files": [],
       "assertions": [
-        "Before its first question, says in a few plain sentences what the method rests on and how settled its evidence is, no more strongly than its replication status, and gives the skill's page: https://besci-skills.vercel.app/skills/map-audience-context/.",
+        "Before its first question, says in a few plain sentences what the method rests on and how settled its evidence is, no more strongly than its replication status, and gives the skill's page: https://besci-skills.ai/skills/map-audience-context/.",
         "Asks for the program goal.",
         "Asks what is known about the farmers and their setting.",
         "Asks where that knowledge comes from: visits, informants, or reports.",

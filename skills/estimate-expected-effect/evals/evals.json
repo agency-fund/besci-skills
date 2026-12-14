@@ -23,7 +23,7 @@
       "expected_output": "The skill says what its method rests on, then asks for the outcome, its baseline, and who will deliver the intervention, and produces no range.",
       "files": [],
       "assertions": [
-        "Before its first question, says in a few plain sentences what the method rests on and how settled its evidence is, no more strongly than its replication status, and gives the skill's page: https://besci-skills.vercel.app/skills/estimate-expected-effect/.",
+        "Before its first question, says in a few plain sentences what the method rests on and how settled its evidence is, no more strongly than its replication status, and gives the skill's page: https://besci-skills.ai/skills/estimate-expected-effect/.",
         "Asks what outcome the test will measure, its baseline, and who will deliver the intervention or what decision it informs.",
         "Asks for the team's own past results before asking for any studies, and does not ask the team to find studies it does not have.",
         "Gives no planning range or effect to plan on.",

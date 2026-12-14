@@ -21,7 +21,7 @@ A skill starts by telling you what it rests on: the published sources behind its
 
 What you get back follows the skill's output template, so you know what to expect and can compare one run with another. At the end, the skill tells you which situations need a specialist, what kind, and what to hand them.
 
-Skills that do calculations, such as [estimate-sample-size](https://besci-skills.vercel.app/skills/estimate-sample-size/), run a small script for the numbers instead of having the AI work them out.
+Skills that do calculations, such as [estimate-sample-size](https://besci-skills.ai/skills/estimate-sample-size/), run a small script for the numbers instead of having the AI work them out.
 
 ## Finding a skill
 
@@ -29,19 +29,19 @@ Skills are grouped by the stage of a project where you'd use them. Each stage li
 
 | Stage | Use it to |
 |---|---|
-| [Define](https://besci-skills.vercel.app/skills/?stage=define) | Turn a goal, population, or outcome into something specific enough to work on. |
-| [Diagnose](https://besci-skills.vercel.app/skills/?stage=diagnose) | Explain why people behave the way they do now: barriers, drivers, context. |
-| [Design](https://besci-skills.vercel.app/skills/?stage=design) | Write intervention content, messages, incentives, or strategy. |
-| [Measure](https://besci-skills.vercel.app/skills/?stage=measure) | Choose, adapt, or build survey questions and other measures. |
-| [Test](https://besci-skills.vercel.app/skills/?stage=test) | Plan a pilot, experiment, or evaluation. |
-| [Analyze](https://besci-skills.vercel.app/skills/?stage=analyze) | Analyze the data from a test and interpret the result. |
-| [Implement](https://besci-skills.vercel.app/skills/?stage=implement) | Roll out, adapt, or scale what worked, and report what you did. |
+| [Define](https://besci-skills.ai/skills/?stage=define) | Turn a goal, population, or outcome into something specific enough to work on. |
+| [Diagnose](https://besci-skills.ai/skills/?stage=diagnose) | Explain why people behave the way they do now: barriers, drivers, context. |
+| [Design](https://besci-skills.ai/skills/?stage=design) | Write intervention content, messages, incentives, or strategy. |
+| [Measure](https://besci-skills.ai/skills/?stage=measure) | Choose, adapt, or build survey questions and other measures. |
+| [Test](https://besci-skills.ai/skills/?stage=test) | Plan a pilot, experiment, or evaluation. |
+| [Analyze](https://besci-skills.ai/skills/?stage=analyze) | Analyze the data from a test and interpret the result. |
+| [Implement](https://besci-skills.ai/skills/?stage=implement) | Roll out, adapt, or scale what worked, and report what you did. |
 
-Many skills produce something another skill takes in. A barrier diagnosis, for example, is what lever selection starts from. The [skill map](https://besci-skills.vercel.app/map/) draws these links for every skill, and [workflows](/use/workflows/) put them in order for common jobs.
+Many skills produce something another skill takes in. A barrier diagnosis, for example, is what lever selection starts from. The [skill map](https://besci-skills.ai/map/) draws these links for every skill, and [workflows](/use/workflows/) put them in order for common jobs.
 
 ## Reading a skill's page
 
-Every skill has a page on the [library site](https://besci-skills.vercel.app/skills/), and you can read it without installing anything. The tabs are:
+Every skill has a page on the [library site](https://besci-skills.ai/skills/), and you can read it without installing anything. The tabs are:
 
 | Tab | What's in it |
 |---|---|

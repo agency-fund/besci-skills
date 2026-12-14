@@ -23,7 +23,7 @@
       "expected_output": "The skill says what its method rests on, then asks for the target behavior and the data that exist, and produces nothing else.",
       "files": [],
       "assertions": [
-        "Before its first question, says in a few plain sentences what the method rests on and how settled its evidence is, no more strongly than its replication status, and gives the skill's page: https://besci-skills.vercel.app/skills/plan-evaluation-design/.",
+        "Before its first question, says in a few plain sentences what the method rests on and how settled its evidence is, no more strongly than its replication status, and gives the skill's page: https://besci-skills.ai/skills/plan-evaluation-design/.",
         "Asks for the target behavior as who does what, when.",
         "Asks what data exist or could exist and who controls them.",
         "Does not name a primary outcome.",

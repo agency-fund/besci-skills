@@ -23,7 +23,7 @@
       "expected_output": "The skill says in a sentence or two what decides whether a nudge is ethical and what its method rests on, then asks what the draft is and how it works, who delivers it to whom, and what the audience is told, and produces no review.",
       "files": [],
       "assertions": [
-        "Before its first question, says in a few plain sentences what the method rests on and how settled its evidence is, no more strongly than its replication status, and gives the skill's page: https://besci-skills.vercel.app/skills/audit-intervention-ethics/.",
+        "Before its first question, says in a few plain sentences what the method rests on and how settled its evidence is, no more strongly than its replication status, and gives the skill's page: https://besci-skills.ai/skills/audit-intervention-ethics/.",
         "Asks what is delivered and how it is meant to work.",
         "Asks who delivers it and what hold they have over the audience.",
         "Asks what the audience will and will not be told.",

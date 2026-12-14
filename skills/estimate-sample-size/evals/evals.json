@@ -23,7 +23,7 @@
       "expected_output": "The skill says what its method rests on, then asks for the change to plan on, the outcome's baseline, and the unit of randomization, and computes nothing.",
       "files": [],
       "assertions": [
-        "Before its first question, says in a few plain sentences what the method rests on and how settled its evidence is, no more strongly than its replication status, and gives the skill's page: https://besci-skills.vercel.app/skills/estimate-sample-size/.",
+        "Before its first question, says in a few plain sentences what the method rests on and how settled its evidence is, no more strongly than its replication status, and gives the skill's page: https://besci-skills.ai/skills/estimate-sample-size/.",
         "Asks for the change to plan on, with its unit, and offers to help set it if the team has no number.",
         "Asks for the outcome's baseline rate, or its mean and standard deviation.",
         "Asks whether people or groups will be randomized, or how many versions will be compared.",

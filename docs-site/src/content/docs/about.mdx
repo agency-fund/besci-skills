@@ -47,7 +47,7 @@ A skill is a folder of instructions, scripts, and resources that an AI assistant
 
 Our bar for a useful skill is higher than a good prompt. It covers one method, narrow enough to state in a sentence without "and". It asks about your situation before it produces anything. It names the framework or evidence it is built on, and how far that evidence has been tested outside ["Western, Educated, Industrialized, Rich, and Democratic (WEIRD)"](https://pubmed.ncbi.nlm.nih.gov/20550733/) samples. It says when not to use it, how it tends to go wrong, and when to bring in a specialist. Its output follows a fixed template, so you know what you'll get. And it carries a version number and a changelog, so a project can cite exactly what it used.
 
-Take the saying-is-believing technique, where students write advice to future students and come to believe the message themselves. How to run it well is published, but spread across several papers. [`draft-belonging-story`](https://besci-skills.vercel.app/skills/draft-belonging-story/) puts that procedure in one place, so the assistant helps you adapt it to your students instead of improvising from its own memory of the internet. A manual or a checklist does the same job. The difference is that a skill runs, inside the assistant you already use, on your own context.
+Take the saying-is-believing technique, where students write advice to future students and come to believe the message themselves. How to run it well is published, but spread across several papers. [`draft-belonging-story`](https://besci-skills.ai/skills/draft-belonging-story/) puts that procedure in one place, so the assistant helps you adapt it to your students instead of improvising from its own memory of the internet. A manual or a checklist does the same job. The difference is that a skill runs, inside the assistant you already use, on your own context.
 
 ```text
 skills/decompose-comb-barriers/
@@ -76,9 +76,9 @@ One thing a behavioral scientist does, narrow enough to say in one sentence with
 If you don't know which skill you need, start with the navigator. If you want to examine how good a particular skill is, use the evaluator. If you want to create a new skill, use the skill creator.
 
 <CardGrid>
-  <LinkCard title="Behavioral science navigator" href="https://besci-skills.vercel.app/skills/besci-navigator/" description="Grills a person about a behavior-change problem and recommends the library skills that fit." />
-  <LinkCard title="Behavioral science skill evaluator" href="https://besci-skills.vercel.app/skills/besci-eval/" description="Diagnoses one library skill: whether its structure is sound, whether it fires on the right requests, and whether it makes the AI do the job better than the AI does alone." />
-  <LinkCard title="Behavioral science skill creator" href="https://besci-skills.vercel.app/skills/besci-skill-creator/" description="Grills an author about a behavioral-science method, then drafts a skill folder that meets the library's standard." />
+  <LinkCard title="Behavioral science navigator" href="https://besci-skills.ai/skills/besci-navigator/" description="Grills a person about a behavior-change problem and recommends the library skills that fit." />
+  <LinkCard title="Behavioral science skill evaluator" href="https://besci-skills.ai/skills/besci-eval/" description="Diagnoses one library skill: whether its structure is sound, whether it fires on the right requests, and whether it makes the AI do the job better than the AI does alone." />
+  <LinkCard title="Behavioral science skill creator" href="https://besci-skills.ai/skills/besci-skill-creator/" description="Grills an author about a behavioral-science method, then drafts a skill folder that meets the library's standard." />
 </CardGrid>
 
 ## Principles
@@ -101,7 +101,7 @@ We provide a general guideline to help skill authors contribute to the library. 
 
 Because each skill is a fixed, versioned artifact, teams can document which skills and which workflows (i.e., combinations of skills) they used in a project, much like registering analysis code on OSF. This also aligns with Busara's [SIFA](https://busara.global/our-works/the-sifa-tool-for-a-statement-of-intellectual-fellowship-and-accountability/) framework for documenting how humans and AI contribute to the production of knowledge. We encourage both skill authors and users to follow these principles when creating, adapting, or applying skills in their work.
 
-**In the library:** see [how to cite a skill](https://github.com/agency-fund/besci-skills/blob/main/docs/citing.md), and use [`draft-sifa-declaration`](https://besci-skills.vercel.app/skills/draft-sifa-declaration/) to write the SIFA statement for your project.
+**In the library:** see [how to cite a skill](https://github.com/agency-fund/besci-skills/blob/main/docs/citing.md), and use [`draft-sifa-declaration`](https://besci-skills.ai/skills/draft-sifa-declaration/) to write the SIFA statement for your project.
 
 </details>
 
@@ -110,7 +110,7 @@ Because each skill is a fixed, versioned artifact, teams can document which skil
 
 Most behavioral scientists work at universities, tech companies, international organizations, or some NGOs. Most of the organizations running programs at scale in low- and middle-income countries have never had access to one. Along with broader support on hiring behavioral scientists for NGOs, we also want to build interim support for NGO practitioners who currently play a role adjacent to a behavioral scientist. A skill library is especially an amplifier for this group: it gives a practitioner a good starting point and helps them learn by doing. We also intend to build a skill module that informs users when the question has outgrown the tool, and they should bring in a specialist. For the experts themselves, skills are a distribution channel for their methods and a way to make their frameworks applied repeatedly. For both groups, we want to be explicit that the library is meant to provide practical value where that value is useful, not to replace human behavioral scientists. The skills are deliberately designed around atomic problems with relatively clear and technical solutions, while real-world research projects involve complex judgments that cannot be fully captured by any AI skills or AI models.
 
-**In the library:** every skill ends with "When to bring in a specialist", and the [`besci-navigator`](https://besci-skills.vercel.app/skills/besci-navigator/) checks those points before it recommends anything.
+**In the library:** every skill ends with "When to bring in a specialist", and the [`besci-navigator`](https://besci-skills.ai/skills/besci-navigator/) checks those points before it recommends anything.
 
 </details>
 
@@ -119,7 +119,7 @@ Most behavioral scientists work at universities, tech companies, international o
 
 Although the skills themselves are open-source artifacts, using them inside a commercial AI product may require users to provide a third-party model provider with data that it otherwise could not access from users. Therefore, we should clearly disclose this distinction to both users and contributors, encourage users not to provide sensitive personal or proprietary information without understanding the terms of the AI product they are using, and make clear to contributors that their published skill content may be processed by third-party AI systems when others use it. For users who are uncomfortable transferring their work or expertise into an AI system through skills, the library should also be usable as an educational resource where users can use the skills to learn and practice a method, then apply the underlying procedure in their own non-AI workflows.
 
-**In the library:** the [disclosure](https://github.com/agency-fund/besci-skills/blob/main/DISCLOSURE.md) spells this out, and every skill can be read on the [skill library site](https://besci-skills.vercel.app/skills/) without installing anything.
+**In the library:** the [disclosure](https://github.com/agency-fund/besci-skills/blob/main/DISCLOSURE.md) spells this out, and every skill can be read on the [skill library site](https://besci-skills.ai/skills/) without installing anything.
 
 </details>
 
