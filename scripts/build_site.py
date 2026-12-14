@@ -40,7 +40,7 @@ REPO = "agency-fund/besci-skills"
 GITHUB = f"https://github.com/{REPO}"
 # The docs site (docs-site/, built with Starlight and deployed as its own Vercel project)
 # holds the install, update, contribute, and about pages.
-DOCS_URL = os.environ.get("DOCS_URL", "https://docs.besci-skills.ai").rstrip("/")
+DOCS_URL = os.environ.get("DOCS_URL", "https://besci-skills-docs.vercel.app").rstrip("/")
 PLUGIN = "besci-skills"
 SITE_NAME = "Behavioral Science Skills"
 # The one-sentence description: home lede, footer, meta description, llms.txt.

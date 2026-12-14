@@ -5,11 +5,11 @@ sidebar:
   order: 2
 ---
 
-There are two websites, each its own Vercel project built from the same repository. Both live on the `besci-skills.ai` domain: the library site at the root, the docs on the `docs` subdomain.
+There are two websites, each its own Vercel project built from the same repository.
 
 | | Library site | Docs |
 |---|---|---|
-| Address | [besci-skills.ai](https://besci-skills.ai) | [docs.besci-skills.ai](https://docs.besci-skills.ai) |
+| Address | [besci-skills.ai](https://besci-skills.ai) | [besci-skills-docs.vercel.app](https://besci-skills-docs.vercel.app) |
 | Vercel project | `besci-skills` | `besci-skills-docs` |
 | Root directory | the repository root | `docs-site` |
 | Built by | `scripts/build_site.py` (Python) | Astro with Starlight (Node 24) |

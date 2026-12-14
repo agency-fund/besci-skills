@@ -5,7 +5,7 @@ import starlight from '@astrojs/starlight';
 import starlightThemeNova from 'starlight-theme-nova';
 
 export default defineConfig({
-  site: 'https://docs.besci-skills.ai',
+  site: 'https://besci-skills-docs.vercel.app',
   trailingSlash: 'always',
   // The docs open on Getting started. The old install overview now lives there too.
   redirects: {
