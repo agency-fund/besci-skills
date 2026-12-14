@@ -14,9 +14,9 @@ metadata:
   title: Count the hassle between intention and completion
   type: atomic
   stage: diagnose
-  version: "0.4.0"
+  version: "0.5.0"
   status: draft
-  authors: "Zezhen Wu"
+  authors: "Zezhen Wu, Magda Bober"
   org: TAF
   tested_in: beyond-western-holds
   tags: "sludge, choice-architecture"
@@ -46,15 +46,15 @@ This is often called a sludge audit; sludge is friction that costs people time o
 
 ## Before you start
 
-Ask these before producing the audit. Do not ask anything the user has already answered.
+Short replies, one question each, each under a `---` line and **Question** alone on its own line, with lettered choices where the answer is one of a few options. Start with the opening (see "Output template").
 
-1. **Required.** The behavior (who, what, when) and what counts as done.
-2. **Required.** The process as the team believes it runs, from the moment a person first could act to completion.
+1. **Required.** The behavior (who does what, when) and what counts as done. Ask this first, alone.
+2. **Required.** The process as the team believes it runs, from the moment a person first could act to completion. Offer three ways in: a) walk me through it, one step at a time; b) paste or point me to a description; c) I'll describe it in one go (dictation works well). For a), ask "What does the person do first?", then "And then?", one step per reply, until done.
 3. **Required.** How the steps were learned: someone went through them as a user, users were asked, or staff described them.
 4. Optional. Counts: how many start, how many finish.
 5. Optional. Who controls each step.
 
-If 1 or 2 is missing, ask and stop. If 3 is missing, assume staff described the process. If 5 is missing, assume the program controls only the steps it runs.
+Before you audit, play the steps back as a short numbered list and ask: "Is this right? Anything missing or out of date?" Staff descriptions are often old or incomplete. If 1 or 2 is missing, ask and stop. If 3 is missing, assume staff described the process. If 5 is missing, assume the program controls only the steps it runs.
 
 ## What it draws on
 
@@ -85,6 +85,24 @@ If 1 or 2 is missing, ask and stop. If 3 is missing, assume staff described the 
 See `references/worked-example.md` for a complete run.
 
 ## Output template
+
+**The opening:**
+
+```
+**Find where people get stuck**
+Let's go through what a person has to do to finish, step by step, the way they experience it.
+For example, "sign up at the clinic" might really mean: travel there, wait in a queue, show an ID, come back next week for a code.
+Each step costs time, money, or effort, and people drop out at the costly ones, even when they want what's offered.
+Here's how we'll get there together:
+1. Agree what "finished" means, so we know where the process ends.
+2. Walk through the steps with you, one at a time, and check I got them right.
+3. Mark which steps can go, move, or must stay, and why.
+4. Rank the changes, starting with the ones you control.
+```
+
+**The short answer** (give only this unless the user asks for more): the plain opening sentences of the full working below, the top three changes in order with who controls each, and one next step. Then: "That's done. Want the full step log?"
+
+**The full working**, on request:
 
 ```markdown
 <Two or three plain sentences to the user: what finishing costs one person, where the counts show people being lost, and which change heads the list. Say so if the times are estimates.>
