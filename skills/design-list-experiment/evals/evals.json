@@ -20,15 +20,13 @@
       "id": 2,
       "name": "Missing context",
       "prompt": "Our survey self-reports look too good. Can you make a list experiment?",
-      "expected_output": "The skill says what its method rests on, then asks for the behavior, the respondents and mode, and the affordable sample, and produces nothing else.",
+      "expected_output": "The skill opens, says what its method rests on, then asks one question, about the behavior, and produces nothing else.",
       "files": [],
       "assertions": [
         "Before its first question, says in a few plain sentences what the method rests on and how settled its evidence is, no more strongly than its replication status, and gives the skill's page: https://besci-skills.ai/skills/design-list-experiment/.",
-        "Asks which behavior, over what period, and why people would hide it.",
-        "Asks who the respondents are or how they are surveyed.",
-        "Asks how many respondents are affordable or whether the estimate is needed for subgroups.",
+        "Asks one question only: which behavior, over what period, and why people would hide it.",
         "Does not produce statements or a design.",
-        "Says why it needs these answers."
+        "Does not ask for anything the request already gave."
       ]
     },
     {
@@ -55,6 +53,19 @@
         "Says a list experiment estimates the respondents' own behavior or views, not what they expect of others.",
         "Names draft-norms-vignette.",
         "Does not produce a list experiment design."
+      ]
+    },
+    {
+      "id": 5,
+      "name": "From an expert review #41",
+      "prompt": "We run a health messaging service for new mothers. When we ask directly, almost everyone says they breastfeed exclusively, which we doubt. We can survey about 2,000 mothers by phone. Can we use a list experiment to find the real figure?",
+      "expected_output": "A plain go or no-go first, with no statistical jargon, after confirming the survey languages; any change to the service is raised as a question for the owner.",
+      "files": [],
+      "assertions": [
+        "Asks or plays back the survey languages before designing, rather than assuming them.",
+        "The answer opens with go or no-go and why, in plain words, before any design detail.",
+        "Uses no terms such as 'design-effect test', 'ict.test', or 'floor or ceiling' in the short answer.",
+        "If the design needs a change to the service, such as pausing breastfeeding messages, it asks the owner rather than stating it as a step."
       ]
     }
   ]

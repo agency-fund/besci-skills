@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.5.0 - 2026-12-14
+Addresses expert review #41 (Magda Bober): a shorter answer without jargon, assumptions confirmed before designing, and program changes raised as decisions for the owner. The run opens with a short plain opening and asks one question per reply. Before designing, it plays back what it took or assumed, and never assumes the survey languages. A new step raises any change to the program itself, such as pausing related messages, as a question for the owner. The answer leads with go or no-go, the likeliest failure, a cheaper option to try first, and one next step, in plain words; the full design comes on request. A test case "From an expert review #41" reproduces the review. The method is unchanged. Edited with Claude.
+
 ## 0.4.0 - 2026-12-01
 A run now says what it rests on as it starts: its main source, why the method helps, how settled the evidence is and where it comes from, and a link to the skill's page, where the method and its sources can be read. The instruction is a new line in the shared voice block. The Missing context test case checks the opening. Edited with Claude.
 

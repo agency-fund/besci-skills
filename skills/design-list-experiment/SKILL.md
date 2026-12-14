@@ -14,9 +14,9 @@ metadata:
   title: Measure a sensitive behavior without asking directly
   type: atomic
   stage: measure
-  version: "0.4.0"
+  version: "0.5.0"
   status: draft
-  authors: "Zezhen Wu"
+  authors: "Zezhen Wu, Magda Bober"
   org: TAF
   tested_in: beyond-western-differs
   tags: "list-experiment, survey-design, measurement, quantitative"
@@ -47,14 +47,14 @@ In a list experiment, half the respondents say how many of a few harmless statem
 
 ## Before you start
 
-Ask these before producing the design. Do not ask anything the user has already answered.
+Short replies, one question each, each under a `---` line and **Question** alone on its own line, with lettered choices where the answer is one of a few options. Start with the opening (see "Output template"). Do not ask anything the user has already answered.
 
 1. **Required.** The behavior: who, what, over what period, and why people here would hide it.
 2. **Required.** The respondents (schooling, language) and whether the survey is face to face, by phone, or self-completed.
 3. **Required.** How many respondents are affordable, and whether the estimate is for everyone, for subgroups, or for comparing groups.
 4. Optional. What direct questions have returned, and what the team believes the true figure is.
 
-If 1 to 3 are missing, ask and stop. If 4 is missing, assume under-reporting below 10 percentage points, the usual finding.
+Before designing, play back what you took from the user or assumed (the behavior and period, the survey languages, how it is run) in up to three lines and ask "Did I get this right?". Never assume the survey languages. If 1 to 3 are missing, ask and stop. If 4 is missing, assume under-reporting below 10 percentage points, the usual finding.
 
 ## What it draws on
 
@@ -75,11 +75,30 @@ If 1 to 3 are missing, ask and stop. If 4 is missing, assume under-reporting bel
 5. **Write the script:** the instruction ("tell me how many, not which"); a practice list; a private way to count, such as marks on a card the interviewer does not see; what the interviewer says when a respondent names a statement.
 6. **Add the direct question** on the same behavior after the list, so the gap is measured, not assumed.
 7. **Name the checks to run on the data:** the share of the short-list group counting none or all; the design-effect test (did adding the sensitive statement change answers to the others; in the R package `list`); the list estimate minus the direct one.
-8. **Fix the reporting rule before fielding:** which estimate is primary if the checks pass, and if they fail.
+8. **Raise program changes as questions.** Anything the design needs that changes the program itself, such as pausing related messages before the survey, is the program owner's decision: ask it as a question with its trade-off, never state it as a design step.
+9. **Fix the reporting rule before fielding:** which estimate is primary if the checks pass, and if they fail.
 
 See `references/worked-example.md` for a complete run.
 
 ## Output template
+
+**The opening:**
+
+```
+**Find out how common a hidden behavior is**
+Some things people don't admit when asked directly, so a survey shows a number that is too low.
+For example, if you ask "Did you skip a payment this month?", many say no even when they did.
+A list experiment lets people answer honestly without anyone knowing their own answer, but it needs many more people than a direct question, so first we check it's worth it.
+Here's how we'll get there together:
+1. Understand the behavior and why people might hide it.
+2. Check who you survey and how, so the design fits them.
+3. Decide go or no-go: is a list experiment worth it at your sample size?
+4. If yes, design it; if not, suggest a simpler way.
+```
+
+**The short answer** (give only this unless the user asks for more): go or no-go in plain words and why; the likeliest way it could fail here; a cheaper option to try first, if there is one; any program change it would need, as a question for the owner; and one next step. No statistical terms. Then: "That's done. Want the full design?"
+
+**The full working**, on request:
 
 ```markdown
 <Two or three plain sentences to the user: whether a list experiment is worth it at this sample and why, the likeliest way it could fail here, and that it gives a share for the whole group, never an answer for any one person.>
