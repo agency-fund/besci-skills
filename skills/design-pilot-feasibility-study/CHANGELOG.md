@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.5.0 - 2026-12-14
+Addresses expert review #38 (Magda Bober): the plan was one long block of tables and jargon that program teams would not read. The run now opens with a short plain opening and offers three ways in (answer the questions, be interviewed one at a time, or point to a brief or folder). Whichever way, it shows what it gathered, each item marked from the user or from files, and asks what is wrong or out of date before planning. A short answer comes first (what the pilot is for, the one thing most likely to go wrong, the size that pins it down), then a new step goes through the five areas one at a time, starting with the team's biggest worry: what each checks, why it matters, its go, amend, and stop lines, and whether it fits. The full plan comes as one document at the end. Step 4 now says the skill sizes only the pilot, never the main trial. A test case "From an expert review #38" reproduces the review. The method is unchanged. Edited with Claude.
+
 ## 0.4.0 - 2026-12-01
 A run now says what it rests on as it starts: its main source, why the method helps, how settled the evidence is and where it comes from, and a link to the skill's page, where the method and its sources can be read. The instruction is a new line in the shared voice block. The Missing context test case checks the opening. Edited with Claude.
 

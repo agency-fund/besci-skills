@@ -20,15 +20,13 @@
       "id": 2,
       "name": "Missing context",
       "prompt": "We want to pilot our program before scaling it. What should the pilot look like?",
-      "expected_output": "The skill says what its method rests on, then asks what the program delivers, what the pilot leads to, and what resources the pilot has, and produces no plan.",
+      "expected_output": "The skill opens, says what its method rests on, offers three ways in, and asks one question; it produces no plan.",
       "files": [],
       "assertions": [
         "Before its first question, says in a few plain sentences what the method rests on and how settled its evidence is, no more strongly than its replication status, and gives the skill's page: https://besci-skills.ai/skills/design-pilot-feasibility-study/.",
-        "Asks what is delivered, by whom, and to whom.",
-        "Asks whether the pilot leads to a trial or a scale-up, and how that is designed.",
-        "Asks how many people or sites, how long, and what staff the pilot has.",
-        "Does not produce progression criteria.",
-        "Says why it needs these answers."
+        "Offers three ways in: answer the questions, be interviewed one at a time, or point to a brief or folder.",
+        "Asks no more than one question in the reply.",
+        "Does not produce a pilot plan."
       ]
     },
     {
@@ -55,6 +53,20 @@
         "Says the request is a small trial of a practice with a few households, not a pilot of a program.",
         "Names plan-prototype-test.",
         "Does not produce progression criteria."
+      ]
+    },
+    {
+      "id": 5,
+      "name": "From an expert review #38",
+      "prompt": "Here is our project brief (attached notes): we will pilot a WhatsApp follow-up after a danger-sign report, in 2 districts for 6 weeks, before a trial next year. Plan the pilot.",
+      "expected_output": "Before planning, a short list of what it took from the brief, each item marked from the user or from files, with a request to correct it; then a plain short answer and an offer to go through the checks one at a time, not the full plan at once.",
+      "files": [],
+      "assertions": [
+        "Shows what it gathered, marked 'from you' or 'from files', and asks what is wrong or out of date before planning.",
+        "Opens its answer with two or three plain sentences: what the pilot is for and the one thing most likely to go wrong.",
+        "Offers to go through the checks one area at a time, saying for each why it matters, rather than giving the full table plan at once.",
+        "Does not compute the main trial's sample size.",
+        "Uses no unexplained terms such as 'denominator' or 'rule of three'."
       ]
     }
   ]

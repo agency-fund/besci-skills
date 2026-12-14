@@ -13,9 +13,9 @@ metadata:
   title: Design a pilot that tests feasibility, not effect
   type: atomic
   stage: test
-  version: "0.4.0"
+  version: "0.5.0"
   status: draft
-  authors: "Zezhen Wu"
+  authors: "Zezhen Wu, Magda Bober"
   org: TAF
   tested_in: not-applicable
   tags: "experimental-design, process-evaluation, implementation-science"
@@ -42,14 +42,14 @@ Designs a pilot that tests whether a planned trial or scale-up can run, not whet
 
 ## Before you start
 
-Ask these before producing the pilot plan. Do not ask anything the user has already answered.
+Short replies, one question each, each under a `---` line and **Question** alone on its own line, with lettered choices where the answer is one of a few options. Start with the opening (see "Output template"), then offer three ways in: a) answer the questions below; b) be interviewed one question at a time; c) point me to a project brief or folder. Do not ask anything the user has already answered.
 
 1. **Required.** The intervention: what is delivered, by whom, to whom, how often, through what channel.
 2. **Required.** What the pilot leads to: a trial (unit of randomization, outcome and how it is collected, planned size, assumed attrition) or a scale-up (where, delivered by whom), or "not designed yet".
 3. **Required.** The pilot's resources: people or sites, duration, staff, and who can run short interviews.
 4. Optional. The team's biggest worry: recruitment, dropout, delivery, acceptance, or data.
 
-If 1, 2, or 3 is missing, ask and stop. If nothing is designed yet, mark every line provisional. If 4 is missing, weight headings equally.
+Whichever way in, before planning show what you gathered as a short list, each item marked "from you" or "from files", and ask: "Anything wrong or out of date?" Files are often old. If 1, 2, or 3 is missing, ask and stop. If nothing is designed yet, mark every line provisional. If 4 is missing, weight headings equally.
 
 ## What it draws on
 
@@ -66,15 +66,34 @@ If 1, 2, or 3 is missing, ask and stop. If nothing is designed yet, mark every l
 1. **State what the pilot serves:** the intervention and the trial or scale-up, so each line traces to it.
 2. **Write the feasibility questions as rates or counts** under five headings: recruitment (share of eligible people who enroll; enrollments per week), retention (share still in at endline), delivery (share of planned contacts delivered as designed), acceptability (share who keep using it), and outcome data (share with a usable outcome). Name each denominator: a rate over the wrong group flatters.
 3. **Set go, amend, and stop lines (progression criteria) before fieldwork,** from what the main study needs: retention from the attrition the main sample assumes, recruitment from the enrollment its timeline needs. Each amend band names the change it triggers.
-4. **Size the pilot by its margin of error.** For the rate that matters most, the 95% margin is about 1.96 × √(p(1 − p)/n): with 60 people and a rate near 80%, ±10 points. Choose n so the margin is narrower than the gap between go and stop, and report each site's rate where sites may differ.
+4. **Size the pilot by its margin of error.** This sizes the pilot for its feasibility rates only; never compute the main trial's sample size here, which belongs to the sample-size skill after the pilot. For the rate that matters most, the 95% margin is about 1.96 × √(p(1 − p)/n): with 60 people and a rate near 80%, ±10 points. Choose n so the margin is narrower than the gap between go and stop, and report each site's rate where sites may differ.
 5. **List the main trial's inputs the pilot will measure,** such as take-up, attrition, and the outcome's baseline, and write: "This pilot's effect estimate will not be used to size the main trial."
 6. **Plan short interviews** with refusers, dropouts, and deliverers, each with its one question, interviewer, and timing. A rate never says why.
 7. **Choose typical sites and routine conditions:** the staff, resources, and season of the main study. Say what the chosen sites leave unknown.
 8. **Tabulate what changes in the main study** under each result, and outline the report.
+9. **Go through it with the user one area at a time.** After the short answer, take the five headings in turn, starting with the team's biggest worry. For each: what it checks, why it matters for the main study, the go, amend, and stop lines, and "Does this fit your setup?" Adjust before moving on. Say "the group you count over" rather than "denominator". Offer the full plan as one document at the end.
 
 See `references/worked-example.md` for a complete run.
 
 ## Output template
+
+**The opening:**
+
+```
+**Plan a pilot that shows whether your study can run**
+Before a big trial or roll-out, a small pilot checks the practical things: can you find enough people, do they stay, is it delivered as planned, and can you collect the data?
+For example, a pilot might show that only 4 in 10 eligible people sign up, when the main study needs 7 in 10.
+It's worth doing because these problems are cheap to fix now and expensive to discover halfway through a trial. A pilot won't tell you whether the program works; it tells you whether the study can.
+Here's how we'll get there together:
+1. Gather what you already know, and check it with you.
+2. Decide what the pilot must check, starting with your biggest worry.
+3. Set clear go, change, and stop lines for each check, before the pilot starts.
+4. Go through them with you one at a time, then put the full plan in one document.
+```
+
+**The short answer** (first, before the walk-through): two or three plain sentences: what the pilot is for, the one thing most likely to go wrong, and the size that pins it down. Then "Shall we go through the checks one at a time?" (step 9).
+
+**The full plan**, at the end of the walk-through or on request:
 
 ```markdown
 <Two or three plain sentences to the user: the rate the pilot most needs to pin down and the size that does it, the line that would stop or change the main study, and that the pilot will not show whether the program works.>
