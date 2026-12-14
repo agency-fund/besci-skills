@@ -16,7 +16,7 @@ metadata:
   stage: test
   version: "0.5.0"
   status: draft
-  authors: "Zezhen Wu, Magda Bober"
+  authors: "Magda Bober, Zezhen Wu"
   org: TAF
   tested_in: beyond-western-holds
   tags: "evidence-synthesis, experimental-design, quantitative"
