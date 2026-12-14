@@ -16,7 +16,7 @@ metadata:
   stage: test
   version: "0.7.0"
   status: draft
-  authors: "Magda Bober; Zezhen Wu"
+  authors: "Magda Bober, Zezhen Wu"
   org: IL
   tested_in: not-applicable
   tags: "experimental-design, quantitative"
