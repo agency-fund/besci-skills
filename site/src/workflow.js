@@ -306,7 +306,7 @@
         rowControls(x, i, n) + "</div></li>";
     }).join("");
     var downloads = list.filter(function (x) { return byName[x]; }).map(function (x) {
-      return '<li><a href="' + esc(byName[x].download_url) + '" rel="noopener">' + ic("download-simple") + "<code>" + esc(x) + ".skill</code></a></li>";
+      return '<li><a href="' + esc(byName[x].download_url) + '" download>' + ic("download-simple") + "<code>" + esc(x) + ".zip</code></a></li>";
     }).join("");
     builder.innerHTML =
       '<div class="builder-main">' +
@@ -317,10 +317,10 @@
         '<p class="muted">Add more from the <a href="/skills/">Skills page</a> or <a href="/map/">the map</a>.</p>' +
       "</div>" +
       '<aside class="builder-side">' +
-        '<section class="b-box"><h2>Install these skills</h2><p>The Claude Code plugin already includes all of them.</p>' +
+        '<section class="b-box"><h2>Install these skills</h2><p>In Claude Code, one plugin includes all of them.</p>' +
           copyRow("/plugin marketplace add " + repo) + copyRow("/plugin install " + plugin + "@" + plugin) +
-          "<h3>Codex, Cursor, Copilot and others</h3>" + copyRow("npx skills add " + repo + " " + list.map(function (x) { return "--skill " + x; }).join(" "), true) +
-          '<h3>Claude Desktop and claude.ai</h3><p class="muted">Upload each file under Settings, Capabilities, Skills.</p><ul class="b-downloads">' + downloads + "</ul></section>" +
+          "<h3>Cursor, Copilot and others</h3>" + copyRow("npx skills add " + repo + " " + list.map(function (x) { return "--skill " + x; }).join(" "), true) +
+          '<h3>Gemini</h3><p class="muted">Upload each file under Customize, Skills.</p><ul class="b-downloads">' + downloads + "</ul></section>" +
         '<section class="b-box"><h2>Run it</h2><p>Paste this into your assistant.</p>' + copyRow(runPrompt(name), true) + "</section>" +
         '<section class="b-box"><h2>Share it</h2><p>The link opens this list in the builder.</p><div class="b-row">' +
           '<button class="btn-secondary btn-sm" type="button" id="b-share">' + ic("link-simple") + ' <span>Copy link</span></button>' +

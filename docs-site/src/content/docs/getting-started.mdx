@@ -3,43 +3,71 @@ title: Getting started
 description: What the Behavioral Science Skills Library is, and how to install it and run your first skill.
 ---
 
-The Behavioral Science Skills Library is a free, open-source set of AI skills for behavioral science. Each skill covers one method, such as finding out why people aren't doing a behavior, or writing survey questions people can answer. You add the library to an AI assistant like Claude or Codex once. After that, the assistant uses the right skill when your request calls for it.
+import { LinkButton } from '@astrojs/starlight/components';
 
-The skills themselves are on the [skill library site](https://besci-skills.ai). You can browse the [catalog](https://besci-skills.ai/skills/), see how skills feed into each other on the [skill map](https://besci-skills.ai/map/), or follow a [workflow](https://besci-skills.ai/workflows/). Every skill can be read there without installing anything.
+<LinkButton href="https://besci-skills.ai/" icon="right-arrow">Go to the skill library</LinkButton>
+
+The Behavioral Science Skills Library is a free, open-source set of AI skills for behavioral science. Each skill covers one method, such as finding out why people aren't doing a behavior, or writing survey questions people can answer. You add the library to an AI assistant like Claude or ChatGPT once. After that, the assistant can use any of the skills when you need them.
+
+On the library site you can browse the [catalog](https://besci-skills.ai/skills/), see how skills feed into each other on the [skill map](https://besci-skills.ai/map/), or follow a [workflow](https://besci-skills.ai/workflows/). Every skill can be read there without installing anything.
 
 ## Install the skills
 
-Pick the tool you use. Each guide takes a couple of minutes and installs every skill at once.
+Pick the tool you use. Each guide also covers how to get new versions.
 
-| Tool | Guide |
-|---|---|
-| Claude Code (recommended) | [Two commands](/install/claude-code/) |
-| Claude app (Cowork and Code) or claude.ai | [Menus, no terminal](/install/claude-desktop/) |
-| Codex in the ChatGPT app | [Menus, no terminal](/install/codex-app/) |
-| Codex CLI | [Two commands](/install/codex-cli/) |
-| Cursor, GitHub Copilot, Gemini CLI, and others | [One command](/install/other-tools/) |
+| Tool | How you install | New versions |
+|---|---|---|
+| [Claude Code](/install/claude-code/) (recommended) | Two commands | Automatic once you turn it on |
+| [Claude](/install/claude/), app and web | Menus | Automatic sync, or a few clicks |
+| [Codex](/install/codex/) | Two commands | When Codex starts |
+| [ChatGPT](/install/chatgpt/), app and web | Menus in the app, one upload on the web | When the app starts; a new upload on the web |
+| [Antigravity](/install/antigravity/) | One command | Run the command again |
+| [Gemini](/install/gemini/) | Upload one skill at a time | Upload again |
+| [Cursor, GitHub Copilot, and other AI agents](/install/other-tools/) | One command | One command |
 
-Claude Code is the recommended route because it's the only one that tells you when a skill has been updated. See [Keep skills up to date](/update/).
+We recommend Claude Code because skills are best integrated there.
 
 ## Run your first skill
 
-Describe your problem in plain words. For example:
+Start with the navigator, `besci-navigator`. It asks about your problem one question at a time, suggests an answer to each question, and then recommends the skills that fit, in order.
+
+In Claude Code or Claude, type `/besci-navigator` and describe your problem in plain words:
 
 ```text
-We send SMS reminders for childhood vaccinations,
-but half of parents miss the second dose.
-Where do I start?
+/besci-navigator We send SMS reminders for childhood vaccinations,
+but half of parents miss the second dose. Where do I start?
 ```
 
-If you don't know which skill you need, the navigator (`besci-navigator`) takes over. It asks about your problem one question at a time, suggests an answer to each question, and then recommends the skills that fit, in order. In Claude Code you can also call it directly with `/besci-navigator`.
+You can also start with your question, talk it through, and call `/besci-navigator` when you want help choosing a skill.
 
-If you already know the method, name it ("help me write survey questions for our baseline") and that skill runs on its own. Either way, a skill asks about your situation before it writes anything. Answer its questions; that's what makes the output fit your program.
+Other tools use a different sign:
 
-[How skills work](/use/how-skills-work/) explains what to expect from a skill and how to find one.
+| Tool | Type this |
+|---|---|
+| Claude Code, Claude, Antigravity | `/besci-navigator` |
+| Codex | `$besci-navigator` |
+| ChatGPT app | `@navigator`, then pick **Besci Navigator** |
+| ChatGPT on the web | `@besci-skills`, then ask it to use `besci-navigator` |
+| Gemini | `@`, then pick **besci-navigator** |
+
+### Call a skill yourself, or let the AI choose
+
+There are two ways a skill can start:
+
+- **You call it.** You type the skill's name, so you know it runs.
+- **The AI chooses it.** You describe what you need, and the assistant picks a skill whose description fits. Sometimes it answers without using one.
+
+We recommend calling the navigator yourself. If you already know which skill you need, call that one the same way, for example `/draft-survey-items`.
+
+Either way, a skill asks about your situation before it writes anything. Your answers are what make the output fit your program. [How skills work](/use/how-skills-work/) explains what to expect.
+
+## See what changed
+
+[What's new](https://besci-skills.ai/whats-new/) lists every new and changed skill with its version. The [RSS feed](https://besci-skills.ai/feed.xml) sends the same list to a feed reader or a Slack channel.
 
 ## Next steps
 
-- Learn [why we built the library](/about/) and who it's for.
+- Learn [why we built the library](/about/) and [who is behind it](/about/team/).
 - Follow a [workflow](/use/workflows/) for a bigger job, such as going from a goal to a tested intervention.
 - Help improve the library: [review or rate a skill](/contribute/), or propose a new one.
 

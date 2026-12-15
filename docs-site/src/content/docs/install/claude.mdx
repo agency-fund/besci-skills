@@ -1,0 +1,64 @@
+---
+title: Claude
+description: Install the skills in the Claude desktop app or on claude.ai, and keep them up to date.
+---
+
+import { Steps } from '@astrojs/starlight/components';
+import Screenshot from '../../../components/Screenshot.astro';
+import addMenu from '../../../assets/install/claude-add-menu.webp';
+import marketplace from '../../../assets/install/claude-marketplace.webp';
+import plugin from '../../../assets/install/claude-plugin.webp';
+import confirm from '../../../assets/install/claude-confirm.webp';
+import added from '../../../assets/install/claude-added.webp';
+import updates from '../../../assets/install/claude-updates.webp';
+
+These steps are for chats in the Claude desktop app and on [claude.ai](https://claude.ai). The plugin is saved to your account, so you only add it once. For the app's **Code** tab, follow [Claude Code](/install/claude-code/).
+
+## Install
+
+<Steps>
+
+1. Click **Plugins** in the left sidebar. On the web, you can go straight to [claude.ai/customize/plugins](https://claude.ai/customize/plugins).
+
+2. Click **Add**, then **Add marketplace**.
+
+   <Screenshot src={addMenu} alt="The Add menu on the Plugins page, with Add marketplace near the bottom." caption="The Add menu." marks={[[83.6, 12.5, 12.7, 11.8], [60.0, 69.5, 33.8, 9.8]]} narrow />
+
+3. Type `agency-fund/besci-skills` and pick **Use "agency-fund/besci-skills"**. Turn on **Sync automatically**, then click **Sync**.
+
+   ```text
+   agency-fund/besci-skills
+   ```
+
+   <Screenshot src={marketplace} alt="The Add marketplace dialog with agency-fund/besci-skills entered, Sync automatically switched on, and the Sync button." caption="The filled-in dialog. Sync automatically starts off, so switch it on." marks={[[3.7, 39.3, 92.5, 8.7], [87.3, 57.5, 9.6, 7.3], [84.6, 79.1, 11.9, 8.7]]} narrow />
+
+   Claude may say that syncing needs the Claude GitHub App. You can skip that. The library is still added, and you can [update it by hand](#manual).
+
+4. Click **+** on **Behavioral Science Skills**.
+
+   <Screenshot src={plugin} alt="The Plugins page showing Behavioral Science Skills with Try and plus buttons. Plugins is selected in the left sidebar." caption="The library, ready to add." marks={[[0.3, 76.4, 19.1, 11.9], [60.1, 67.3, 2.6, 11.0]]} />
+
+5. Claude warns that the plugin can run code. A few skills include small scripts, such as the calculator in [estimate-sample-size](https://besci-skills.ai/skills/estimate-sample-size/), and you can read each one on its skill page. Click **Continue**.
+
+   <Screenshot src={confirm} alt="A dialog warning that the Behavioral Science Skills plugin includes components that run code, with Cancel and Continue buttons." caption="The code warning." marks={[[80.3, 80.3, 16.4, 13.1]]} narrow />
+
+   <Screenshot src={added} alt="The Behavioral Science Skills plugin page marked Added, with a notice that it is ready to use." caption="Added and ready to use." />
+
+</Steps>
+
+## Get updates
+
+### Automatic
+
+With **Sync automatically** on, Claude picks up new versions when the library changes. To check that it's on, click **Add → Manage marketplaces**, then **⋯** next to **besci-skills**. If the switch won't stay on, update by hand.
+
+### Manual
+
+1. Click **Plugins**, then **Add → Manage marketplaces**.
+2. Click **⋯** next to **besci-skills**, then **Check for updates**.
+
+<Screenshot src={updates} alt="Manage marketplaces with the menu open next to besci-skills, listing Check for updates, Sync automatically, and Remove." caption="Check for updates, with the Sync automatically switch below it." marks={[[86.7, 39.0, 6.9, 14.3], [37.2, 56.8, 54.7, 10.0]]} narrow />
+
+## Try it
+
+Start a new chat, type `/besci-navigator`, and describe what you're working on. See [Run your first skill](/getting-started/#run-your-first-skill).

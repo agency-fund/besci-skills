@@ -1,25 +1,42 @@
 ---
-title: Cursor, GitHub Copilot, Gemini CLI, and others
-description: Install the skills in other AI tools with the skills command-line tool.
+title: Cursor, GitHub Copilot, and other AI agents
+description: Install the skills in other AI agents with the skills command-line tool, and keep them up to date.
 sidebar:
-  label: Other AI tools
-  order: 5
+  label: Other AI agents
 ---
 
-The `skills` tool installs the skills into the AI tools you pick. It asks which ones. `-g` makes the skills available in every project.
+The `skills` tool installs the library into Cursor, GitHub Copilot, OpenCode, and many other agents. It needs [Node.js](https://nodejs.org) 22.20 or newer.
+
+## Install
+
+Run this in a terminal. It asks which agents to install into. `-g` makes the skills available in every project; leave it off to install into the current project only.
 
 ```sh title="Every skill"
 npx skills add agency-fund/besci-skills --skill '*' -g
 ```
 
-```sh title="Just the navigator and the evaluator"
-npx skills add agency-fund/besci-skills --skill besci-navigator --skill besci-eval -g
+```sh title="Just the navigator"
+npx skills add agency-fund/besci-skills --skill besci-navigator -g
 ```
 
-Leave off `-g` to install into the current project only.
-
 :::caution
-Don't use `--all`. It installs into every tool the `skills` tool knows about, not only yours.
+Don't use `--all`. It installs into every agent the `skills` tool knows about, not only yours.
 :::
 
-Next: [how to update](/update/#other-ai-tools).
+## Get updates
+
+The `skills` tool doesn't update on its own. To see whether any skill has a newer version:
+
+```sh
+npx skills check
+```
+
+To update the skills you installed with `-g`:
+
+```sh
+npx skills update -g
+```
+
+## Try it
+
+Ask your agent to "use besci-navigator" and describe what you're working on. See [Run your first skill](/getting-started/#run-your-first-skill).

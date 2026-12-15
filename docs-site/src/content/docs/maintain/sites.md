@@ -9,7 +9,7 @@ There are two websites, each its own Vercel project built from the same reposito
 
 | | Library site | Docs |
 |---|---|---|
-| Address | [besci-skills.ai](https://besci-skills.ai) | [besci-skills-docs.vercel.app](https://besci-skills-docs.vercel.app) |
+| Address | [besci-skills.ai](https://besci-skills.ai) | [docs.besci-skills.ai](https://docs.besci-skills.ai) |
 | Vercel project | `besci-skills` | `besci-skills-docs` |
 | Root directory | the repository root | `docs-site` |
 | Built by | `scripts/build_site.py` (Python) | Astro with Starlight (Node 24) |
@@ -25,7 +25,8 @@ Both deploy `main` to production on every merge. Every pull request gets a previ
 - `data/catalog.json` and `data/skills.json`, the catalog in machine-readable form;
 - `llms.txt`, a plain-text index for AI tools;
 - `feed.xml`, the RSS feed behind **What's new**;
-- `sitemap.xml`.
+- `sitemap.xml`;
+- `downloads/`, with one zip per skill and `besci-skills.zip` for the whole plugin, for tools that only take uploads.
 
 `scripts/vercel_build.sh` installs the Python dependencies and runs the builder on Vercel. `vercel.json` also sets security headers and sends the old `/install/`, `/contribute/`, and `/about/` addresses to these docs.
 
