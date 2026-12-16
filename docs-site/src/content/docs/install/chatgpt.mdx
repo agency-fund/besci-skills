@@ -1,0 +1,99 @@
+---
+title: ChatGPT
+description: Install the skills in the ChatGPT desktop app or on chatgpt.com, and keep them up to date.
+---
+
+import { Steps } from '@astrojs/starlight/components';
+import Screenshot from '../../../components/Screenshot.astro';
+import addMenu from '../../../assets/install/chatgpt-add-menu.webp';
+import marketplace from '../../../assets/install/chatgpt-marketplace.webp';
+import plugin from '../../../assets/install/chatgpt-plugin.webp';
+import installed from '../../../assets/install/chatgpt-installed.webp';
+import call from '../../../assets/install/chatgpt-call.webp';
+import webAddMenu from '../../../assets/install/chatgpt-web-add-menu.webp';
+import webUpload from '../../../assets/install/chatgpt-web-upload.webp';
+import webUpdate from '../../../assets/install/chatgpt-web-update.webp';
+
+Use the desktop app if you can. It connects to the library and picks up new versions for you. On the web, you upload the library as a file, and upload it again when you want a newer version.
+
+## Desktop app
+
+### Install
+
+<Steps>
+
+1. Click the **Customize** icon in the left bar to open **Plugins**. Then click **Add → Add a marketplace**.
+
+   <Screenshot src={addMenu} alt="The Plugins page in the ChatGPT app with the Add menu open and Add a marketplace second in the list." caption="Plugins, with the Add menu open." marks={[[0.4, 63.6, 3.6, 15.6], [91.8, 25.4, 5.9, 14.1], [81.1, 52.3, 16.1, 9.5]]} />
+
+2. Type `agency-fund/besci-skills` under **Source**. Leave the other boxes empty and click **Add marketplace**.
+
+   ```text
+   agency-fund/besci-skills
+   ```
+
+   <Screenshot src={marketplace} alt="The Add plugin marketplace dialog with agency-fund/besci-skills entered as the source." caption="The filled-in dialog." marks={[[2.5, 25.4, 95.0, 10.3], [72.3, 87.0, 25.1, 9.1]]} narrow />
+
+3. Open the **Personal** tab and click **+** next to **besci-skills**.
+
+   <Screenshot src={plugin} alt="The Personal tab of Plugins listing besci-skills with a plus button." caption="The library under Personal." marks={[[10.9, 30.3, 10.9, 17.0], [43.6, 80.0, 4.3, 14.0]]} />
+
+   <Screenshot src={installed} alt="A notice reading Besci Skills plugin installed, with a Try now button, above the Plugins page." caption="Installed." />
+
+</Steps>
+
+[Codex](/install/codex/) on the same computer gets the skills too.
+
+### Get updates
+
+**Automatic:** there's nothing to turn on. The app refreshes the library when it starts, and new chats use the new versions.
+
+**Manual:** open **Plugins** and click the refresh button (↻) next to the search box.
+
+### Try it
+
+Start a new chat, type `@navigator`, and pick **Besci Skills: Besci Navigator**. Then describe what you're working on.
+
+<Screenshot src={call} alt="The ChatGPT message box with @navigator typed and Besci Skills: Besci Navigator at the top of the list." caption="Type @navigator. The full name, @besci-navigator, doesn't find it." marks={[[1.7, 38.0, 96.6, 18.5]]} />
+
+## On the web
+
+You can't connect to the library on chatgpt.com, but you can upload all the skills as one file.
+
+### Install on the web
+
+<Steps>
+
+1. Download [besci-skills.zip](https://besci-skills.ai/downloads/besci-skills.zip). Don't unzip it.
+
+2. Go to [chatgpt.com/plugins](https://chatgpt.com/plugins) and click **Add → Upload plugin archive**.
+
+   <Screenshot src={webAddMenu} alt="The Plugins page on chatgpt.com with the Add menu open and Upload plugin archive second in the list." caption="Plugins on the web, with the Add menu open." marks={[[0.3, 79.8, 20.9, 18.9], [90.7, 11.4, 7.4, 20.6], [79.7, 56.1, 17.2, 15.8]]} />
+
+3. Choose the file and click **Add plugin**.
+
+   <Screenshot src={webUpload} alt="The New Plugin dialog with besci-skills.zip chosen and the Add plugin button." caption="The file, ready to add." marks={[[75.3, 83.6, 21.9, 12.1]]} narrow />
+
+4. On the page that opens, click **Connect**.
+
+</Steps>
+
+If you don't see **Upload plugin archive**, your plan or workspace may not offer it. Use the desktop app instead.
+
+### Get updates on the web
+
+There are no automatic updates on the web. To get new versions:
+
+1. Download [besci-skills.zip](https://besci-skills.ai/downloads/besci-skills.zip) again. It always holds the latest skills.
+2. Open **besci-skills** under **Plugins** and click **⋯ → Edit**.
+3. Click **⋯** next to **Save and publish**, then **Upload new version**.
+
+<Screenshot src={webUpdate} alt="The Edit page for besci-skills with the menu open next to Save and publish, listing Upload new version." caption="Upload new version." marks={[[94.4, 22.6, 4.8, 14.2], [78.0, 67.0, 19.5, 11.0]]} />
+
+### Try it on the web
+
+Start a new chat, type `@besci-skills`, and pick the plugin. Then write "use besci-navigator" and describe what you're working on.
+
+## For a whole workspace
+
+On a managed plan, a workspace admin can add the library from GitHub for everyone. ChatGPT then checks for new versions daily.

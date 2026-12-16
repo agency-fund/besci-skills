@@ -9,11 +9,11 @@ A skill is a set of instructions your AI assistant loads when a request calls fo
 
 ## Calling a skill
 
-You don't have to name a skill. Describe your problem, and the assistant picks the skill whose description fits.
+There are two ways a skill can start. You call it by name, or you describe your problem and the assistant picks a skill whose description fits. When the assistant chooses, it sometimes answers without using a skill at all.
 
-If you're not sure where to start, ask for the navigator, or type `/besci-navigator` in Claude Code. It asks about your problem one question at a time and recommends skills in the order to use them.
+We recommend calling the navigator yourself: type `/besci-navigator` in Claude Code or Claude. It asks about your problem one question at a time and recommends skills in the order to use them. You can start with it, or ask your question first and call it later in the same conversation. [Getting started](/getting-started/#run-the-navigator-meta-skill) shows what to type in other tools.
 
-If you know what you want, say it. "Help me find out why parents miss the second dose" runs the barrier analysis skill, and "use `draft-survey-items` for our baseline survey" runs that skill by name.
+If you already know which skill you need, call it the same way, with `/draft-survey-items`, or in a sentence: "use `draft-survey-items` for our baseline survey".
 
 ## What a skill does in the conversation
 

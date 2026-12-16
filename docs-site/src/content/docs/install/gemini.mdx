@@ -1,0 +1,47 @@
+---
+title: Gemini
+description: Add skills to the Gemini app one at a time, and replace them when a new version is out.
+---
+
+import { Steps } from '@astrojs/starlight/components';
+import Screenshot from '../../../components/Screenshot.astro';
+import create from '../../../assets/install/gemini-create.webp';
+import save from '../../../assets/install/gemini-save.webp';
+import replace from '../../../assets/install/gemini-replace.webp';
+import call from '../../../assets/install/gemini-call.webp';
+
+Gemini can't install the whole library at once. You upload one skill at a time. Start with the navigator, then add the skills it recommends.
+
+## Install
+
+<Steps>
+
+1. Download the navigator: [besci-navigator.zip](https://besci-skills.ai/downloads/besci-navigator.zip). Don't unzip it.
+
+   For any other skill, open its page in the [catalog](https://besci-skills.ai/skills/), pick the **Gemini** tab under Install, and download the file there.
+
+2. In [Gemini](https://gemini.google.com), click **Customize** in the left sidebar and open **Skills**. Then click **Create → Upload**.
+
+   <Screenshot src={create} alt="The Skills tab of Customize in Gemini with the Create menu open, listing Create with Gemini, Create manually, and Upload." caption="Skills, with the Create menu open." marks={[[35.9, 2.8, 9.7, 14.3], [85.2, 40.7, 13.5, 14.3], [75.7, 84.3, 21.7, 11.8]]} />
+
+3. Click **files** and choose the file you downloaded. Gemini opens the skill so you can look it over. Click **Create**.
+
+   <Screenshot src={save} alt="The besci-navigator skill open in Gemini, showing its name and description, with a Create button at the top." caption="Check the skill, then click Create." marks={[[83.6, 0.4, 10.8, 10.5]]} />
+
+</Steps>
+
+## Get updates
+
+Gemini doesn't update skills on its own. To get a new version, download the skill again. Then go to **Customize → Skills**, click **⋯** next to the skill, and pick **Replace skill**. [What's new](https://besci-skills.ai/whats-new/) shows which skills have changed.
+
+<Screenshot src={replace} alt="The menu next to besci-navigator in Gemini, with Replace skill in the list." caption="Replace skill." marks={[[41.9, 5.5, 6.1, 11.4], [24.7, 68.2, 21.9, 8.6]]} />
+
+## Try it
+
+Start a new chat, type `@`, and pick **besci-navigator**. Then describe what you're working on.
+
+<Screenshot src={call} alt="The Gemini message box with @ typed and besci-navigator listed under Skills." caption="Type @ to see your skills." marks={[[3.4, 68.7, 93.2, 25.1]]} />
+
+## Gemini CLI
+
+Google ended Gemini CLI for personal accounts in June 2026. If your organization still has it, follow [Other AI agents](/install/other-tools/). Otherwise, use [Antigravity](/install/antigravity/).

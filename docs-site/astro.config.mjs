@@ -5,12 +5,16 @@ import starlight from '@astrojs/starlight';
 import starlightThemeNova from 'starlight-theme-nova';
 
 export default defineConfig({
-  site: 'https://besci-skills-docs.vercel.app',
+  site: 'https://docs.besci-skills.ai',
   trailingSlash: 'always',
-  // The docs open on Getting started. The old install overview now lives there too.
+  // The docs open on Getting started. The rest are old addresses, so links to them keep working.
   redirects: {
     '/': '/getting-started/',
     '/install/': '/getting-started/#install-the-skills',
+    '/update/': '/getting-started/#install-the-skills',
+    '/install/claude-desktop/': '/install/claude/',
+    '/install/codex-app/': '/install/chatgpt/',
+    '/install/codex-cli/': '/install/codex/',
   },
   integrations: [
     starlight({
@@ -24,6 +28,7 @@ export default defineConfig({
         replacesTitle: true,
       },
       plugins: [starlightThemeNova()],
+      routeMiddleware: './src/starlightRouteData.ts',
       customCss: ['./src/styles/custom.css'],
       social: [
         { icon: 'github', label: 'GitHub', href: 'https://github.com/agency-fund/besci-skills' },
@@ -34,18 +39,19 @@ export default defineConfig({
       lastUpdated: true,
       sidebar: [
         {
-          label: 'Start here',
-          items: ['getting-started', 'about'],
+          label: 'Introduction',
+          items: ['getting-started', 'about', 'about/team'],
         },
         {
-          label: 'Install',
+          label: 'Installation',
           items: [
             'install/claude-code',
-            'install/claude-desktop',
-            'install/codex-app',
-            'install/codex-cli',
+            'install/claude',
+            'install/codex',
+            'install/chatgpt',
+            'install/antigravity',
+            'install/gemini',
             'install/other-tools',
-            'update',
           ],
         },
         {

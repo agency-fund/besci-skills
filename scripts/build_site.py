@@ -26,11 +26,13 @@ import re
 import shutil
 import subprocess
 import sys
+import zipfile
 from typing import Dict, List, Optional, Tuple
 from urllib.parse import quote
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import besci_validate as v  # noqa: E402
+import skillzip  # noqa: E402
 
 from markdown_it import MarkdownIt  # noqa: E402
 
@@ -40,7 +42,7 @@ REPO = "agency-fund/besci-skills"
 GITHUB = f"https://github.com/{REPO}"
 # The docs site (docs-site/, built with Starlight and deployed as its own Vercel project)
 # holds the install, update, contribute, and about pages.
-DOCS_URL = os.environ.get("DOCS_URL", "https://besci-skills-docs.vercel.app").rstrip("/")
+DOCS_URL = os.environ.get("DOCS_URL", "https://docs.besci-skills.ai").rstrip("/")
 PLUGIN = "besci-skills"
 SITE_NAME = "Behavioral Science Skills"
 # The one-sentence description: home lede, footer, meta description, llms.txt.
@@ -324,7 +326,7 @@ def load_skills(taxonomy: dict) -> List[dict]:
         name = entry["name"] or os.path.basename(folder)
         entry["name"] = name
         entry["url"] = f"/skills/{name}/"
-        entry["download_url"] = f"{GITHUB}/releases/latest/download/{name}.skill"
+        entry["download_url"] = f"/downloads/{name}.zip"
         entry["source_url"] = f"{GITHUB}/tree/main/skills/{name}"
         dates = changelog_dates(sk.changelog)
         entry["latest_date"] = dates[0] if dates else ""
@@ -636,20 +638,23 @@ def copy_block(cmd: str, label: str = "") -> str:
 def install_tabs(key: str, skill: dict) -> str:
     """The install block on a skill page. One localStorage key so the user's tool choice follows them.
 
-    Claude Code, Claude Desktop, and Codex install the whole library as one
-    plugin (this skill included); the skills CLI can install just this skill."""
+    Most tools install the whole library as one plugin (this skill included);
+    Gemini and the skills CLI can take just this skill."""
     whole = "<p>Installs the whole library as one plugin, this skill included.</p>"
     tabs = [
         ("claude-code", "Claude Code", f"""{whole}
     {copy_block(f"/plugin marketplace add {REPO}", "1. Add the library (once)")}
-    {copy_block(f"/plugin install {PLUGIN}@{PLUGIN}", "2. Install it")}"""),
-        ("desktop", "Claude Desktop", f"""{whole}
-    <p>Open <strong>Customize → Plugins</strong>, click <strong>+ Add → Add marketplace</strong>, enter <code>{REPO}</code>, click <strong>Sync</strong>, then <strong>Add</strong> Behavioral Science Skills. Typing <code>/plugin</code> commands in the app only opens that window. <a href="{DOCS_URL}/install/claude-desktop/">Steps with screenshots</a>.</p>"""),
+    {copy_block(f"/plugin install {PLUGIN}@{PLUGIN}", "2. Install it")}
+    <p><a href="{DOCS_URL}/install/claude-code/">Turn on updates</a>.</p>"""),
+        ("desktop", "Claude", f"""{whole}
+    <p>Open <strong>Plugins</strong>, click <strong>Add → Add marketplace</strong>, enter <code>{REPO}</code>, and click <strong>Sync</strong>. Then click <strong>+</strong> on Behavioral Science Skills. <a href="{DOCS_URL}/install/claude/">Steps with screenshots</a>.</p>"""),
         ("codex", "Codex", f"""{whole}
-    <p>In the ChatGPT app: <strong>Customize → Plugins → Add → Add a marketplace</strong>, enter <code>{REPO}</code>, then click <strong>+</strong> next to besci-skills under <strong>Personal</strong>. <a href="{DOCS_URL}/install/codex-app/">Steps with screenshots</a>. In a terminal:</p>
     {copy_block(f"codex plugin marketplace add {REPO}", "1. Add the library (once)")}
     {copy_block(f"codex plugin add {PLUGIN}@{PLUGIN}", "2. Install it")}"""),
-        ("agents", "Cursor, Copilot…", f"""<p>Cursor, GitHub Copilot, Gemini CLI, OpenCode and others, through the <code>skills</code> CLI. Installs just this skill.</p>
+        ("chatgpt", "ChatGPT", f"""{whole}
+    <p>In the desktop app, open <strong>Plugins</strong>, click <strong>Add → Add a marketplace</strong>, enter <code>{REPO}</code>, then click <strong>+</strong> next to besci-skills under <strong>Personal</strong>. <a href="{DOCS_URL}/install/chatgpt/">Steps with screenshots</a>, for the app and the web.</p>"""),
+        ("gemini", "Gemini", f"""<p>Download <a href="{skill['download_url']}" download>{skill['name']}.zip</a>. In Gemini, open <strong>Customize → Skills</strong>, click <strong>Create → Upload</strong>, and choose the file. <a href="{DOCS_URL}/install/gemini/">Steps with screenshots</a>.</p>"""),
+        ("agents", "Other agents", f"""<p>Cursor, GitHub Copilot, OpenCode and others, through the <code>skills</code> CLI. Installs just this skill. For Antigravity, <a href="{DOCS_URL}/install/antigravity/">use its own command</a>.</p>
     {copy_block(f"npx skills add {REPO} --skill {skill['name']} -g")}"""),
     ]
     buttons, panels = [], []
@@ -962,7 +967,7 @@ def build_index(skills: List[dict], taxonomy: dict, workflows: List[dict]) -> No
   <div>
     <h2 id="install-h">Install in Claude Code</h2>
     <p>Run both, in order: the first adds the library, the second installs every skill. Then turn on auto-update to stay current.</p>
-    <p><a href="{DOCS_URL}/getting-started/#install-the-skills">Using Claude Desktop, Codex, or Cursor? Steps for every tool, with screenshots.</a></p>
+    <p><a href="{DOCS_URL}/getting-started/#install-the-skills">Using Claude, ChatGPT, Gemini, or another tool? See the steps for each.</a></p>
   </div>
   <div>
     {copy_block(f"/plugin marketplace add {REPO}", "1. Add the library (once)")}
@@ -1704,6 +1709,21 @@ def build_data(skills: List[dict], workflows: List[dict], taxonomy: dict) -> Non
 # Main
 # ---------------------------------------------------------------------------
 
+def build_downloads(skills: List[dict]) -> None:
+    """Zips for tools that only take uploads: one per skill (Gemini), and the whole plugin (ChatGPT on the web)."""
+    out = os.path.join(DIST, "downloads")
+    os.makedirs(out, exist_ok=True)
+    for s in skills:
+        skillzip.pack_folder(os.path.join(SKILLS_DIR, s["name"]), os.path.join(out, f"{s['name']}.zip"))
+    with zipfile.ZipFile(os.path.join(out, f"{PLUGIN}.zip"), "w", zipfile.ZIP_DEFLATED) as zf:
+        for name in (".claude-plugin/plugin.json", ".claude-plugin/marketplace.json", "LICENSE", "LICENSE-CONTENT.md"):
+            zf.write(os.path.join(ROOT, name), name)
+        for s in skills:
+            with zipfile.ZipFile(os.path.join(out, f"{s['name']}.zip")) as one:
+                for member in one.namelist():
+                    zf.writestr(f"skills/{member}", one.read(member))
+
+
 def main() -> int:
     taxonomy = v.load_taxonomy(os.path.join(ROOT, "taxonomy.yaml"))
     skills = load_skills(taxonomy)
@@ -1728,6 +1748,7 @@ def main() -> int:
     build_whats_new(skills)
     build_404()
     build_data(skills, workflows, taxonomy)
+    build_downloads(skills)
 
     n_err = sum(len(s["errors"]) for s in skills)
     print(f"Built {len(skills)} skill page(s) and {len(workflows)} workflow page(s) into {os.path.relpath(DIST, ROOT)}/")

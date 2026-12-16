@@ -1,0 +1,33 @@
+---
+title: Antigravity
+description: Install the skills in Google Antigravity with one command, and keep them up to date.
+---
+
+import Screenshot from '../../../components/Screenshot.astro';
+import call from '../../../assets/install/antigravity-call.webp';
+
+The plugin page inside Antigravity lists only plugins from Google and its partners, so you install this library with a command. The Antigravity app and the command-line tool then both have it.
+
+## Install
+
+Run this in a terminal:
+
+```sh
+agy plugin install https://github.com/agency-fund/besci-skills
+```
+
+If your terminal can't find `agy`, install the Antigravity command-line tool first. [Antigravity's docs](https://antigravity.google/docs) explain how.
+
+## Get updates
+
+Antigravity doesn't update the skills on its own. To get new versions, run the same command again. It replaces your copy with the latest one.
+
+```sh
+agy plugin install https://github.com/agency-fund/besci-skills
+```
+
+## Try it
+
+Start a new conversation, type `/besci-navigator`, and describe what you're working on. If the skills don't show up in the app, restart it.
+
+<Screenshot src={call} alt="The Antigravity message box with /besci-nav typed and besci-navigator at the top of the list." caption="The skills in the Antigravity app." marks={[[0.8, 2.5, 98.1, 13.2]]} />
