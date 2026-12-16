@@ -39,4 +39,4 @@ npx skills update -g
 
 ## Try it
 
-Ask your agent to "use besci-navigator" and describe what you're working on. See [Run your first skill](/getting-started/#run-your-first-skill).
+Ask your agent to "use besci-navigator" and describe what you're working on. See [Run the navigator](/getting-started/#run-the-navigator-meta-skill).

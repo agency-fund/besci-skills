@@ -39,11 +39,11 @@ export default defineConfig({
       lastUpdated: true,
       sidebar: [
         {
-          label: 'Start here',
+          label: 'Introduction',
           items: ['getting-started', 'about', 'about/team'],
         },
         {
-          label: 'Install',
+          label: 'Installation',
           items: [
             'install/claude-code',
             'install/claude',

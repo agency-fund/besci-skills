@@ -35,4 +35,4 @@ codex plugin marketplace upgrade besci-skills
 
 ## Try it
 
-Type `$besci-navigator` and describe what you're working on. `/skills` lists every skill you have. See [Run your first skill](/getting-started/#run-your-first-skill).
+Type `$besci-navigator` and describe what you're working on. `/skills` lists every skill you have. See [Run the navigator](/getting-started/#run-the-navigator-meta-skill).

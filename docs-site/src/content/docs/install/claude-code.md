@@ -51,4 +51,4 @@ Claude Code then checks for new versions in the background each time you use it.
 
 ## Try it
 
-Type `/besci-navigator` and describe what you're working on. See [Run your first skill](/getting-started/#run-your-first-skill).
+Type `/besci-navigator` and describe what you're working on. See [Run the navigator](/getting-started/#run-the-navigator-meta-skill).
