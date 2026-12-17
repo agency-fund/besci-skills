@@ -181,7 +181,7 @@ GOOD_REVIEW = {
 # ---------------------------------------------------------------------------
 
 def test_policy() -> None:
-    ok(c.can_review("michael@agency.fund") and c.can_review("a.b@irrationallabs.com"), "TAF and IL addresses may review")
+    ok(c.can_review("admin@agency.fund") and c.can_review("a.b@irrationallabs.com"), "TAF and IL addresses may review")
     ok(c.can_review("Someone@AGENCY.FUND"), "domain check ignores case")
     ok(not c.can_review("x@sub.agency.fund") and not c.can_review("x@agency.fund.evil.com"), "subdomains and lookalikes may not review")
     ok(not c.can_review("x@gmail.com") and not c.can_review("agency.fund") and not c.can_review(""), "other and malformed addresses may not review")
@@ -189,8 +189,8 @@ def test_policy() -> None:
     os.environ["REVIEWER_EMAILS"] = "Expert@University.edu"
     ok(c.can_review("expert@university.edu") and c.org_for("expert@university.edu")[0] == "Guest", "REVIEWER_EMAILS adds individual reviewers")
     os.environ.pop("REVIEWER_EMAILS")
-    os.environ["ADMIN_EMAILS"] = "michael@agency.fund"
-    ok(c.is_admin("Michael@agency.fund") and not c.is_admin("x@agency.fund") and c.is_admin("x@agency.fund", True), "admins from ADMIN_EMAILS or the database flag")
+    os.environ["ADMIN_EMAILS"] = "admin@agency.fund"
+    ok(c.is_admin("Admin@agency.fund") and not c.is_admin("x@agency.fund") and c.is_admin("x@agency.fund", True), "admins from ADMIN_EMAILS or the database flag")
     os.environ.pop("ADMIN_EMAILS")
 
 
@@ -369,8 +369,8 @@ def test_ratings() -> None:
     pat_id = next(r["id"] for r in db.tables["besci_ratings"] if r["anonymous"])
     jane_id = next(r["id"] for r in db.tables["besci_ratings"] if not r["anonymous"])
     ok(ratings.moderate(jane, {"id": pat_id, "hidden": True}, db)[0] == 403, "non-admins can't hide comments")
-    os.environ["ADMIN_EMAILS"] = "michael@agency.fund"
-    admin = session_for("michael@agency.fund", db)
+    os.environ["ADMIN_EMAILS"] = "admin@agency.fund"
+    admin = session_for("admin@agency.fund", db)
     ok(ratings.moderate(admin, {"id": pat_id, "hidden": True}, db)[0] == 200, "an admin hides a comment")
     data = ratings.get_ratings({"skill": skill}, None, db)[1]
     ok(len(data["comments"]) == 1 and data["count"] == 2 and data["average"] == 3.5, "a hidden comment leaves the page but its stars still count")
