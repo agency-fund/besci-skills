@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.8.1 - 2026-12-17
+Published after review by an internal expert panel from The Agency Fund and Irrational Labs. The skill's instructions are unchanged.
+
 ## 0.8.0 - 2026-12-14
 The first reply says which version of the navigator is running and when it was last updated, through the version line every library skill now carries. Edited with Claude.
 

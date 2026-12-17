@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.7.1 - 2026-12-17
+Published after review by an internal expert panel from The Agency Fund and Irrational Labs. The skill's instructions are unchanged.
+
 ## 0.7.0 - 2026-12-14
 Drafts and revisions carry the version line under the frontmatter: the version and the date of the top changelog entry, which a skill says once in its first reply. The bundled spec, checklist, template, and validator describe and check it (E057), and the creator says its own version in its first reply. Edited with Claude.
 

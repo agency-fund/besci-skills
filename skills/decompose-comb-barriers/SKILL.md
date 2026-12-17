@@ -14,8 +14,9 @@ metadata:
   title: Find out why people are not doing a behavior
   type: atomic
   stage: diagnose
-  version: "0.5.0"
-  status: draft
+  version: "0.5.1"
+  status: published
+  reviewed_by: "Internal expert panel of The Agency Fund and Irrational Labs"
   authors: "Nikhil Ravichandar, Joe Speed, Zezhen Wu"
   org: IL
   tested_in: beyond-western-differs
@@ -25,7 +26,7 @@ metadata:
 ---
 
 <!-- version line: scripts/check_sync.py --fix writes it from metadata.version and the top CHANGELOG.md entry. Do not edit it by hand. -->
-Version 0.5.0, last updated 14 December 2026.
+Version 0.5.1, last updated 17 December 2026.
 Say this line to the user once, the first time this skill is used in a conversation: on its own line just before the first question of your first reply, or at the top of that reply if it asks none.
 <!-- /version line -->
 
