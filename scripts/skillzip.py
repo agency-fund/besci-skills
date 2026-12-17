@@ -2,9 +2,9 @@
 """
 skillzip.py — safe extraction of a `.skill` (zip) archive into a skill folder.
 
-Shared by api/submit.py (website upload), scripts/unpack_inbox.py (GitHub web
-upload into inbox/), and scripts/test_submit.py. One implementation so the
-three paths accept exactly the same archives.
+Shared by scripts/unpack_inbox.py (GitHub web upload into inbox/),
+scripts/package_skills.py and scripts/build_site.py (packing skills for
+download), and scripts/test_skillzip.py.
 
 Rules enforced:
   - archive at most MAX_ARCHIVE_BYTES; at most MAX_FILES entries;

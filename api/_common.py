@@ -1,8 +1,8 @@
 """
 api/_common.py: what the site's server functions share.
 
-Vercel does not turn files starting with "_" into routes. api/submit.py,
-api/auth.py, api/review.py, api/reviews.py, api/ratings.py and api/health.py
+Vercel does not turn files starting with "_" into routes. api/auth.py,
+api/review.py, api/reviews.py, api/ratings.py and api/health.py
 import this module.
 
 - Policy: who may file expert reviews and who may moderate ratings. Worked out
@@ -331,62 +331,11 @@ class GitHub:
                 body = {"message": raw.decode("utf-8", errors="replace")[:500]}
             return exc.code, body
 
-    # --- used by the upload function (api/submit.py) ---
-    def base_sha(self, branch: str) -> str:
-        status, body = self._req("GET", f"/git/ref/heads/{branch}")
-        if status != 200:
-            raise RuntimeError(f"Could not read base branch '{branch}': {body.get('message', status)}")
-        return body["object"]["sha"]
-
-    def branch_exists(self, name: str) -> bool:
-        status, _ = self._req("GET", f"/git/ref/heads/{name}")
-        return status == 200
-
-    def create_branch(self, name: str, sha: str) -> None:
-        status, body = self._req("POST", "/git/refs", {"ref": f"refs/heads/{name}", "sha": sha})
-        if status not in (200, 201):
-            raise RuntimeError(f"Could not create branch: {body.get('message', status)}")
-
-    def create_blob_b64(self, b64: str) -> str:
-        status, body = self._req("POST", "/git/blobs", {"content": b64, "encoding": "base64"})
-        if status not in (200, 201):
-            raise RuntimeError(f"Could not upload a file: {body.get('message', status)}")
-        return body["sha"]
-
-    def create_tree(self, base_tree: str, entries: List[Dict[str, str]]) -> str:
-        resolved = []
-        for e in entries:
-            if "_binary_b64" in e:
-                resolved.append({"path": e["path"], "mode": e["mode"], "type": "blob", "sha": self.create_blob_b64(e["_binary_b64"])})
-            else:
-                resolved.append({"path": e["path"], "mode": e["mode"], "type": "blob", "content": e["content"]})
-        status, body = self._req("POST", "/git/trees", {"base_tree": base_tree, "tree": resolved})
-        if status not in (200, 201):
-            raise RuntimeError(f"Could not build the commit tree: {body.get('message', status)}")
-        return body["sha"]
-
-    def create_commit(self, message: str, tree: str, parent: str) -> str:
-        status, body = self._req("POST", "/git/commits", {"message": message, "tree": tree, "parents": [parent]})
-        if status not in (200, 201):
-            raise RuntimeError(f"Could not create the commit: {body.get('message', status)}")
-        return body["sha"]
-
-    def update_ref(self, branch: str, sha: str) -> None:
-        status, body = self._req("PATCH", f"/git/refs/heads/{branch}", {"sha": sha, "force": False})
-        if status != 200:
-            raise RuntimeError(f"Could not move the branch: {body.get('message', status)}")
-
-    def open_pr(self, title: str, head: str, base: str, body_md: str) -> dict:
-        status, body = self._req("POST", "/pulls", {"title": title, "head": head, "base": base, "body": body_md})
-        if status not in (200, 201):
-            raise RuntimeError(f"Could not open the pull request: {body.get('message', status)}")
-        return body
-
+    # --- used by expert reviews (api/review.py, api/reviews.py) ---
     def add_labels(self, number: int, labels: List[str]) -> None:
         # Best effort: labels are cosmetic; callers ignore failures.
         self._req("POST", f"/issues/{number}/labels", {"labels": labels})
 
-    # --- used by expert reviews (api/review.py, api/reviews.py) ---
     def ensure_label(self, name: str, color: str, description: str = "") -> None:
         status, _ = self._req("GET", f"/labels/{urllib.parse.quote(name, safe='')}")
         if status == 404:

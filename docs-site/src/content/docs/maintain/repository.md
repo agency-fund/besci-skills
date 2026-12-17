@@ -45,7 +45,7 @@ uv run scripts/check_sync.py [--fix]       # bundled copies match their sources
 uv run scripts/snapshot_catalog.py         # refresh the navigator's catalog
 uv run scripts/build_site.py               # build the library site into site/dist/
 uv run scripts/package_skills.py           # build .skill files into dist/
-uv run python scripts/test_submit.py       # upload function tests, no network
+uv run python scripts/test_skillzip.py      # .skill packing and unpacking tests
 uv run python scripts/test_feedback.py     # sign-in and review tests, no network
 ```
 

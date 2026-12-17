@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.7.2 - 2026-12-17
+The hand-over step no longer points authors to the website's upload page, which was removed; it names the `inbox/` folder on GitHub instead. Edited with Claude.
+
 ## 0.7.1 - 2026-12-17
 Published after review by an internal expert panel from The Agency Fund and Irrational Labs. The skill's instructions are unchanged.
 

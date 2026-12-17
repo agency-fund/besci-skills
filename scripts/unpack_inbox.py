@@ -3,7 +3,7 @@
 unpack_inbox.py — move .skill/.zip archives dropped in inbox/ into skills/<name>/.
 
 Used by .github/workflows/inbox.yml on pull requests that touch inbox/.
-Same safety rules as the website upload (scripts/skillzip.py). Prints a
+Safety rules live in scripts/skillzip.py. Prints a
 plain-language summary and writes a machine-readable result to --result.
 
 Exit 0 when every archive unpacked (or there was nothing to do), 1 when any

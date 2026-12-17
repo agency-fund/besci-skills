@@ -66,7 +66,7 @@ Send the `.skill` file to a [maintainer](https://github.com/agency-fund/besci-sk
 
 ### Upload it without git
 
-Use the [upload form](https://besci-skills.ai/upload/) on the library site with a contributor key from a maintainer. Or open the [`inbox/` folder](https://github.com/agency-fund/besci-skills/tree/main/inbox) on GitHub, choose **Add file → Upload files**, drop the `.skill` file, and pick **Create a new branch for this commit and start a pull request**. Either way, a bot unpacks it into `skills/<name>/`, runs the validator, and posts the report on the pull request.
+Open the [`inbox/` folder](https://github.com/agency-fund/besci-skills/tree/main/inbox) on GitHub, choose **Add file → Upload files**, drop the `.skill` file, and pick **Create a new branch for this commit and start a pull request**. A bot unpacks it into `skills/<name>/`, runs the validator, and posts the report on the pull request.
 
 ### Open a pull request yourself
 

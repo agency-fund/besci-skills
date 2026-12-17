@@ -587,7 +587,6 @@ def layout(title: str, description: str, body: str, path: str, extra_head: str =
         <a href="/whats-new/">What's new</a>
         <a href="/feed.xml">RSS feed</a>
         <a href="/propose/">Propose a skill</a>
-        <a href="/upload/">Upload a skill</a>
         <a href="{DOCS_URL}/use/cite/">How to cite</a>
         <a href="{GITHUB}/blob/main/DISCLOSURE.md" rel="noopener">Disclosure</a>
         <a href="{GITHUB}/blob/main/GOVERNANCE.md" rel="noopener">Governance</a>
@@ -596,7 +595,7 @@ def layout(title: str, description: str, body: str, path: str, extra_head: str =
       </nav>
     </div>
     <div class="footer-bottom">
-      <span>Skill content is licensed <a href="{GITHUB}/blob/main/LICENSE-CONTENT.md" rel="noopener">CC BY 4.0</a> and code is <a href="{GITHUB}/blob/main/LICENSE" rel="noopener">MIT</a>.</span>
+      <span>Skill content is licensed under <a href="{GITHUB}/blob/main/LICENSE-CONTENT.md" rel="noopener">CC BY 4.0</a>, and all code is licensed under the <a href="{GITHUB}/blob/main/LICENSE" rel="noopener">MIT License</a>.</span>
       <span class="footer-orgs"><a href="https://agency.fund" rel="noopener">The Agency Fund</a><a href="https://irrationallabs.com" rel="noopener">Irrational Labs</a></span>
     </div>
   </div>
@@ -911,7 +910,6 @@ def install_skills_cmd(names: List[str]) -> str:
 
 def build_index(skills: List[dict], taxonomy: dict, workflows: List[dict]) -> None:
     by_name = {s["name"]: s for s in skills}
-    n_skills = len(skills)
 
     tiles = []
     for w in workflows[:4]:
@@ -935,7 +933,7 @@ def build_index(skills: List[dict], taxonomy: dict, workflows: List[dict]) -> No
 <section class="section" aria-labelledby="stages-h">
   <div class="section-head">
     <h2 id="stages-h">Where are you in the project?</h2>
-    <p>Skills are grouped by project stage. Pick one to see what's in it.</p>
+    <p>We created a few skills for each important stage in a behavioral science project. Pick one to see what's in it.</p>
   </div>
   {stage_flow(skills, taxonomy, by_name)}
 </section>
@@ -943,7 +941,7 @@ def build_index(skills: List[dict], taxonomy: dict, workflows: List[dict]) -> No
 <section class="section" aria-labelledby="teaser-h">
   <div class="section-head">
     <h2 id="teaser-h">See which skills feed into each other</h2>
-    <p>Some skills produce something another skill takes in. A barrier diagnosis, for example, is what lever selection starts from. The map draws these links for all {n_skills} skills.</p>
+    <p>Some skills produce an output that another skill takes in as an input. Open the skill map and see how existing skills connect with each other.</p>
   </div>
   {map_teaser(by_name, taxonomy)}
   <p class="section-actions"><a class="btn-secondary" href="/map/">{ICONS['map']} Open the skill map</a></p>
@@ -952,7 +950,7 @@ def build_index(skills: List[dict], taxonomy: dict, workflows: List[dict]) -> No
 <section class="section" aria-labelledby="wf-h">
   <div class="section-head">
     <h2 id="wf-h">Connect multiple skills to create a workflow</h2>
-    <p>A workflow runs several skills in order for a bigger job and marks where your team has to decide.</p>
+    <p>A workflow combines multiple atomic skills in a logical manner for a bigger task.</p>
   </div>
   <ul class="wf-grid">{''.join(tiles)}</ul>
   <p class="section-actions"><a class="btn-secondary" href="/workflows/">All workflows</a> <a class="btn-ghost" href="/workflows/build/">Build your own {ICONS['arrow']}</a></p>
@@ -960,12 +958,12 @@ def build_index(skills: List[dict], taxonomy: dict, workflows: List[dict]) -> No
 
 <section class="section install-band" aria-labelledby="install-h">
   <div>
-    <h2 id="install-h">Install in Claude Code</h2>
-    <p>Run both, in order: the first adds the library, the second installs every skill. Then turn on auto-update to stay current.</p>
+    <h2 id="install-h">Install the skills</h2>
+    <p>Add the skills library to your favorite AI tool.</p>
     <p><a href="{DOCS_URL}/getting-started/#install-the-skills">Using Claude, ChatGPT, Gemini, or another tool? See the steps for each.</a></p>
   </div>
   <div>
-    {copy_block(f"/plugin marketplace add {REPO}", "1. Add the library (once)")}
+    {copy_block(f"/plugin marketplace add {REPO}", "In Claude Code: 1. Add the library (once)")}
     {copy_block(f"/plugin install {PLUGIN}@{PLUGIN}", "2. Install it")}
   </div>
 </section>
@@ -1039,7 +1037,7 @@ def build_map() -> None:
     body = f"""
 <div class="page-head map-head">
   <h1>Skill map</h1>
-  <p class="lede">An arrow from one skill to another means the first one's output can feed the second. The links are suggestions for putting skills together into a workflow, not rules: you can bring any input from your own work, and use any skill on its own.</p>
+  <p class="lede">Skills can be connected with each other to create a workflow. Explore this skill map to see what skills are recommended to be connected with one another.</p>
   <div class="map-tools">
     <label class="search map-search"><span class="sr-only">Find a skill on the map</span>{ICONS['search']}
       <input type="search" id="map-q" placeholder="Find a skill" autocomplete="off" spellcheck="false"></label>
@@ -1479,7 +1477,7 @@ def build_workflows(workflows: List[dict], skills: List[dict], taxonomy: dict) -
     body = f"""
 <div class="page-head">
   <h1>Workflows</h1>
-  <p class="lede">A workflow is a set of skills for a bigger job. It says which run first, which can run side by side, and where a person has to decide.</p>
+  <p class="lede">A workflow connects a set of skills in a logical order for a bigger task.</p>
 </div>
 <ul class="wf-list">{''.join(items)}</ul>
 <p class="muted">Want to write one for the library? Start from <a href="{GITHUB}/blob/main/workflows/WORKFLOW-TEMPLATE.md" rel="noopener">the workflow template</a>.</p>
@@ -1521,9 +1519,9 @@ def build_workflow_builder() -> None:
 <div class="page-head">
   <p class="breadcrumb"><a href="/workflows/">workflows</a><span aria-hidden="true">/</span><span>build</span></p>
   <h1>Build a workflow</h1>
-  <p class="lede">Put your skills in order. Between steps you'll see what each skill passes on, or a note where nothing does.</p>
+  <p class="lede">Build a workflow by connecting skills in a logical order.</p>
 </div>
-<div class="builder" id="builder" data-repo="{E(REPO)}" data-plugin="{E(PLUGIN)}" data-github="{E(GITHUB)}">
+<div class="builder" id="builder" data-repo="{E(REPO)}" data-plugin="{E(PLUGIN)}" data-github="{E(GITHUB)}" data-docs="{E(DOCS_URL)}">
   <p class="builder-loading muted">Loading…</p>
 </div>
 <noscript><p class="note">The workflow builder needs JavaScript. You can still browse the <a href="/workflows/">workflows</a> and <a href="/skills/">skills</a>.</p></noscript>
@@ -1538,56 +1536,39 @@ def build_propose(taxonomy: dict) -> None:
         f'<option value="{E(str(x.get("id")))}">{E(str(x.get("label")))}: {E(str(x.get("description", "")))}</option>'
         for x in taxonomy.get("stages", []) if isinstance(x, dict)
     )
+    verbs = ",".join(str(v) for v in taxonomy.get("verbs", []))
+    sources_url = f"{GITHUB}/blob/main/docs/canonical-sources.md"
     body = f"""
 <div class="page-head">
   <h1>Propose a skill</h1>
-  <p class="lede">Fill this in and it opens a pre-filled GitHub issue (you need a GitHub account to submit it). A maintainer confirms the idea is atomic before you write the skill, so nobody drafts something that would be sent back.</p>
+  <p class="lede">The library is open source, so anyone can write a skill and <a href="{DOCS_URL}/contribute/write-a-skill/">open a pull request</a> on GitHub. We recommend using the <a href="/skills/besci-skill-creator/">besci-skill-creator</a> skill to help: it interviews you about your method and builds a skill that follows the library's rules.</p>
+  <p class="lede">If you have an idea to contribute, fill out the form below. Submitting it opens a pre-filled GitHub issue (GitHub account required), and a maintainer will review your proposal and respond there.</p>
 </div>
-<form id="propose-form" class="form" data-repo="{E(REPO)}">
-  <label>Title <span class="muted">(human-readable, e.g. "COM-B barrier decomposer")</span>
-    <input type="text" name="title" required maxlength="120"></label>
-  <label>What it does <span class="muted">(one sentence, no "and")</span>
+<form id="propose-form" class="form" data-repo="{E(REPO)}" data-verbs="{E(verbs)}">
+  <label>Skill name <span class="muted">Lowercase words joined by hyphens, starting with a verb, like decompose-comb-barriers. If one verb can't cover it, you probably have two skills. Meta-skill names start with besci- instead.</span>
+    <input type="text" name="name" required maxlength="64" placeholder="draft-something-specific" pattern="[a-z]+(-[a-z0-9]+)*" autocomplete="off"></label>
+  <label>What it does <span class="muted">One sentence, without "and".</span>
     <input type="text" name="what" required maxlength="300"></label>
-  <label>Stage
-    <select name="stage" required><option value="">Choose a stage</option>{stage_opts}</select></label>
-  <label>Why it is atomic <span class="muted">(what it takes in, what it produces, what it deliberately does not do)</span>
-    <textarea name="atomicity" rows="4" required></textarea></label>
-  <label>Evidence base <span class="muted">(the framework, paper, or practice it draws on; a citation or link if you have one)</span>
-    <textarea name="evidence" rows="4" required></textarea></label>
-  <label>Your name and organization
-    <input type="text" name="contact" required maxlength="120"></label>
-  <p><button class="btn" type="submit">Open the pre-filled GitHub issue {ICONS['arrow']}</button></p>
-  <p class="muted">Opens in a new tab. If GitHub drops some fields, paste them into the issue by hand.</p>
+  <label>Stage <span class="muted">Where in a project people would use it.</span>
+    <select name="stage" required><option value="">Choose a stage</option>{stage_opts}<option value="meta">Meta-skill: Works on the library itself, like finding, creating, or evaluating skills.</option></select></label>
+  <label>When would someone use it? <span class="muted">Optional. Describe a situation where this skill would help: who is asking, what they're working on, and what they'd want from the AI.</span>
+    <textarea name="scenario" rows="4"></textarea></label>
+  <label>Does a framework name it as a step or tool? <span class="muted">Optional. If a framework, guide, or textbook treats this task as an important step or tool, say which one. The library's <a href="{sources_url}" rel="noopener">canonical sources</a> are a good place to look, but the list will grow, so name any source you think fits.</span>
+    <textarea name="sources" rows="3"></textarea></label>
+  <label>Evidence base <span class="muted">Optional. The main reviews or studies, with a DOI or link for each. If you know where they were run (only in wealthy Western countries, or elsewhere too), say so.</span>
+    <textarea name="evidence" rows="4"></textarea></label>
+  <label>Will you write it? <span class="muted">Optional.</span>
+    <select name="claim"><option value="">Choose one</option><option>Yes, I'll write it</option><option>No, I'm suggesting it for someone else</option></select></label>
+  <label>Your name <span class="muted">Optional.</span>
+    <input type="text" name="contact" maxlength="120" autocomplete="name"></label>
+  <label>Your organization <span class="muted">Optional.</span>
+    <input type="text" name="org" maxlength="120" autocomplete="organization"></label>
+  <label>Anything else <span class="muted">Optional. Other context, open questions, or anything you'd like a maintainer to know.</span>
+    <textarea name="other" rows="4"></textarea></label>
+  <p><button class="btn" type="submit">Submit</button></p>
 </form>
 """
-    page("/propose/", "Propose a skill", "Propose an atomic behavioral-science skill via a pre-filled GitHub issue.", body)
-
-
-def build_upload() -> None:
-    body = f"""
-<div class="page-head">
-  <h1>Upload a skill</h1>
-  <p class="lede">Upload the <code>.skill</code> file that <code>besci-skill-creator</code> gave you. We validate it, unpack it into <code>skills/</code>, and open a pull request for a maintainer to review. You get a link to the pull request and the validator's report.</p>
-</div>
-<form id="upload-form" class="form" enctype="multipart/form-data" method="post" action="/api/submit">
-  <label>Contributor key
-    <input type="password" name="contributor_key" required autocomplete="off">
-    <span class="muted">Given to TAF and IL staff during Phase 1. Ask a maintainer if you need one.</span></label>
-  <label>Your name <input type="text" name="author_name" required maxlength="120"></label>
-  <label>Your GitHub handle <span class="muted">(optional, to be credited on the commit)</span>
-    <input type="text" name="author_github" maxlength="60" pattern="[A-Za-z0-9-]*"></label>
-  <label>Organization
-    <select name="org" required><option value="TAF">The Agency Fund</option><option value="IL">Irrational Labs</option><option value="community">Community</option></select></label>
-  <label>Skill file <span class="muted">(.skill or .zip, under 10 MB, one skill folder inside)</span>
-    <input type="file" name="file" accept=".skill,.zip" required></label>
-  <label class="check"><input type="checkbox" name="disclosure_ack" value="yes" required>
-    <span>I have read the <a href="{GITHUB}/blob/main/DISCLOSURE.md" rel="noopener" target="_blank">disclosure</a> and understand my skill content will be processed by third-party AI systems when others use it.</span></label>
-  <p><button class="btn" type="submit" id="upload-submit">Validate and open a pull request</button> <span id="upload-spinner" class="spinner" hidden aria-hidden="true"></span></p>
-</form>
-<div id="upload-result" aria-live="polite"></div>
-<p class="muted">Prefer not to use the form? Open <a href="{GITHUB}/tree/main/inbox" rel="noopener"><code>inbox/</code></a> on GitHub and use <em>Add file → Upload files</em>; the same validator runs on the pull request.</p>
-"""
-    page("/upload/", "Upload a skill", "Upload a .skill file; it is validated and turned into a pull request.", body)
+    page("/propose/", "Propose a skill", "Suggest a behavioral-science skill for the library through a pre-filled GitHub issue.", body)
 
 
 def build_whats_new(skills: List[dict]) -> None:
@@ -1603,7 +1584,7 @@ def build_whats_new(skills: List[dict]) -> None:
     body = f"""
 <div class="page-head">
   <h1>What's new</h1>
-  <p class="lede">Recent skill changes, newest first. Each change bumps the skill's version, so a project can cite the exact version it used. The <a href="/feed.xml">RSS feed</a> announces new releases.</p>
+  <p class="lede">See the most recent updates to the library here. Also check the <a href="/feed.xml">RSS feed</a> for new releases.</p>
 </div>
 <ul class="news">{''.join(items) or '<li class="muted">Nothing yet.</li>'}</ul>
 """
@@ -1703,7 +1684,7 @@ def build_data(skills: List[dict], workflows: List[dict], taxonomy: dict) -> Non
     )
     write("feed.xml", feed)
 
-    urls = ["/", "/skills/", "/map/", "/workflows/", "/workflows/build/", "/propose/", "/upload/", "/whats-new/"]
+    urls = ["/", "/skills/", "/map/", "/workflows/", "/workflows/build/", "/propose/", "/whats-new/"]
     urls += [s["url"] for s in skills] + [w["url"] for w in workflows]
     sitemap = (
         '<?xml version="1.0" encoding="UTF-8"?>\n'
@@ -1754,7 +1735,6 @@ def main() -> int:
     build_workflows(workflows, skills, taxonomy)
     build_workflow_builder()
     build_propose(taxonomy)
-    build_upload()
     build_whats_new(skills)
     build_404()
     build_data(skills, workflows, taxonomy)

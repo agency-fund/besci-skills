@@ -196,10 +196,10 @@
     tray.innerHTML =
       '<div class="wt-bar"><span class="wt-title">Your workflow <span>' + n + " skill" + (n === 1 ? "" : "s") + "</span></span>" +
       '<ol class="wt-chips" aria-hidden="true">' + chips + "</ol>" +
-      '<div class="wt-actions"><button class="btn-ghost btn-sm wt-toggle" type="button" aria-expanded="' + trayOpen + '" aria-controls="wt-list">' + (trayOpen ? "Done" : "Edit order") + "</button>" +
+      '<div class="wt-actions"><button class="btn-ghost btn-sm wt-toggle" type="button" aria-expanded="' + trayOpen + '" aria-controls="wt-list">' + (trayOpen ? "Done" : "Edit") + "</button>" +
       '<a class="btn btn-sm" href="/workflows/build/">Build ' + ic("arrow-right") + "</a></div></div>" +
       '<ol class="wt-list" id="wt-list" aria-label="Skills in your workflow"' + (trayOpen ? "" : " hidden") + ">" + rows + "</ol>" +
-      '<div class="wt-foot"' + (trayOpen ? "" : " hidden") + '><span>Drag a row or use the arrows.</span><button class="link-quiet wt-clear" type="button">Clear</button></div>';
+      '<div class="wt-foot"' + (trayOpen ? "" : " hidden") + '><span>Drag a row or use the arrows.</span><button class="btn-ghost btn-sm wt-clear" type="button">Clear</button></div>';
     restoreFocus(tray);
   }
   api.onChange(renderTray);
@@ -286,7 +286,7 @@
 
   function renderBuilder() {
     if (!builder) return;
-    var repo = builder.getAttribute("data-repo"), plugin = builder.getAttribute("data-plugin"), gh = builder.getAttribute("data-github");
+    var repo = builder.getAttribute("data-repo"), plugin = builder.getAttribute("data-plugin"), gh = builder.getAttribute("data-github"), docs = builder.getAttribute("data-docs") || "";
     if (!list.length) {
       builder.innerHTML = '<div class="builder-empty"><p>Nothing here yet. Add skills from the Skills page or the map.</p>' +
         '<p class="b-row b-row-center"><a class="btn" href="/skills/">Browse skills</a> <a class="btn-secondary" href="/map/">Open the map</a></p></div>';
@@ -317,10 +317,11 @@
         '<p class="muted">Add more from the <a href="/skills/">Skills page</a> or <a href="/map/">the map</a>.</p>' +
       "</div>" +
       '<aside class="builder-side">' +
-        '<section class="b-box"><h2>Install these skills</h2><p>In Claude Code, one plugin includes all of them.</p>' +
+        '<section class="b-box"><h2>Install the library</h2>' +
+          "<p>If you haven't yet, we recommend installing the whole library rather than only the skills in this workflow. In Claude Code, run these two commands:</p>" +
           copyRow("/plugin marketplace add " + repo) + copyRow("/plugin install " + plugin + "@" + plugin) +
-          "<h3>Cursor, Copilot and others</h3>" + copyRow("npx skills add " + repo + " " + list.map(function (x) { return "--skill " + x; }).join(" "), true) +
-          '<h3>Gemini</h3><p class="muted">Upload each file under Customize, Skills.</p><ul class="b-downloads">' + downloads + "</ul></section>" +
+          '<p>Using another AI tool? <a href="' + esc(docs) + '/getting-started/#install-the-skills">Getting started</a> has the steps for each one.</p>' +
+          '<h3>Or download only these skills</h3><p class="muted">Each skill is a .zip file you can upload to your AI tool.</p><ul class="b-downloads">' + downloads + "</ul></section>" +
         '<section class="b-box"><h2>Run it</h2><p>Paste this into your assistant.</p>' + copyRow(runPrompt(name), true) + "</section>" +
         '<section class="b-box"><h2>Share it</h2><p>The link opens this list in the builder.</p><div class="b-row">' +
           '<button class="btn-secondary btn-sm" type="button" id="b-share">' + ic("link-simple") + ' <span>Copy link</span></button>' +

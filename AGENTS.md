@@ -18,7 +18,7 @@ uv run scripts/check_sync.py [--fix]     # bundled copies match their sources
 uv run scripts/snapshot_catalog.py       # regenerates the navigator's catalog
 uv run scripts/build_site.py             # site/dist/ (gitignored)
 uv run scripts/package_skills.py         # dist/*.skill (gitignored)
-uv run python scripts/test_submit.py     # upload-endpoint tests, no network
+uv run python scripts/test_skillzip.py   # .skill packing and unpacking tests
 uv run python scripts/test_feedback.py   # sign-in and expert-review tests, no network
 cd docs-site && npm ci && npm run build  # docs site (Node 24); npm run dev to preview
 ```
@@ -51,10 +51,10 @@ CI runs the validator, the sync check, the site build, packaging, test_feedback,
 | `workflows/` | workflow files and template |
 | `template/skill-template/` | the starting point for a new skill |
 | `taxonomy.yaml` | stages, types, statuses, where-tested values, verbs, io types, suggested tags |
-| `scripts/` | validator, sync check, site builder, snapshot, packager, zip safety, inbox unpacker, submit tests |
+| `scripts/` | validator, sync check, site builder, snapshot, packager, zip safety, inbox unpacker, tests |
 | `site/src/` | site assets; the builder generates pages from skills |
 | `docs-site/` | the docs site (Starlight with the Nova theme): getting started, install, use, contribute, about, and maintainer pages in Markdown under `src/content/docs/`; its own Vercel project |
-| `api/` | the site's server functions on Vercel: upload (`submit.py`), Google sign-in (`auth.py`), expert reviews (`review.py`, `reviews.py`), ratings (`ratings.py`), database check (`health.py`); `_common.py` and `_review_issue.py` are shared code; `schema.sql` is the Supabase schema |
+| `api/` | the site's server functions on Vercel: Google sign-in (`auth.py`), expert reviews (`review.py`, `reviews.py`), ratings (`ratings.py`), database check (`health.py`); `_common.py` and `_review_issue.py` are shared code; `schema.sql` is the Supabase schema |
 | `.claude-plugin/` | marketplace and plugin manifests; one plugin, all skills |
 | `.github/` | CI, inbox unpack, snapshot commit, release zips, PR and issue templates |
 | `docs/` | the skill spec, canonical sources, taxonomy, and expert reviews (`citing.md` points to the docs site) |

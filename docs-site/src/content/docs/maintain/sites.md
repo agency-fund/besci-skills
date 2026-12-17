@@ -38,7 +38,6 @@ The library site has a few Python functions in `api/`, which Vercel runs on requ
 
 | Function | What it does |
 |---|---|
-| `submit.py` | Takes a `.skill` file from the upload form, checks the contributor key, validates it, and opens a pull request. |
 | `auth.py` | Signs people in with Google and keeps a session cookie. |
 | `review.py` | Files an expert review as a GitHub issue. |
 | `reviews.py` | Lists every expert review, grouped by skill, for the skill pages. |
@@ -56,8 +55,7 @@ They need these environment variables, set in the `besci-skills` Vercel project:
 | `REVIEWER_EMAILS` | Extra individual reviewers, comma-separated. |
 | `ADMIN_EMAILS` | People who may hide or delete ratings. |
 | `SUPABASE_URL`, `SUPABASE_SECRET_KEY` | The database. |
-| `GITHUB_TOKEN`, `GITHUB_REPO` | Opening review issues and upload pull requests. |
-| `CONTRIBUTOR_KEY` | The shared key for the upload form. |
+| `GITHUB_TOKEN`, `GITHUB_REPO` | Opening review issues. |
 
 ## Database
 

@@ -8,7 +8,7 @@ What to do once the author confirms a shared understanding.
 2. **Draft the folder** from `../assets/skill-template/`: `SKILL.md` with the eight sections, four named test cases, the changelog, the worked example, and the evidence file. `interview-guide.md` maps what you heard to each section. Keep the author's wording where it is good. Write the opening and the short answer for a busy reader in a second language: plain words, the idea before the term, one generic example, no client or program names. Set version `0.1.0` and status `draft`, date the changelog entry today, and fill in the version line under the frontmatter to match (in the repository, `uv run scripts/check_sync.py --fix` writes it).
 3. **Validate.** Run `python scripts/besci_validate.py <skill-folder>` from the skill-creator's folder and fix every error. With no filesystem, walk `checklist.md` and give the files as text blocks.
 4. **Show one real output.** Run the "Full run" test case with only the drafted skill, show the author the output, and fix what an expert would object to.
-5. **Hand over.** Run `python scripts/package_skill.py <skill-folder>`. Tell the author whether the validator passed, what is still open, and how to submit: the `.skill` file to a maintainer or https://besci-skills.ai/upload/, or a pull request with the folder under `skills/`.
+5. **Hand over.** Run `python scripts/package_skill.py <skill-folder>`. Tell the author whether the validator passed, what is still open, and how to submit: the `.skill` file to a maintainer, an upload to the `inbox/` folder on GitHub (https://github.com/agency-fund/besci-skills/tree/main/inbox), or a pull request with the folder under `skills/`.
 
 ## Revising a skill
 

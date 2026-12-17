@@ -83,10 +83,6 @@ _Avoid_: index, registry, directory
 The repository folder where a contributor drops a packaged skill through GitHub's web upload so a bot can unpack and check it.
 _Avoid_: drop zone, staging, uploads
 
-**Contributor key**:
-The shared secret given to TAF and IL staff that lets the website's upload form open a pull request on their behalf during Phase 1.
-_Avoid_: password, token, API key
-
 **Maintainer review**:
 A maintainer's review of a pull request that changes a skill. Only a maintainer review sets `status: published` and `reviewed_by`.
 _Avoid_: approval, sign-off

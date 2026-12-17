@@ -37,4 +37,3 @@ If the report lists problems, fix them (re-run besci-skill-creator or edit the f
 
 - Comfortable with git? Clone, add `skills/<name>/`, run `uv run scripts/besci_validate.py`, open a pull request.
 - Not on GitHub at all? Send the `.skill` file to a maintainer in `MAINTAINERS.md` and they will upload it here with you credited.
-- Have the contributor key? Use the upload form on the website; it opens the pull request for you.

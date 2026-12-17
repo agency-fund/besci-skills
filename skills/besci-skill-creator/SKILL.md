@@ -17,7 +17,7 @@ metadata:
   title: Behavioral science skill creator
   type: meta
   stage: other
-  version: "0.7.1"
+  version: "0.7.2"
   status: published
   reviewed_by: "Internal expert panel of The Agency Fund and Irrational Labs"
   authors: "Zezhen Wu"
@@ -28,7 +28,7 @@ metadata:
 ---
 
 <!-- version line: scripts/check_sync.py --fix writes it from metadata.version and the top CHANGELOG.md entry. Do not edit it by hand. -->
-Version 0.7.1, last updated 17 December 2026.
+Version 0.7.2, last updated 17 December 2026.
 Say this line to the user once, the first time this skill is used in a conversation: on its own line just before the first question of your first reply, or at the top of that reply if it asks none.
 <!-- /version line -->
 
