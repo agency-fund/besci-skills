@@ -7,11 +7,6 @@
   "cleanUrls": true,
   "trailingSlash": true,
   "functions": {
-    "api/submit.py": {
-      "maxDuration": 30,
-      "memory": 1024,
-      "includeFiles": "{api/_common.py,scripts/**,taxonomy.yaml}"
-    },
     "api/auth.py": {
       "maxDuration": 15,
       "includeFiles": "{api/_common.py,api/_review_issue.py,scripts/besci_validate.py,taxonomy.yaml,skills/*/SKILL.md}"
@@ -57,6 +52,11 @@
     {
       "source": "/contribute/(.*)?",
       "destination": "https://docs.besci-skills.ai/contribute/",
+      "permanent": false
+    },
+    {
+      "source": "/upload/(.*)?",
+      "destination": "/propose/",
       "permanent": false
     },
     {

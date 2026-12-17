@@ -3,8 +3,8 @@
    tabs (install options, and the file tabs on skill pages), the home page's
    intro video and stage flow chart, workflow graphs (Workflows pages and home
    tiles), catalog search and
-   filters with URL sync, TOC scroll-spy, the propose form (prefilled GitHub
-   issue), and the upload form (/api/submit).
+   filters with URL sync, TOC scroll-spy, and the propose form (prefilled GitHub
+   issue).
    The skill map is in map.js; the workflow tray and builder are in workflow.js. */
 (function () {
   "use strict";
@@ -561,70 +561,47 @@
     targets.forEach(function (t) { spy.observe(t); });
   }
 
-  /* ---------- propose form -> prefilled GitHub issue ---------- */
+  /* ---------- propose form -> prefilled GitHub issue ----------
+     Each answer goes in the query string under its field id in
+     .github/ISSUE_TEMPLATE/propose-skill.yml, which GitHub uses to fill the
+     issue form. GitHub fills text inputs and textareas only, not dropdowns,
+     so every field in that template is text. No "labels" parameter: GitHub
+     returns a 404 to anyone without permission to add labels, and the
+     template adds the label itself. */
   var propose = $("#propose-form");
   if (propose) {
+    var pf = propose.elements;
+    var verbs = (propose.getAttribute("data-verbs") || "").split(",").filter(Boolean);
+    var nameInput = pf["name"];
+    var checkVerb = function () {
+      var first = (nameInput.value || "").trim().split("-")[0];
+      nameInput.setCustomValidity(first && first !== "besci" && verbs.length && verbs.indexOf(first) === -1
+        ? "Start the name with one of the library's verbs, or with besci- for a meta-skill: " + verbs.join(", ") + "."
+        : "");
+    };
+    if (nameInput) nameInput.addEventListener("input", checkVerb);
     propose.addEventListener("submit", function (e) {
       e.preventDefault();
-      var f = propose.elements;
+      if (nameInput) { checkVerb(); if (!propose.reportValidity()) return; }
       var repo = propose.getAttribute("data-repo");
-      var get = function (n) { return (f[n] && f[n].value || "").trim(); };
-      var stageSel = f["stage"];
-      var stageLabel = stageSel && stageSel.options[stageSel.selectedIndex] ? stageSel.options[stageSel.selectedIndex].text.split(":")[0] : get("stage");
-      var title = "Skill proposal: " + get("title");
-      var body = [
-        "### What it does (one sentence, no \"and\")", get("what"), "",
-        "### Stage", get("stage") + (stageLabel ? " (" + stageLabel + ")" : ""), "",
-        "### Why it is atomic", get("atomicity"), "",
-        "### Evidence base", get("evidence"), "",
-        "### Proposed by", get("contact"), "",
-        "_Submitted from the website propose form._"
-      ].join("\n");
-      var p = new URLSearchParams();
-      p.set("template", "propose-skill.yml");
-      p.set("labels", "skill-proposal");
-      p.set("title", title);
-      p.set("body", body);
-      p.set("what", get("what"));
-      p.set("stage", get("stage"));
-      p.set("atomicity", get("atomicity"));
-      p.set("evidence", get("evidence"));
-      p.set("contact", get("contact"));
-      var url = "https://github.com/" + repo + "/issues/new?" + p.toString();
-      window.open(url, "_blank", "noopener");
-    });
-  }
-
-  /* ---------- upload form -> /api/submit ---------- */
-  var upload = $("#upload-form");
-  if (upload) {
-    var result = $("#upload-result");
-    var spinner = $("#upload-spinner");
-    var submit = $("#upload-submit");
-    var esc = function (s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); };
-    var render = function (cls, html) { result.innerHTML = '<div class="' + cls + '">' + html + "</div>"; };
-    upload.addEventListener("submit", function (e) {
-      e.preventDefault();
-      var fd = new FormData(upload);
-      if (!fd.get("disclosure_ack")) { render("result-err", "Please confirm you have read the disclosure."); return; }
-      var file = fd.get("file");
-      if (file && file.size > 10 * 1024 * 1024) { render("result-err", "The file is over 10 MB."); return; }
-      submit.disabled = true; spinner.hidden = false; result.innerHTML = "";
-      fetch(upload.getAttribute("action") || "/api/submit", { method: "POST", body: fd })
-        .then(function (r) { return r.json().then(function (j) { return { status: r.status, json: j }; }).catch(function () { return { status: r.status, json: { ok: false, error: "The server returned something that was not JSON (HTTP " + r.status + ")." } }; }); })
-        .then(function (res) {
-          var j = res.json || {};
-          var report = j.report ? '<pre class="result-report">' + esc(j.report) + "</pre>" : "";
-          if (j.ok) {
-            render("result-ok", "<strong>Pull request opened.</strong> A maintainer will review it. " +
-              (j.pr_url ? '<a href="' + esc(j.pr_url) + '" rel="noopener" target="_blank">' + esc(j.pr_url) + "</a>" : "") +
-              (j.skill_name ? "<br>Skill: <code>" + esc(j.skill_name) + "</code>" : "") + report);
-          } else {
-            render("result-err", "<strong>Not submitted.</strong> " + esc(j.error || ("HTTP " + res.status)) + report);
-          }
-        })
-        .catch(function (err) { render("result-err", "Network error: " + esc(err && err.message)); })
-        .then(function () { submit.disabled = false; spinner.hidden = true; });
+      var get = function (n) { return (pf[n] && pf[n].value || "").trim(); };
+      var fields = {
+        name: get("name"),
+        what: get("what"),
+        stage: get("stage"),
+        scenario: get("scenario"),
+        sources: get("sources"),
+        evidence: get("evidence"),
+        claim: get("claim"),
+        who: get("contact"),
+        org: get("org"),
+        other: get("other")
+      };
+      var q = new URLSearchParams();
+      q.set("template", "propose-skill.yml");
+      q.set("title", "Skill proposal: " + fields.name);
+      Object.keys(fields).forEach(function (k) { if (fields[k]) q.set(k, fields[k]); });
+      window.open("https://github.com/" + repo + "/issues/new?" + q.toString(), "_blank", "noopener");
     });
   }
 })();

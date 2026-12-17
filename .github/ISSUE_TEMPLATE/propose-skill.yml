@@ -1,70 +1,66 @@
 name: Propose a skill
-description: Claim or suggest an atomic behavioral-science skill before writing it.
+description: Suggest a behavioral-science skill for the library, or claim one before you write it.
 title: "Skill proposal: <verb-first-name>"
 labels: ["skill-proposal"]
 body:
   - type: markdown
     attributes:
       value: |
-        A skill is **one thing a behavioral scientist does**, narrow enough to describe in one sentence without the word "and". Check the catalog first so we don't get two skills for the same operation. Read `docs/skill-spec.md` for the full rules.
+        Search the [skills page](https://besci-skills.ai/skills/) first, in case it's already there. Only the first three questions are required.
   - type: input
     id: name
     attributes:
-      label: Proposed name
-      description: Verb-first, kebab-case. Examples - decompose-comb-barriers, define-key-behavior, draft-values-affirmation.
+      label: Skill name
+      description: Lowercase words joined by hyphens, starting with a verb from `taxonomy.yaml`, like decompose-comb-barriers. If one verb can't cover it, you probably have two skills. Meta-skill names start with besci- instead.
       placeholder: draft-something-specific
     validations:
       required: true
   - type: input
     id: what
     attributes:
-      label: What it does, in one sentence (no "and")
-      placeholder: Turns a vague program goal into one observable target behavior stated as who, what, and when.
+      label: What it does
+      description: One sentence, without "and".
+      placeholder: Turns a vague program goal into one observable behavior, stated as who does what, when.
     validations:
       required: true
-  - type: dropdown
+  - type: input
     id: stage
     attributes:
       label: Stage
-      description: Where in a project this skill is normally used. Pick "other" only if none fit.
-      options:
-        - define
-        - diagnose
-        - design
-        - measure
-        - test
-        - analyze
-        - implement
-        - other
+      description: Where in a project people would use it. One of define, diagnose, design, measure, test, analyze, implement, or other, or meta for a skill that works on the library itself.
+      placeholder: design
     validations:
       required: true
   - type: textarea
-    id: atomic
+    id: scenario
     attributes:
-      label: Why this is atomic
-      description: What single input does it take and what single output does it produce? If you needed "and", what would the two skills be?
-    validations:
-      required: true
+      label: When would someone use it?
+      description: "Describe a situation where this skill would help: who is asking, what they're working on, and what they'd want from the AI."
+  - type: textarea
+    id: sources
+    attributes:
+      label: Does a framework name it as a step or tool?
+      description: If a framework, guide, or textbook treats this task as an important step or tool, say which one. The library's [canonical sources](https://github.com/agency-fund/besci-skills/blob/main/docs/canonical-sources.md) are a good place to look, but the list will grow, so name any source you think fits.
   - type: textarea
     id: evidence
     attributes:
       label: Evidence base
-      description: The framework, paper, or practice it draws on, with a citation or link. Note WEIRD skew if you know it.
-    validations:
-      required: true
+      description: The main reviews or studies, with a DOI or link for each. If you know where they were run (only in wealthy Western countries, or elsewhere too), say so.
+  - type: input
+    id: claim
+    attributes:
+      label: Will you write it?
+      placeholder: Yes, I'll write it / No, I'm suggesting it for someone else
   - type: input
     id: who
     attributes:
-      label: Who you are and your organization
-      placeholder: Jane Doe, Irrational Labs
-    validations:
-      required: true
-  - type: dropdown
-    id: claim
+      label: Your name
+  - type: input
+    id: org
     attributes:
-      label: Are you claiming it?
-      options:
-        - "Yes, I will write it"
-        - "No, suggesting it for someone else"
-    validations:
-      required: true
+      label: Your organization
+  - type: textarea
+    id: other
+    attributes:
+      label: Anything else
+      description: Other context, open questions, or anything you'd like a maintainer to know.

@@ -261,7 +261,7 @@ A skill covers one method, narrow enough to describe in a sentence without the w
    ```
    uv run scripts/besci_validate.py skills/<your-skill-name>
    ```
-4. **Submit it.** Hand the `.skill` file to a maintainer, upload it with no git (the [upload form](https://besci-skills.ai/upload/) or the [`inbox/`](inbox/) folder), or clone and open a pull request.
+4. **Submit it.** Hand the `.skill` file to a maintainer, upload it with no git (the [`inbox/`](inbox/) folder), or clone and open a pull request.
 5. **Review.** A maintainer checks the content against the spec and approves the pull request. On merge the skill is marked `published` and appears on the site.
 
 You can also review and rate skills already in the library from any skill's page, with no GitHub account. The full guide is in [CONTRIBUTING.md](CONTRIBUTING.md).

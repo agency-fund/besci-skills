@@ -37,9 +37,8 @@ Pick the path that fits you. All three end in a pull request.
 
 **A. Hand it to a maintainer.** Send the `.skill` file to any maintainer in `MAINTAINERS.md` on Slack or Drive. They submit it for you; you stay the author in the metadata and on the commit.
 
-**B. Upload it, no git.** Either way, the `.skill` file is unpacked into `skills/<name>/` on a pull request and checked by the validator, and you get its report.
+**B. Upload it, no git.** The `.skill` file is unpacked into `skills/<name>/` on a pull request and checked by the validator, and you get its report.
 
-- *On the site:* https://besci-skills.ai/upload/ takes the `.skill` file and a contributor key (ask a maintainer) and opens the pull request for you.
 - *On GitHub's website:* open https://github.com/agency-fund/besci-skills/tree/main/inbox, click **Add file → Upload files**, drop your `.skill` file, choose **Create a new branch for this commit and start a pull request**, and click **Propose changes**, then **Create pull request**. Fix anything the bot flags by uploading again to the same branch. `inbox/README.md` walks through it.
 
 **C. Clone and open a pull request.** Fork or branch, add `skills/<name>/`, run the validator, push, open a PR. The template carries the checklist.

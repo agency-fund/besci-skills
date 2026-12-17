@@ -20,6 +20,6 @@ Also search the [Skills page](https://besci-skills.ai/skills/) to make sure it i
 
 ## Send it
 
-Fill in the [propose form](https://besci-skills.ai/propose/) on the library site. It asks for a title, what the skill does, its project stage, why it's one method, and the evidence it draws on. Submitting opens a pre-filled GitHub issue, so you'll need a GitHub account.
+Fill in the [propose form](https://besci-skills.ai/propose/) on the library site. Only three answers are required: a verb-first name, one sentence on what the skill does, and its project stage. You can also describe when someone would use it, name any framework that treats it as a step or tool, and point to the evidence behind it. Submitting opens a pre-filled GitHub issue, so you'll need a GitHub account.
 
 A maintainer replies on the issue to say whether the idea fits. If it does and you want to write it, go on to [Write a skill](/contribute/write-a-skill/).
