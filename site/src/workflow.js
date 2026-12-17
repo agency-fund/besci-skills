@@ -71,7 +71,7 @@
   function syncButtons() {
     $$("[data-add]").forEach(function (b) {
       var n = b.getAttribute("data-add"), i = list.indexOf(n), on = i !== -1;
-      var label = b.getAttribute("data-label-off") || "Add";
+      var label = b.getAttribute("data-label-off") || "Add to workflow";
       b.setAttribute("aria-pressed", on ? "true" : "false");
       b.setAttribute("aria-label", on ? "Remove " + title(n) + " from your workflow (step " + (i + 1) + ")" : "Add " + title(n) + " to your workflow");
       if (b.classList.contains("icon-only")) b.innerHTML = ic(on ? "check" : "plus");

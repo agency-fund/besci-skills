@@ -542,7 +542,11 @@ def layout(title: str, description: str, body: str, path: str, extra_head: str =
 <meta property="og:type" content="website">
 <meta property="og:url" content="{E(canonical)}">
 <meta property="og:site_name" content="{E(SITE_NAME)}">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="{SITE_URL}/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="/besci-skills: Behavioral science skills for your AI assistant. From The Agency Fund and Irrational Labs.">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="{E(canonical)}">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="alternate" type="application/rss+xml" title="{E(SITE_NAME)}: what's new" href="/feed.xml">
@@ -671,7 +675,7 @@ def install_tabs(key: str, skill: dict) -> str:
 </div>"""
 
 
-def add_button(name: str, title: str, cls: str = "add-btn", label: str = "Add") -> str:
+def add_button(name: str, title: str, cls: str = "add-btn", label: str = "Add to workflow") -> str:
     """Adds a skill to the reader's workflow. workflow.js keeps its label and state in sync."""
     return (f'<button class="{cls}" type="button" data-add="{E(name)}" data-label-off="{E(label)}" aria-pressed="false" '
             f'aria-label="Add {E(title)} to your workflow">{ICONS["plus"]}<span class="add-label">{E(label)}</span></button>')
@@ -908,14 +912,6 @@ def install_skills_cmd(names: List[str]) -> str:
 def build_index(skills: List[dict], taxonomy: dict, workflows: List[dict]) -> None:
     by_name = {s["name"]: s for s in skills}
     n_skills = len(skills)
-    meta = [s for s in skills if s["type"] == "meta"]
-    meta_links = ", ".join(skill_link(s["name"], by_name) for s in meta)
-    supporting = [s for s in skills if group_of(s) == "other"]
-    supporting_note = ""
-    if supporting:
-        one = len(supporting) == 1
-        supporting_note = (f' {"One supporting skill does" if one else "Supporting skills do"} a job many outputs share, such as writing: '
-                           + ", ".join(skill_link(s["name"], by_name) for s in supporting) + ".")
 
     tiles = []
     for w in workflows[:4]:
@@ -939,10 +935,9 @@ def build_index(skills: List[dict], taxonomy: dict, workflows: List[dict]) -> No
 <section class="section" aria-labelledby="stages-h">
   <div class="section-head">
     <h2 id="stages-h">Where are you in the project?</h2>
-    <p>Skills are grouped by the stage of a project where you'd use them. Pick one to see what's in it.</p>
+    <p>Skills are grouped by project stage. Pick one to see what's in it.</p>
   </div>
   {stage_flow(skills, taxonomy, by_name)}
-  <p class="flow-foot">Three meta-skills look after the library itself: {meta_links}.{supporting_note}</p>
 </section>
 
 <section class="section" aria-labelledby="teaser-h">
@@ -990,6 +985,12 @@ def build_catalog(skills: List[dict], taxonomy: dict) -> None:
         stages = stages + [x for x in taxonomy.get("stages", []) if isinstance(x, dict) and x.get("id") == "other"]
 
     chips = [f'<button class="stage-chip chip-all" type="button" data-stage="" aria-pressed="true">All stages <span>{len(skills)}</span></button>']
+    # Meta-skills get a chip of their own, first, as their group comes first below; the chips then add up to the total.
+    meta_desc = "Skills that help you use the library itself."
+    if counts.get("meta"):
+        chips.append(
+            f'<button class="stage-chip" type="button" data-stage="meta" data-label="Meta-skills" '
+            f'data-desc="{E(meta_desc)}" aria-pressed="false">{stage_icon("meta")}Meta-skills <span>{counts["meta"]}</span></button>')
     for st in stages:
         sid = str(st.get("id"))
         chips.append(
@@ -1000,7 +1001,7 @@ def build_catalog(skills: List[dict], taxonomy: dict) -> None:
     # Cards grouped by stage: meta-skills first, then the stages in flow order, then the
     # supporting skills under "Other". The group headings hide when a filter or search is on
     # and the grid goes flat.
-    groups = [("meta", "Meta-skills", "Skills that help you use the library itself.")]
+    groups = [("meta", "Meta-skills", meta_desc)]
     groups += [(str(st.get("id")), str(st.get("label")), stage_descs.get(str(st.get("id")), "")) for st in stages]
 
     blocks = []
@@ -1295,10 +1296,19 @@ def build_skill_pages(skills: List[dict], taxonomy: dict) -> None:
             preamble = "\n\n".join(p for p in paras if " ".join(p.split()) != s["what_it_does"]).strip()
         if s["type"] in ("supporting", "meta") and preamble:
             sections_html.append(f'<section class="skill-section" id="skill-text">\n{md_to_html(preamble, name, local)}</section>')
+        shown_sections = []
         for heading, text in s["_sections"].items():
+            if heading == "What it does":
+                # The page header already shows the summary and "What this adds"; keep only what follows them.
+                paras = re.split(r"\n\s*\n", text.strip())
+                text = "\n\n".join(p for p in paras if " ".join(p.split()) != s["what_it_does"]
+                                   and not p.lstrip().startswith("**What this adds:**")).strip()
+                if not text:
+                    continue
             sid = slugify(heading)
+            shown_sections.append(heading)
             sections_html.append(f'<section class="skill-section" id="{E(sid)}"><h2>{E(heading)}</h2>\n{md_to_html(text, name, local)}</section>')
-        skill_toc = [("install", "Install")] + [(slugify(h), h) for h in s["_sections"].keys()] + [("cite", "Cite this skill")]
+        skill_toc = [("install", "Install")] + [(slugify(h), h) for h in shown_sections] + [("cite", "Cite this skill")]
 
         evals_html, evals_toc = render_evals(s)
         refs_html, refs_toc = render_references(s, local)
@@ -1427,7 +1437,7 @@ def build_skill_pages(skills: List[dict], taxonomy: dict) -> None:
 </div>
 
 <aside class="skill-side" aria-label="Skill details">
-  <div class="side-actions">{add_button(name, s['title'], "add-btn add-btn-lg", "Add to workflow")}</div>
+  <div class="side-actions">{add_button(name, s['title'], "add-btn add-btn-lg")}</div>
   <nav class="side-box toc" aria-label="On this page"><h2>On this page</h2>{''.join(tocs)}</nav>
   <div class="side-box">
     <h2>Details</h2>

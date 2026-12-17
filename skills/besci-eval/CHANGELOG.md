@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.5.1 - 2026-12-17
+Published after review by an internal expert panel from The Agency Fund and Irrational Labs. The skill's instructions are unchanged.
+
 ## 0.5.0 - 2026-12-14
 The first reply says which version of besci-eval is running and when it was last updated. The structural check now covers the version line, which every skill carries, meta-skills and supporting skills included. Edited with Claude.
 

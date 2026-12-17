@@ -14,8 +14,9 @@ metadata:
   title: Run a thematic analysis of interviews or open-ended responses
   type: atomic
   stage: analyze
-  version: "0.3.0"
-  status: draft
+  version: "0.3.1"
+  status: published
+  reviewed_by: "Internal expert panel of The Agency Fund and Irrational Labs"
   authors: "Zezhen Wu"
   org: TAF
   tested_in: not-applicable
@@ -25,7 +26,7 @@ metadata:
 ---
 
 <!-- version line: scripts/check_sync.py --fix writes it from metadata.version and the top CHANGELOG.md entry. Do not edit it by hand. -->
-Version 0.3.0, last updated 14 December 2026.
+Version 0.3.1, last updated 17 December 2026.
 Say this line to the user once, the first time this skill is used in a conversation: on its own line just before the first question of your first reply, or at the top of that reply if it asks none.
 <!-- /version line -->
 
