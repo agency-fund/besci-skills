@@ -8,3 +8,4 @@ dist/
 .env
 .env.local
 *-workspace/
+.claude/
