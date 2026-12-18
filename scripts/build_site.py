@@ -54,9 +54,12 @@ WORKFLOWS_DIR = os.path.join(ROOT, "workflows")
 NON_WORKFLOW_FILES = {"README.md", "WORKFLOW-TEMPLATE.md"}
 # The OAuth client behind the "Sign in with Google" button on skill pages (public, not a secret).
 GOOGLE_CLIENT_ID = os.environ.get("GOOGLE_CLIENT_ID", "")
-# Vercel Web Analytics counts page views. Its script exists only on
-# Vercel, so local builds leave it out; BESCI_ANALYTICS=1 forces it in for checking the output.
+# Two analytics tools. Vercel Web Analytics counts page views without cookies; its script
+# exists only on Vercel. Google Analytics 4 (site/src/analytics.js) adds events and can be
+# shared with colleagues; it runs only in production, so previews don't add to the counts.
+# Local builds leave both out; BESCI_ANALYTICS=1 forces both in for checking the output.
 ANALYTICS = os.environ.get("VERCEL") == "1" or os.environ.get("BESCI_ANALYTICS") == "1"
+GA = os.environ.get("VERCEL_ENV") == "production" or os.environ.get("BESCI_ANALYTICS") == "1"
 FONTS = "https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Geist+Mono:wght@400;500&display=swap"
 
 MD = MarkdownIt("commonmark", {"html": True, "linkify": False}).enable(["table", "strikethrough"])
@@ -183,6 +186,7 @@ ANALYTICS_SCRIPT = (
     "try{var u=new URL(ev.url);u.searchParams.delete('notrack');return Object.assign({},ev,{url:u.toString()})}catch(e){return ev}})})()</script>\n"
     '<script defer src="/_vercel/insights/script.js"></script>'
 )
+GA_SCRIPT = '<script src="/analytics.js"></script>'
 
 
 # ---------------------------------------------------------------------------
@@ -556,6 +560,7 @@ def layout(title: str, description: str, body: str, path: str, extra_head: str =
 <link rel="stylesheet" href="/styles.css">
 {THEME_SCRIPT}
 {ANALYTICS_SCRIPT if ANALYTICS else ""}
+{GA_SCRIPT if GA else ""}
 {extra_head}
 </head>
 <body class="{E(page_class)}">

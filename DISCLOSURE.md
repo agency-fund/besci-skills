@@ -22,9 +22,15 @@ This library is a set of open-source text files. Using them inside a commercial 
 
 **The repository is public.** Pull requests, issues, and review comments are visible to anyone.
 
-## Page views on the website
+## Visits to the websites
 
-The website counts page views with Vercel Web Analytics, run by the company that hosts the site. For each page view it records the page, the site you came from, your country, region, and city, and your browser, operating system, and device type. It sets no cookies and stores nothing that identifies you; Vercel tells visitors apart by a hash of the request, which it discards after 24 hours. We use the counts to see which skills people read and how they find the site. Page views are not linked to your sign-in. To stop your visits being counted, open any page with `?notrack=1` added to the address; `?notrack=0` undoes it.
+The website and the docs site count visits with two tools.
+
+**Vercel Web Analytics**, run by the company that hosts the website, counts page views on the website. For each page view it records the page, the site you came from, your country, region, and city, and your browser, operating system, and device type. It sets no cookies and stores nothing that identifies you; Vercel tells visitors apart by a hash of the request, which it discards after 24 hours.
+
+**Google Analytics** counts page views on both sites and a few actions: copying an install command, downloading a skill, switching tabs, signing in, and filing a review or rating (it records the skill, the star rating, or the review's verdict, never the text you write or your name or email address). It sets cookies with a random ID so it can tell a returning visitor from a new one, and Google records your approximate location from your IP address. We turned off Google signals and ad personalization, and the sites show no ads. If you are in the European Economic Area, the UK, or Switzerland, Google Analytics sets no cookies unless you agree, and readers in Europe are asked when they first visit. We keep the data for 14 months, and maintainers and colleagues at The Agency Fund and Irrational Labs can view the reports.
+
+We use the counts to see which skills people read and how they find the sites. Page views are not linked to your sign-in. To stop your visits being counted by either tool, open any page with `?notrack=1` added to the address; `?notrack=0` undoes it. Ad and tracker blockers also stop Google Analytics.
 
 ## Signing in on the website
 

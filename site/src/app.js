@@ -15,9 +15,8 @@
   var root = document.documentElement;
 
   /* ---------- analytics hook ----------
-     Does nothing until an analytics provider is chosen. Its adapter sets
-     window.besciAnalytics = function (name, props) { ... }. Event names are
-     listed in the maintainers' analytics notes. */
+     analytics.js (production only) sets window.besciAnalytics, which sends the
+     event to Google Analytics. Without it, track() does nothing. */
   function track(name, props) {
     try { if (typeof window.besciAnalytics === "function") window.besciAnalytics(name, props || {}); } catch (e) { /* ignore */ }
   }
@@ -83,6 +82,7 @@
     if (!btn) return;
     var text = btn.getAttribute("data-copy") || "";
     var label = $(".copy-label", btn);
+    track("copy_command", { command: text.slice(0, 100) });
     copyText(text, function () {
       btn.setAttribute("data-copied", "1");
       var old = label ? label.textContent : "";
