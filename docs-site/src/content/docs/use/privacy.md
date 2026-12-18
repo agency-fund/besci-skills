@@ -25,7 +25,7 @@ Reading and installing skills never needs an account.
 
 ### Page views
 
-The skill library site counts page views with Vercel Web Analytics. It records the page, the site you came from, your approximate location, and your browser and device type. It sets no cookies and stores nothing that identifies you. To stop your visits being counted, add `?notrack=1` to any page's address; `?notrack=0` undoes it.
+The library site and these docs count visits with Vercel Web Analytics and Google Analytics. Vercel's tool sets no cookies and stores nothing that identifies you. Google Analytics sets cookies with a random ID and also records a few actions, such as copying an install command or saving a rating, but never what you write, your name, or your email address. It is never used for ads. In the European Economic Area, the UK, and Switzerland it sets no cookies unless you agree. To stop your visits being counted, add `?notrack=1` to any page's address; `?notrack=0` undoes it. The [disclosure](https://github.com/agency-fund/besci-skills/blob/main/DISCLOSURE.md#visits-to-the-websites) has the details.
 
 ### Signing in
 

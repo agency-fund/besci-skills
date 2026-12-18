@@ -4,6 +4,14 @@ import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
 import starlightThemeNova from 'starlight-theme-nova';
 
+// Google Analytics, shared with the library site (public/analytics.js is a copy of
+// site/src/analytics.js, kept in step by scripts/check_sync.py). Production builds only,
+// so previews and local builds don't add to the counts; BESCI_ANALYTICS=1 forces it in.
+const analytics =
+  process.env.VERCEL_ENV === 'production' || process.env.BESCI_ANALYTICS === '1'
+    ? [{ tag: 'script', attrs: { src: '/analytics.js' } }]
+    : [];
+
 export default defineConfig({
   site: 'https://docs.besci-skills.ai',
   trailingSlash: 'always',
@@ -21,6 +29,7 @@ export default defineConfig({
       title: 'Behavioral Science Skills Docs',
       description: 'How to install, use, and contribute to the Behavioral Science Skills Library.',
       favicon: '/favicon.svg',
+      head: analytics,
       logo: {
         light: './src/assets/logo-light.svg',
         dark: './src/assets/logo-dark.svg',

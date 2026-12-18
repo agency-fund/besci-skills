@@ -30,7 +30,17 @@ Both deploy `main` to production on every merge. Every pull request gets a previ
 
 `scripts/vercel_build.sh` installs the Python dependencies and runs the builder on Vercel. `vercel.json` also sets security headers and sends the old `/install/`, `/contribute/`, and `/about/` addresses to these docs.
 
-Two environment variables change the build. `SITE_URL` and `DOCS_URL` set the two sites' addresses for links and canonical URLs. Page-view analytics are only added on Vercel; set `BESCI_ANALYTICS=1` to include them in a local build.
+Two environment variables change the build. `SITE_URL` and `DOCS_URL` set the two sites' addresses for links and canonical URLs.
+
+## Analytics
+
+Both sites send visits to one Google Analytics 4 property, `besci-skills.ai` (measurement ID `G-SRLC94VQXR`), in the "Behavioral Science Skills" account under The Agency Fund's Google organization. The library site also uses Vercel Web Analytics, which counts page views without cookies and isn't stopped by ad blockers, so its totals run higher.
+
+- `site/src/analytics.js` loads Google Analytics, sets consent (no analytics cookies in the EEA, the UK, and Switzerland until the reader agrees; a banner asks readers whose time zone is in Europe), honors `?notrack=1`, and sends the events that `app.js` and `feedback.js` pass to `window.besciTrack`. `docs-site/public/analytics.js` is a copy that `scripts/check_sync.py` keeps in step.
+- Google Analytics is added only to production builds (`VERCEL_ENV=production`), and the script runs only on `besci-skills.ai` addresses. Vercel's script is added to every Vercel build. Set `BESCI_ANALYTICS=1` to include both in a local build; on `localhost`, Google Analytics sends to DebugView.
+- Events: `copy_command`, `tab_view`, `intro_video_play`, `sign_in_start`, `sign_in`, `review_panel_open`, `rate_panel_open`, `review_filed`, and `rating_saved`. Google also records `file_download` for the skill zips.
+- To give someone access, an administrator adds their Google account under **Admin → Property access management** with the Viewer role. A Looker Studio report on the property can be shared as a link.
+- Visit with `?notrack=1` once in each browser you use, so your own visits aren't counted.
 
 ## Server functions
 
